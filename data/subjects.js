@@ -1,34 +1,34 @@
 /* ============================================================
-   ملف المحتوى — كل المنهج في ملف واحد
+   Content file — the whole curriculum in one file
    ============================================================
-   كل مادة: { id, name, icon, doc, note, los: [...] }
-   كل LO:   { id, code, week, title, outcome, subCodes[], concepts[], skills[],
+   subject: { id, name, icon, color, doc, note, los: [...] }
+   LO:      { id, code, week, title, outcome, subCodes[], concepts[], skills[],
               essentialQuestion, summary[], note, questions:{easy,medium,hard} }
-   كل سؤال: { q, answer, hint }
+   question: { q, answer, hint, options[]+correct (multiple choice) or accept[] (short answer) }
 
-   - id ثابت ومربوط بيه التقدم، متغيّرش.
-   - اكتب المعادلات والأرقام جوه [[ ]] عشان تتكتب من الشمال لليمين صح.
-   - الملف مكتوب JSON جوه سطر window.STUDY_DATA = ... عشان يفتح من غير سيرفر.
+   - ids are permanent: progress is keyed to them.
+   - wrap formulas and numbers in [[ ]] so they render left to right inside text.
    ============================================================ */
 window.STUDY_DATA = {
   "meta": {
-    "student": "مازن",
-    "grade": "الصف الحادي عشر",
-    "term": "الترم الأول",
-    "sourceNote": "المحتوى مستخرج من ملفات الـ LO الرسمية للمواد الستة (Term 1). الكود والعنوان والأسبوع والمفاهيم والمهارات والسؤال الكبير منقولة من المستند، والملخصات والأسئلة مكتوبة على أساسها."
+    "student": "Mazen",
+    "grade": "Grade 11",
+    "term": "Term 1",
+    "sourceNote": "Content is taken from the six Term 1 LO documents you supplied. Codes, weeks, concepts, skills and essential questions are the documents' own text."
   },
   "subjects": [
     {
       "id": "chem",
-      "name": "الكيمياء",
+      "name": "Chemistry",
       "icon": "flask",
+      "color": "#0f766e",
       "doc": "Chemistry: Grade 2, Semester 1 — Change, Equilibrium and Cycles",
       "los": [
         {
           "id": "chem-2-01",
           "code": "CH.2.01",
           "week": "Week 01 - Week 02",
-          "title": "تنقية إمداد المياه",
+          "title": "Purifying the water supply",
           "outcome": "Outline the purification of the water supply. Describe two different processes whereby sea water can be converted into drinkable water.",
           "concepts": [
             "Solutions and aqueous solutions",
@@ -49,43 +49,43 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "How can you get pure drinkable water?",
           "summary": [
-            "الماء الصالح للشرب بيتنقى على مراحل: إزالة العوالق بالترسيب والفلترة، بعدين الكربون النشط لطعم ولون وروائح، وبعدها التطهير بالكلور بتركيز محسوب.",
-            "تحلية مياه البحر بتتعمل بطريقتين أساسيتين: التقطير (تبخير وتكثيف) أو الترشيح العكسي (reverse osmosis) اللي بيدفع الماء عبر غشاء يمنع الأملاح، وفيه كمان electrodialysis وتبادل أيوني بالراتنجات.",
-            "التركيز بيتقاس بوحدات مختلفة: ppm و TDS للملوحة، ومولارية/molality/normality/mole fraction/mass % في التحليل الكمي للمحاليل.",
-            "التحليل النوعي (qualitative) بيقول إيه الموجود، والكمي (quantitative) بيقول كام — وكل واحد له أدواته."
+            "Treatment runs in stages: settling and filtration remove suspended solids, activated carbon removes taste, colour and odour, and chlorination disinfects at a calculated dose.",
+            "Desalination works two ways: distillation (evaporate then condense) or reverse osmosis, which pushes water through a membrane that rejects salts. Electrodialysis and ion-exchange resins do the same job electrically or chemically.",
+            "Concentration is measured in different units: [[ppm]] and [[TDS]] for salinity, and [[molarity]], molality, normality, mole fraction and mass percentage for quantitative analysis.",
+            "Qualitative analysis tells you what is present; quantitative analysis tells you how much. Both need the right glassware and a correct reading of the data."
           ],
           "questions": {
             "easy": [
               {
-                "q": "إيه الفرق بين الفلترة والتبخير في تنقية الماء، وكل واحد بيشيل إيه؟",
-                "answer": "الفلترة بتشيل المواد الصلبة غير الذائبة. التبخير (التقطير) بيشيل الأملاح الذائبة، لأن الماء بيتبخر ويسيب الملح ورا.",
-                "hint": "واحد بيشتغل على العوالق، والتاني على الأملاح الذائبة.",
+                "q": "What is the difference between filtration and distillation in water treatment, and what does each one remove?",
                 "options": [
-                  "الفلترة بتشيل المواد غير الذائبة، والتبخير بيشيل الأملاح الذائبة",
-                  "الفلترة بتشيل الأملاح الذائبة، والتبخير بيشيل العوالق",
-                  "الاتنين بيشيلوا الميكروبات بس",
-                  "الفلترة للغازات والتبخير للسوائل"
+                  "Filtration removes undissolved solids; distillation removes dissolved salts",
+                  "Filtration removes dissolved salts; distillation removes suspended solids",
+                  "Both remove only microbes",
+                  "Filtration is for gases and distillation is for liquids"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "Filtration removes undissolved solids. Distillation removes dissolved salts, because the water evaporates and leaves the salt behind.",
+                "hint": "One works on suspended solids, the other on dissolved salts."
               }
             ],
             "medium": [
               {
-                "q": "عينة ماء TDS بتاعها [[350 ppm]]. عايز تحولها لـ mass percentage. اشرح الخطوات.",
-                "answer": "[[ppm]] معناها جزء من المليون بالكتلة، يعني [[1 ppm = 0.0001%]]. إذن [[350 ppm = 0.035%]] كتلة/كتلة. الخطوة: اقسم على [[10000]].",
-                "hint": "1% = 10,000 ppm.",
+                "q": "A water sample has [[TDS = 350 ppm]]. Convert this to a mass percentage and show the step.",
                 "accept": [
                   "0.035",
                   "0.035%",
                   "0.035 %"
-                ]
+                ],
+                "answer": "[[1 ppm = 0.0001%]], so [[350 ppm = 0.035%]] by mass. The step is dividing by [[10000]].",
+                "hint": "1% = 10,000 ppm."
               }
             ],
             "hard": [
               {
-                "q": "قارن بين التقطير والترشيح العكسي لتحلية مياه البحر من ناحية الطاقة والمخلفات، وقول إمتى تختار كل واحد.",
-                "answer": "التقطير بيستهلك طاقة حرارية عالية جدًا وبيعمل مخلفات مركزة، لكنه بيدي ماء نقي جدًا ومش بيتأثر بالملوثات العضوية. الترشيح العكسي أقل طاقة بكتير لكنه محتاج ضغط عالي وصيانة أغشية وتخلص من المحلول الملحي المركز. عمليًا RO بيتفضل في محطات التحلية الكبيرة، والتقطير بيظهر لما تكون فيه طاقة حرارية رخيصة متاحة.",
-                "hint": "فكر في الطاقة، الأغشية، والمحلول الملحي الراجع."
+                "q": "Compare distillation and reverse osmosis for desalinating sea water in terms of energy and waste, and say when you would choose each.",
+                "answer": "Distillation uses a lot of heat energy and produces a concentrated brine waste, but gives very pure water and is not affected by organic contaminants. Reverse osmosis uses much less energy but needs high pressure, membrane maintenance and brine disposal. In practice RO is chosen for large plants; distillation appears where cheap heat is available.",
+                "hint": "Think about energy, membranes and the brine stream."
               }
             ]
           }
@@ -94,7 +94,7 @@ window.STUDY_DATA = {
           "id": "chem-2-02",
           "code": "CH.2.02",
           "week": "Week 03 - Week 04",
-          "title": "الماء كمذيب، والمواد الذائبة فيه",
+          "title": "Water as a solvent and its dissolved substances",
           "outcome": "Demonstrate that water is a good solvent, that it contains different varieties of dissolved substances, and identify environmental sources and the effect on water purity.",
           "concepts": [
             "Water in the environment: properties and types",
@@ -105,42 +105,42 @@ window.STUDY_DATA = {
           "skills": [
             "Identify naturally occurring dissolved and suspended materials in water sources (mineral salts, oxygen, organic matter)",
             "Describe pollutants, their origins and the chemical interactions that make them harmful (metal compounds, sewage, nitrates and phosphates from fertilizers and detergents, harmful microbes)",
-            "Develop a chemical explanation for the role of beneficial chemicals in water (e.g. oxygen and mineral salts for aquatic life)"
+            "Develop a chemical explanation for the role of beneficial chemicals in water (oxygen and mineral salts for aquatic life)"
           ],
-          "essentialQuestion": "Why do we add ethylene glycol to water in car's radiator?",
+          "essentialQuestion": "Why do we add ethylene glycol to water in a car's radiator?",
           "summary": [
-            "الماء مذيب قوي بسبب قطبيته، فبيذيب أملاح معدنية وأكسجين ومادة عضوية، وده اللي بيخلي تنقيته تحدي.",
-            "المواد الذائبة بتغيّر الخواص الفيزيائية: الكثافة والتوصيل الكهربي و pH ودرجة الغليان — وده اللي بنقيس بيه جودة الماء.",
-            "الخواص الجامعة (colligative) بتعتمد على عدد الجزيئات مش نوعها: رفع درجة الغليان، خفض درجة التجمد، والضغط الأسموزي. ده سبب إضافة ethylene glycol لرادياتير العربية.",
-            "ملوثات الماء ليها مصادر مختلفة: معادن ثقيلة، صرف صحي، نترات وفوسفات من الأسمدة والمنظفات، وميكروبات — وكلها بتتفاعل كيميائيًا وبتضر."
+            "Water is a strong solvent because it is polar, so it carries mineral salts, dissolved oxygen and organic matter. That is exactly what makes purification hard.",
+            "Dissolved substances change physical properties: density, conductivity, pH and boiling point are the measurements used to judge water quality.",
+            "Colligative properties depend on the number of particles, not their type: boiling point elevation, freezing point depression and osmotic pressure. This is why ethylene glycol goes into a radiator.",
+            "Pollutants come from different sources: heavy metals, sewage, nitrates and phosphates from fertilizers and detergents, and microbes. Each one harms through a chemical mechanism you should be able to explain."
           ],
           "questions": {
             "easy": [
               {
-                "q": "ليه بنضيف ethylene glycol لماء رادياتير العربية؟",
-                "answer": "لأنه بيخفض درجة تجمد الماء (depression in F.P.) وبيرفع درجة غليانه (elevation in B.P.)، فالماء بيفضل سائل في الحر والبرد.",
-                "hint": "فكر في الخواص الجامعة.",
+                "q": "Why do we add ethylene glycol to the water in a car radiator?",
                 "options": [
-                  "لأنه بيخفض درجة تجمد الماء وبيرفع درجة غليانه",
-                  "لأنه بيزود كثافة الماء",
-                  "لأنه بيقلل ذوبانية الأملاح",
-                  "لأنه بيمنع صدأ الحديد بس"
+                  "It lowers the freezing point and raises the boiling point of the water",
+                  "It increases the density of the water",
+                  "It reduces the solubility of salts",
+                  "It only prevents the metal from rusting"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "It produces freezing point depression and boiling point elevation, so the coolant stays liquid in both hot and cold conditions.",
+                "hint": "Think colligative properties."
               }
             ],
             "medium": [
               {
-                "q": "لو عايز تعرف إذا كانت عينة ماء فيها أملاح ذائبة ولا لأ، إيه قياسين تقدر تعملهم ويأكدوا؟",
-                "answer": "قياس التوصيل الكهربي (conductivity) — بيزيد بوجود أيونات — وقياس درجة الغليان أو التجمد — بتتغير بسبب المواد الذائبة. ممكن كمان TDS.",
-                "hint": "الأيونات بتوصل الكهربا."
+                "q": "You want to know whether a water sample contains dissolved salts. Which two measurements would confirm it, and why?",
+                "answer": "Conductivity, because it rises with the number of ions, and boiling point or freezing point, because dissolved particles shift both. TDS is a third, quicker check.",
+                "hint": "Ions carry current."
               }
             ],
             "hard": [
               {
-                "q": "شرح كيميائيًا ليه النترات والفوسفات من الأسمدة خطيرة على الماء حتى لو مش سامة مباشرة للإنسان؟",
-                "answer": "النترات والفوسفات مغذيات للنبات والطحالب. زيادتها بتعمل eutrophication: نمو طحالب كثيف، وبعد موتها بكتيريا بتستهلك الأكسجين الذائب (DO) فينخفض، وده بيقتل الأسماك والكائنات المائية. النترات كمان بتتحول في الجسم لنيتريت وبتأثر على نقل الأكسجين في الدم.",
-                "hint": "ابدأ من الأكسجين الذائب."
+                "q": "Explain chemically why nitrates and phosphates from fertilizers are dangerous to a water body even though they are not directly toxic to humans.",
+                "answer": "Nitrates and phosphates are nutrients for plants and algae. Their excess causes eutrophication: dense algal growth, then bacterial decomposition that consumes dissolved oxygen (DO), suffocating fish and other aquatic life. Nitrate also converts to nitrite in the body and interferes with oxygen transport in the blood.",
+                "hint": "Start from dissolved oxygen."
               }
             ]
           }
@@ -149,7 +149,7 @@ window.STUDY_DATA = {
           "id": "chem-2-03",
           "code": "CH.2.03",
           "week": "Week 05 - Week 06",
-          "title": "خواص الأحماض والقواعد وتحضير الأملاح",
+          "title": "Properties of acids and bases and the preparation of salts",
           "outcome": "Describe characteristic properties of acids and bases and preparation of salts.",
           "concepts": [
             "Acids: nature of acids, acid strength, pH scale",
@@ -167,38 +167,38 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "How do acids, bases and salts affect our lives?",
           "summary": [
-            "الحمض بيدي أيونات هيدروجين [[H⁺]] (بروتون)، والقاعدة بتستقبلها؛ وقوة الحمض بتتقاس بدرجة تفككه مش بتركيزه، و pH مقياس لوغاريتمي لتركيز [[H⁺]].",
-            "الأملاح بتتحضر بتفاعل حمض مع فلز أو قاعدة غير ذائبة أو كربونات، أو بمعايرة (titration) أو ترسيب، وبعدها فصل وتنقية.",
-            "قواعد الذوبان بتحدد لو الملح هيترسب ولا هيفضل ذائب: النترات وكل أملاح الصوديوم والبوتاسيوم والأمونيوم ذائبة، والكربونات والهيدروكسيدات غالبًا غير ذائبة.",
-            "نموذج Lewis بيعرّف الحمض كمانح إلكترونات (acceptor) والقاعدة كمانح إلكترونات، وده بيوسع تعريف الأحماض لأكاسيد زي [[CO₂]] و [[SO₃]]."
+            "An acid donates a proton [[H⁺]] and a base accepts one. Acid strength depends on the extent of dissociation, not on concentration, and [[pH]] is a logarithmic measure of [[H⁺]].",
+            "Salts are prepared by reacting an acid with a metal, an insoluble base or an insoluble carbonate, or by precipitation and titration, followed by separation and purification.",
+            "Solubility rules decide whether a salt precipitates: all nitrates, sodium, potassium and ammonium salts are soluble; carbonates and hydroxides are mostly insoluble.",
+            "The Lewis model widens the definition: an acid accepts an electron pair and a base donates one, which covers oxides such as [[CO₂]] and [[SO₃]]."
           ],
           "questions": {
             "easy": [
               {
-                "q": "إيه اللي بيحصل لـ pH لما نضيف قاعدة لمحلول حمضي؟",
-                "answer": "الـ pH بيزيد (المحلول بيبقى أقل حمضية) لأن القاعدة بتقلل تركيز [[H⁺]] بالمعادلة [[H⁺ + OH⁻ → H₂O]].",
-                "hint": "الـ pH والحموضة في اتجاهين متعاكسين.",
+                "q": "What happens to the pH when a base is added to an acidic solution?",
                 "options": [
-                  "الـ pH بيزيد والمحلول يبقى أقل حمضية",
-                  "الـ pH بيقل والمحلول يبقى أكثر حمضية",
-                  "الـ pH ثابت لأن الاتزان",
-                  "الـ pH بيزيد وبعدين يرجع زي ما كان"
+                  "The pH rises and the solution becomes less acidic",
+                  "The pH falls and the solution becomes more acidic",
+                  "The pH stays the same because of equilibrium",
+                  "The pH rises then returns to its old value"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "The pH rises, because the base removes [[H⁺]] through [[H⁺ + OH⁻ → H₂O]].",
+                "hint": "pH and acidity move in opposite directions."
               }
             ],
             "medium": [
               {
-                "q": "عايز تحضر ملح [[BaSO₄]]. إيه الطريقة المناسبة وليه مش هنستخدم تفاعل حمض مع فلز؟",
-                "answer": "بنستخدم ترسيب: محلول باريوم ذائب (زي [[BaCl₂]]) + محلول كبريتات ذائب (زي [[Na₂SO₄]])، فيترسب [[BaSO₄]] ونفلتره ونغسله. مش بنستخدم فلز لأن الباريوم فلز نشط جدًا بيتفاعل مع الماء، وكمان مش هنقدر نتحكم في ناتج نضيف.",
-                "hint": "قاعدة ذوبان الكبريتات: الباريوم غير ذائب."
+                "q": "You need to prepare [[BaSO₄]]. Which method fits, and why is reacting an acid with a metal not the right route?",
+                "answer": "Use precipitation: a soluble barium solution such as [[BaCl₂]] plus a soluble sulfate such as [[Na₂SO₄]] gives a [[BaSO₄]] precipitate, which is filtered, washed and dried. A metal route fails because barium is too reactive with water and you would not get a clean, controllable product.",
+                "hint": "Sulfate solubility rule: barium sulfate is insoluble."
               }
             ],
             "hard": [
               {
-                "q": "اشرح ليه الحمض متعدد البروتون (polyprotic) زي [[H₃PO₄]] بيتفكك على مراحل، وليه [[Ka₁]] أكبر من [[Ka₂]] و [[Ka₃]]؟",
-                "answer": "كل مرحلة تفكك بتشيل بروتون من أيون سالب أكتر، فالشحنة السالبة بتزيد والجذب للبروتون التالي بيقوى، فالتفكك بيصعب. كذلك الحجم والشحنة بيقللوا استقرار الأنيون الناتج. لذلك [[Ka₁ > Ka₂ > Ka₃]] وكل مرحلة بتبقى أضعف.",
-                "hint": "فكر في الشحنة السالبة المتزايدة."
+                "q": "Explain why a polyprotic acid such as [[H₃PO₄]] dissociates in stages and why [[Ka₁ > Ka₂ > Ka₃]].",
+                "answer": "Each step removes a proton from a more negative ion, so the charge attracting the next proton increases and dissociation gets harder. The resulting anion is also less stable. Therefore [[Ka₁ > Ka₂ > Ka₃]] and each successive step is weaker.",
+                "hint": "Think about the growing negative charge."
               }
             ]
           }
@@ -207,7 +207,7 @@ window.STUDY_DATA = {
           "id": "chem-2-04",
           "code": "CH.2.04",
           "week": "Week 07 - Week 08",
-          "title": "العوامل المؤثرة على سرعة التفاعل",
+          "title": "Factors affecting the rate of reaction",
           "outcome": "Describe the effect of concentration, pressure, surface area, temperature and catalysis (including enzymes) on the rates of reactions and explain these effects in terms of collisions between reacting particles.",
           "concepts": [
             "Rate of chemical reaction",
@@ -224,38 +224,38 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "Why does food spoil outside the fridge on hot days?",
           "summary": [
-            "سرعة التفاعل بتزيد بزيادة التركيز والضغط (للغازات) ومساحة السطح، وبرفع درجة الحرارة، وبوجود حفاز.",
-            "التفسير في نظرية التصادم: التفاعل بيحصل لما الجزيئات تتصادم بطاقة كافية (activation energy) وباتجاه مناسب. أي عامل بيزود عدد التصادمات الفعّالة بيزود السرعة.",
-            "قانون فعل الكتلة بيربط السرعة بتركيزات المتفاعلات: [[rate = k[A]^m[B]^n]]، والرتبة (order) بتتحدد تجريبيًا مش من المعادلة.",
-            "سرعة التفاعل بنقيسها بمتابعة تغير التركيز أو حجم غاز متصاعد أو pH أو تغير الوزن."
+            "Rate increases with concentration and pressure (for gases), with surface area, with temperature, and with a catalyst present.",
+            "Collision theory explains it: a reaction happens when particles collide with enough energy (activation energy) and the right orientation. Anything that raises the number of effective collisions raises the rate.",
+            "The law of mass action links rate to concentration: [[rate = k[A]^m[B]^n]]. The order is found experimentally, never read off the balanced equation.",
+            "Rate is measured by following concentration, the volume of gas evolved, the change in pH, or the change in mass."
           ],
           "questions": {
             "easy": [
               {
-                "q": "ليه الأكل بيفسد أسرع في الصيف؟",
-                "answer": "الحرارة العالية بتزود سرعة التفاعلات الكيميائية وتفاعلات الإنزيمات والبكتيريا، لأن عدد الجزيئات اللي عندها طاقة أكبر من طاقة التنشيط بيزيد.",
-                "hint": "الحرارة والتصادمات.",
+                "q": "Why does food spoil faster on hot days?",
                 "options": [
-                  "الحرارة بتزود عدد الجزيئات اللي عندها طاقة أكبر من طاقة التنشيط",
-                  "الحرارة بتقلل طاقة التنشيط نفسها",
-                  "الحرارة بتزود تركيز المتفاعلات",
-                  "الحرارة بتشتغل كحفاز"
+                  "Heat increases the number of particles with energy above the activation energy",
+                  "Heat lowers the activation energy itself",
+                  "Heat increases the concentration of the reactants",
+                  "Heat acts as a catalyst"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "Higher temperature raises the fraction of particles with enough energy to react, so both chemical and enzyme-driven spoilage speed up.",
+                "hint": "Temperature and collisions."
               }
             ],
             "medium": [
               {
-                "q": "مسحوق [[CaCO₃]] بيتفاعل مع حمض أسرع من قطعة [[CaCO₃]] بنفس الكتلة. فسّر.",
-                "answer": "المسحوق مساحة سطحه أكبر بكتير، فعدد الجزيئات المعرضة للحمض في نفس اللحظة أكبر، وبالتالي عدد التصادمات الفعّالة بيزيد وسرعة التفاعل تزيد.",
-                "hint": "مساحة السطح."
+                "q": "Powdered [[CaCO₃]] reacts with acid faster than a single lump of the same mass. Explain.",
+                "answer": "The powder exposes a much larger surface area, so more particles are in contact with the acid at any moment. More effective collisions per second means a faster rate.",
+                "hint": "Surface area."
               }
             ],
             "hard": [
               {
-                "q": "لو تجربة قياس السرعة بتتغير فيها درجة الحرارة، إزاي تصمم التجربة بحيث تقيس تأثير التركيز بس؟",
-                "answer": "بثبّت كل المتغيرات التانية: نفس درجة الحرارة (حمام مائي أو ثرموستات)، نفس حجم المحلول ونفس كتلة المادة الصلبة ونفس مساحة سطحها، ونفس الحفاز. أغيّر تركيز مادة واحدة بس وأقيس السرعة الابتدائية عند نفس الزمن، وكرر كل تجربة مرتين على الأقل.",
-                "hint": "متغير مستقل واحد بس."
+                "q": "You are measuring how concentration affects rate. How do you design the experiment so temperature does not interfere?",
+                "answer": "Hold every other variable fixed: same temperature (water bath or thermostat), same volume, same mass and surface area of solid, same catalyst. Change the concentration of one reactant only, measure the initial rate over the same time window, and repeat each run at least twice.",
+                "hint": "One independent variable only."
               }
             ]
           }
@@ -264,7 +264,7 @@ window.STUDY_DATA = {
           "id": "chem-2-05",
           "code": "CH.2.05",
           "week": "Week 09 - Week 10",
-          "title": "الحفازات وطاقة التنشيط",
+          "title": "Catalysts and activation energy",
           "outcome": "Explain how catalysts (transition metals, nanoparticles, and biological enzymes) lower activation energy and increase reaction rates, and suggest a suitable method for investigating the effect of a given variable on reaction rate.",
           "concepts": [
             "Catalyst",
@@ -276,40 +276,40 @@ window.STUDY_DATA = {
             "Interpret data obtained from experiments concerned with rate of reaction",
             "Suggest a suitable method for investigating the effect of a given variable on the rate of the reaction"
           ],
-          "essentialQuestion": "How does the catalyst impact our life?",
+          "essentialQuestion": "How does a catalyst impact our life?",
           "summary": [
-            "الحفاز بيقلل طاقة التنشيط عن طريق مسار تفاعل بديل، فعدد الجزيئات اللي تقدر تتفاعل بيزيد وسرعة التفاعل تزيد.",
-            "الحفاز مش بيتستهلك في التفاعل ومش بيغيّر موضع الاتزان ولا قيمة ثابت الاتزان، بس بيوصل للاتزان أسرع.",
-            "أنواع الحفازات: فلزات انتقالية (مثل [[Pt]] و [[Ni]])، جسيمات نانوية بمساحة سطح ضخمة، وإنزيمات بيولوجية عالية التخصص.",
-            "لتجربة تأثير متغير على السرعة: نغيّر متغير واحد بس ونثبّت الباقي، ونقيس السرعة الابتدائية بنفس الطريقة في كل تجربة."
+            "A catalyst lowers the activation energy by providing an alternative pathway, so more particles can react and the rate rises.",
+            "The catalyst is not consumed and it does not change the position of equilibrium or the value of the equilibrium constant. It only gets the system to equilibrium faster.",
+            "Types: transition metals such as [[Pt]] and [[Ni]], nanoparticles with enormous surface area, and highly specific biological enzymes.",
+            "To test one variable: change it alone, hold the rest constant, and measure the initial rate the same way every time."
           ],
           "questions": {
             "easy": [
               {
-                "q": "هل الحفاز بيزيد كمية الناتج النهائية؟ وضح.",
-                "answer": "لأ. الحفاز بيقرّب النظام من الاتزان أسرع بس، لكن كمية الناتج عند الاتزان بتحددها الظروف (تركيزات، حرارة، ضغط) وثابت الاتزان.",
-                "hint": "فرق بين السرعة والاتزان.",
+                "q": "Does a catalyst increase the final amount of product? Explain.",
                 "options": [
-                  "لأ، بيقرّب النظام من الاتزان أسرع بس",
-                  "أيوه، بيزود كمية الناتج عند الاتزان",
-                  "أيوه، بيغيّر قيمة ثابت الاتزان",
-                  "لأ، بيقلل سرعة التفاعل"
+                  "No, it only brings the system to equilibrium faster",
+                  "Yes, it increases the amount of product at equilibrium",
+                  "Yes, it changes the value of the equilibrium constant",
+                  "No, it slows the reaction down"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "No. The equilibrium amount is set by the conditions and the equilibrium constant; the catalyst only shortens the time needed to reach it.",
+                "hint": "Separate rate from equilibrium."
               }
             ],
             "medium": [
               {
-                "q": "إزاي تقيس تأثير مساحة سطح حفاز صلب على سرعة تفاعل؟",
-                "answer": "أستخدم نفس الكتلة من الحفاز بأحجام حبيبات مختلفة (بودرة ناعمة، حبيبات، قطعة واحدة)، ونفس تركيز المتفاعلات ونفس الحرارة، وأقيس حجم الغاز المتصاعد كل [[10 ثواني]] وأرسم الحجم مع الزمن.",
-                "hint": "نفس الكتلة، مساحة مختلفة."
+                "q": "How would you measure the effect of a solid catalyst's surface area on reaction rate?",
+                "answer": "Use the same mass of catalyst in different particle sizes (fine powder, granules, one lump), the same reactant concentration and the same temperature, then record the volume of gas evolved every [[10 s]] and plot volume against time.",
+                "hint": "Same mass, different area."
               }
             ],
             "hard": [
               {
-                "q": "منحنى طاقة لتفاعل: طاقة التنشيط الأمامية [[120 kJ/mol]] والخلفية [[60 kJ/mol]]. إيه نوع التفاعل الحراري؟ وإيه تأثير حفاز بيقلل طاقة التنشيط [[40 kJ/mol]]؟",
-                "answer": "[[ΔH = 120 − 60 = +60 kJ/mol]] يعني تفاعل ماص للحرارة. الحفاز بيقلل طاقة التنشيط الأمامية والخلفية بنفس المقدار ([[80]] و [[20]])، فالاتزان مش بيتغير لكن الوصول ليه بيبقى أسرع.",
-                "hint": "ΔH = Ea(f) − Ea(r)."
+                "q": "An energy profile shows forward activation energy [[120 kJ/mol]] and reverse [[60 kJ/mol]]. What type of reaction is it, and what does a catalyst that lowers the activation energy by [[40 kJ/mol]] change?",
+                "answer": "[[ΔH = 120 − 60 = +60 kJ/mol]], so it is endothermic. The catalyst lowers both the forward and reverse barriers by the same amount (to [[80]] and [[20]]), so equilibrium is unchanged but it is reached faster.",
+                "hint": "ΔH = Ea(forward) − Ea(reverse)."
               }
             ]
           }
@@ -318,7 +318,7 @@ window.STUDY_DATA = {
           "id": "chem-2-06",
           "code": "CH.2.06",
           "week": "Week 11 - Week 12",
-          "title": "التفاعل العكسي والاتزان الديناميكي ومبدأ لوشاتلييه",
+          "title": "Reversible reactions, dynamic equilibrium and Le Chatelier's principle",
           "outcome": "Explain the meaning of reversible reaction, dynamic equilibrium, and state Le Châtelier's Principle. Apply these concepts to predict the change that will occur when a stress is applied to a system at equilibrium.",
           "concepts": [
             "Chemical equilibria; reversible reactions; dynamic equilibrium",
@@ -336,38 +336,38 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "How does equilibrium impact our daily life?",
           "summary": [
-            "الاتزان الديناميكي: التفاعل الأمامي والعكسي بيحصلوا بنفس السرعة، فالتركيزات ثابتة لكن التفاعل مش واقف.",
-            "مبدأ لوشاتلييه: لو أثّرنا على نظام في اتزان (تركيز، ضغط، حرارة)، النظام بيقاوم التغيير وبيتحرك في الاتجاه اللي يقلله.",
-            "ثابت الاتزان [[Kc]] بيتغير بالحرارة بس؛ الضغط والتركيز والحفاز بيغيّروا الموضع مش قيمة K.",
-            "تطبيقات صناعية: عملية هابر لتصنيع الأمونيا (حرارة وضغط عاليين وحفاز حديد) وعملية التلامس لحمض الكبريتيك."
+            "Dynamic equilibrium means the forward and reverse reactions run at the same rate: concentrations stay constant, but the reaction has not stopped.",
+            "Le Chatelier's principle: when a system at equilibrium is disturbed, it shifts in the direction that opposes the change.",
+            "[[Kc]] changes with temperature only. Pressure, concentration and a catalyst change the position of equilibrium, not the value of K.",
+            "Industrial applications: the Haber process for ammonia (high pressure, moderate heat, iron catalyst) and the Contact process for sulfuric acid."
           ],
           "questions": {
             "easy": [
               {
-                "q": "لو زوّدنا تركيز المتفاعلات في نظام في اتزان، الاتزان بيتحرك فين؟",
-                "answer": "ناحية النواتج (الاتجاه الأمامي) لتقليل الزيادة، فكمية النواتج بتزيد لحد اتزان جديد.",
-                "hint": "النظام بيقاوم الزيادة.",
+                "q": "If the concentration of the reactants is increased in a system at equilibrium, which way does it shift?",
                 "options": [
-                  "ناحية النواتج لحد اتزان جديد",
-                  "ناحية المتفاعلات",
-                  "مش بيتحرك، بس K بتتغير",
-                  "الاتزان بيتوقف"
+                  "Towards the products, until a new equilibrium is reached",
+                  "Towards the reactants",
+                  "It does not move, but K changes",
+                  "The reaction stops"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "Towards the products, until a new equilibrium is established with more product.",
+                "hint": "The system opposes the increase."
               }
             ],
             "medium": [
               {
-                "q": "للتفاعل [[N₂ + 3H₂ ⇌ 2NH₃]] (طارد للحرارة)، إيه الظروف اللي تزود الناتج؟",
-                "answer": "ضغط عالي (بيقلل عدد المولات الغازية من 4 لـ 2)، وحرارة منخفضة (التفاعل طارد)، وزياادة تركيز المتفاعلات وسحب الأمونيا. الحفاز بيسرّع الوصول للاتزان بس. عمليًا بنستخدم حرارة متوسطة (~[[450°C]]) لأن الحرارة المنخفضة بطيئة جدًا.",
-                "hint": "عدّ مولات الغاز على كل ناحية."
+                "q": "For [[N₂ + 3H₂ ⇌ 2NH₃]] (exothermic), which conditions increase the ammonia yield?",
+                "answer": "High pressure, because it shifts to the side with fewer gas moles (4 to 2), low temperature because the reaction is exothermic, plus more reactants and removal of ammonia. A catalyst only speeds up reaching equilibrium. In practice a moderate temperature (about [[450 °C]]) is used because low temperature is far too slow.",
+                "hint": "Count gas moles on each side."
               }
             ],
             "hard": [
               {
-                "q": "اكتب تعبير [[Kc]] للتفاعل [[2SO₂ + O₂ ⇌ 2SO₃]]، وقول إيه اللي يحصل لقيمة K لو رفعنا الضغط.",
-                "answer": "[[Kc = [SO₃]² / ([SO₂]²[O₂])]]. رفع الضغط بيزود الناتج (ناحية مولات أقل) لكنه مش بيغيّر قيمة [[Kc]] نفسها، لأن K بتعتمد على درجة الحرارة بس.",
-                "hint": "K ثابت عند حرارة ثابتة."
+                "q": "Write the [[Kc]] expression for [[2SO₂ + O₂ ⇌ 2SO₃]] and say what happens to K if the pressure is raised.",
+                "answer": "[[Kc = [SO₃]² / ([SO₂]²[O₂])]]. Raising the pressure increases the amount of product (fewer gas moles on that side), but it does not change the value of [[Kc]], because K depends on temperature alone.",
+                "hint": "K is constant at constant temperature."
               }
             ]
           }
@@ -376,7 +376,7 @@ window.STUDY_DATA = {
           "id": "chem-2-07",
           "code": "CH.2.07",
           "week": "Week 13 - Week 14",
-          "title": "الأحماض الضعيفة والمحاليل المنظمة و Ksp",
+          "title": "Weak acids, buffers and Ksp",
           "outcome": "Explain qualitatively the extent of dissociation of strong and weak acids and bases. Use the common ion effect to explain buffers in terms of pH, Ka, pKa, Kw and Ksp. Calculate related quantities.",
           "concepts": [
             "Ionic equilibria",
@@ -399,63 +399,63 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "How could you analyze the data of water treatment?",
           "summary": [
-            "الحمض القوي بيتفكك تمامًا، والضعيف بيتفكك جزئيًا وله ثابت تفكك [[Ka]] (و [[pKa = -log Ka]]). الماء نفسه له [[Kw = [H⁺][OH⁻] = 10⁻¹⁴]] عند [[25°C]].",
-            "المحلول المنظم (buffer) بيتكون من حمض ضعيف مع ملحه أو قاعدة ضعيفة مع ملحها، وبيقاوم تغير الـ pH؛ في الدم [[H₂CO₃/HCO₃⁻]] هو المنظم الأساسي.",
-            "تأثير الأيون المشترك (common ion) بيقلل ذوبانية الملح أو تفكك الحمض الضعيف؛ و [[Ksp]] بيوصف ذوبانية الأملاح قليلة الذوبان.",
-            "اختيار الدليل (indicator) بيتوقف على مدى تغير pH عند نقطة التكافؤ، وده بيتأثر بقوة الحمض والقاعدة."
+            "A strong acid dissociates completely, a weak one partially with a constant [[Ka]] ([[pKa = −log Ka]]). Water itself has [[Kw = [H⁺][OH⁻] = 10⁻¹⁴]] at [[25 °C]].",
+            "A buffer is a weak acid with its salt, or a weak base with its salt, and it resists pH change. In blood the [[H₂CO₃/HCO₃⁻]] pair is the main buffer.",
+            "The common ion effect suppresses the dissociation of a weak acid or the solubility of a salt; [[Ksp]] describes the solubility of sparingly soluble salts.",
+            "Choosing an indicator depends on how steeply pH changes at the equivalence point, which depends on the strengths of the acid and base involved."
           ],
           "questions": {
             "easy": [
               {
-                "q": "إيه معنى [[pH = 3]] بالنسبة لتركيز [[H⁺]]؟",
-                "answer": "[[[H⁺] = 10⁻³ mol/L]]، يعني محلول حمضي.",
-                "hint": "pH = −log[H⁺].",
+                "q": "What does [[pH = 3]] mean for the hydrogen ion concentration?",
                 "accept": [
                   "10^-3",
                   "10⁻³",
                   "0.001",
                   "1e-3",
                   "10-3"
-                ]
+                ],
+                "answer": "[[[H⁺] = 10⁻³ mol/L]], so the solution is acidic.",
+                "hint": "pH = −log[H⁺]."
               }
             ],
             "medium": [
               {
-                "q": "ليه بنضيف [[CH₃COONa]] مع [[CH₃COOH]] لعمل محلول منظم؟",
-                "answer": "الملح بيدي أيون [[CH₃COO⁻]] المشترك، وده بيمنع تفكك الحمض الضعيف أكتر وبيخلق خزان أيونات: لو أضفنا حمض، الأنيونات بتعادله؛ ولو أضفنا قاعدة، الحمض الضعيف بيعادلها، فالـ pH بيتغير قليل جدًا.",
-                "hint": "الأيون المشترك + زوج حمض/قاعدة."
+                "q": "Why is [[CH₃COONa]] added together with [[CH₃COOH]] to make a buffer?",
+                "answer": "The salt supplies the common ion [[CH₃COO⁻]], which suppresses further dissociation of the weak acid and creates a reservoir: added acid is neutralised by the anion, added base by the weak acid, so the pH barely moves.",
+                "hint": "Common ion plus an acid/base pair."
               }
             ],
             "hard": [
               {
-                "q": "ملح [[MX₂]] له [[Ksp = 1.8 × 10⁻⁶]]. احسب ذوبانيته بالمول/لتر.",
-                "answer": "لو الذوبانية [[s]]: [[Ksp = (s)(2s)² = 4s³]]، إذن [[s³ = 1.8×10⁻⁶ ÷ 4 = 4.5×10⁻⁷]]، و [[s ≈ 7.7×10⁻³ mol/L]].",
-                "hint": "كل مول بيدي مول M²⁺ و2 مول X⁻.",
+                "q": "A salt [[MX₂]] has [[Ksp = 1.8 × 10⁻⁶]]. Calculate its molar solubility.",
                 "accept": [
                   "7.7e-3",
                   "0.0077",
                   "7.7×10⁻³",
                   "7.7x10^-3",
                   "7.7"
-                ]
+                ],
+                "answer": "With solubility [[s]]: [[Ksp = (s)(2s)² = 4s³]], so [[s³ = 1.8×10⁻⁶ ÷ 4 = 4.5×10⁻⁷]] and [[s ≈ 7.7×10⁻³ mol/L]].",
+                "hint": "Each mole gives one M²⁺ and two X⁻."
               }
             ]
           }
         }
-      ],
-      "sample": false
+      ]
     },
     {
       "id": "phys",
-      "name": "الفيزياء",
+      "name": "Physics",
       "icon": "atom",
+      "color": "#4338ca",
       "doc": "Physics L.O. 1st Term Grade 11 — 2020",
-      "note": "الملف ده هو اللي انت بعته، ومكتوب عليه 2020. فيه عنوانين مكررين (3 و4 Direct Current Circuits، و6 و7 Magnetic Fields & Forces)، ومفيش أكواد ولا أسابيع مطبوعة. راجعه على قائمة مدرستك.",
+      "note": "This is the document you supplied, headed 2020. Two titles repeat (3 and 4 Direct Current Circuits; 6 and 7 Magnetic Fields & Forces), and no codes or weeks are printed. Check it against your school's list.",
       "los": [
         {
           "id": "phys-1",
           "code": "LO 1",
-          "title": "قانون الجذب العام",
+          "title": "General law of gravitation",
           "outcome": "Determine the gravitational force between bodies, deduce the factors affecting gravitational field intensity, and calculate orbital and escape velocities of satellites.",
           "concepts": [
             "Newton's Law of Universal Gravitation",
@@ -477,53 +477,51 @@ window.STUDY_DATA = {
             "Compare the free fall acceleration on Earth and on the Moon"
           ],
           "summary": [
-            "قانون الجذب العام: [[F = G m₁m₂ / r²]]، والقوة بتتناسب عكسيًا مع مربع المسافة (inverse square law).",
-            "شدة المجال الجاذبي [[g = GM / r²]]، وبتقل مع الارتفاع؛ و g على سطح الأرض [[9.8 m/s²]].",
-            "سرعة المدار [[v = √(GM / r)]]، وسرعة الإفلات [[v_esc = √(2GM / R)]] — الإفلات أكبر من المدار بجزر 2.",
-            "الأقمار الصناعية: سرعة الإطلاق لازم توصل لسرعة الإفلات عشان الجسم يخرج من مجال الأرض."
+            "Newton's law: [[F = G m₁m₂ / r²]], an inverse square law in the separation.",
+            "Field strength is [[g = GM / r²]] and falls with height; at Earth's surface [[g = 9.8 m/s²]].",
+            "Orbital speed [[v = √(GM / r)]] and escape speed [[v_esc = √(2GM / R)]]: escape is √2 times the orbital value at the same radius.",
+            "A satellite needs escape velocity to leave Earth's field entirely; below that it stays in orbit."
           ],
           "questions": {
             "easy": [
               {
-                "q": "لو المسافة بين جسمين اتضاعفت، القوة الجاذبية بتبقى كام مرة؟",
-                "answer": "ربع القوة، لأن القوة بتتناسب عكسيًا مع مربع المسافة [[F ∝ 1/r²]].",
-                "hint": "مربع المسافة.",
+                "q": "If the distance between two bodies doubles, what happens to the gravitational force?",
                 "options": [
-                  "ربع القوة",
-                  "نص القوة",
-                  "ضعف القوة",
-                  "أربع أضعاف القوة"
+                  "It becomes a quarter",
+                  "It becomes half",
+                  "It doubles",
+                  "It becomes four times larger"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "It becomes a quarter, because [[F ∝ 1/r²]].",
+                "hint": "Distance is squared."
               }
             ],
             "medium": [
               {
-                "q": "احسب نسبة [[g]] على كوكب كتلته [[4]] أضعاف الأرض ونصف قطره [[2]] أضعافها.",
-                "answer": "[[g = GM/R²]]، إذن النسبة [[= 4 / 2² = 1]]. شدة المجال على الكوكب تساوي شدة المجال على الأرض.",
-                "hint": "عوّض في النسبة مباشرة.",
+                "q": "A planet has [[4]] times Earth's mass and [[2]] times its radius. What is the ratio of surface gravity to Earth's?",
                 "accept": [
                   "1",
                   "1:1",
-                  "متساويين",
-                  "متساوية"
-                ]
+                  "equal"
+                ],
+                "answer": "[[g = GM/R²]], so the ratio is [[4 / 2² = 1]]: surface gravity is the same as Earth's.",
+                "hint": "Put the numbers straight into the ratio."
               }
             ],
             "hard": [
               {
-                "q": "قمر صناعي بيدور على ارتفاع [[h]] فوق سطح الأرض. اشتق سرعة مداره وقارنها بسرعة قمر على ارتفاع أقل.",
-                "answer": "[[v = √(GM / (R + h))]]. كل ما h يزيد، المقام يزيد، فالسرعة تقل. يعني القمر الأقرب بيدور أسرع وله زمن دورة أقل.",
-                "hint": "نصف قطر المدار = R + h."
+                "q": "Derive the orbital speed of a satellite at height [[h]] above the surface and say how it compares with a lower satellite.",
+                "answer": "[[v = √(GM / (R + h))]]. As h increases the denominator grows, so speed falls: the closer satellite orbits faster and has a shorter period.",
+                "hint": "Orbital radius is R + h."
               }
             ]
-          },
-          "titleEn": "General Law Of Gravitation"
+          }
         },
         {
           "id": "phys-2",
           "code": "LO 2",
-          "title": "المجالات والقوى الكهربية",
+          "title": "Electric fields and forces",
           "outcome": "Explain electrostatic attraction and repulsion with Coulomb's law, identify methods of electrification, and determine total force and field by vector addition.",
           "concepts": [
             "Static electricity",
@@ -547,44 +545,46 @@ window.STUDY_DATA = {
             "Determine where field-free regions exist near a charge distribution"
           ],
           "summary": [
-            "قانون كولوم: [[F = k q₁q₂ / r²]] — قوة بين شحنتين، بتتناسب مع حاصل ضرب الشحنتين وعكسيًا مع مربع المسافة.",
-            "شدة المجال الكهربي [[E = F/q = kQ/r²]]، واتجاهها ناحية الشحنة السالبة وبعيد عن الموجبة؛ خطوط المجال بتخرج من الموجب وتدخل في السالب.",
-            "طرق الشحن: الدلك (friction)، التوصيل (conduction)، والتأثير (induction) — والإلكترونسكوب بيكشف نوع الشحنة.",
-            "القوة الكهربية أقوى بكتير من الجاذبية بين جسيمين صغيرين، وكل واحدة بتخضع لقانون تربيعي عكسي."
+            "Coulomb's law: [[F = k q₁q₂ / r²]], proportional to both charges and inverse-square in separation.",
+            "Field strength [[E = F/q = kQ/r²]], pointing away from positive charge and towards negative. Field lines leave positive charges and enter negative ones.",
+            "Electrification happens by friction, conduction or induction; an electroscope identifies the sign of the charge.",
+            "Electrostatic force is vastly stronger than gravity between small particles, and both obey an inverse square law."
           ],
           "questions": {
             "easy": [
               {
-                "q": "شحنتين متساويتين في النوع: القوة بينهم إيه؟ ومختلفتين؟",
-                "answer": "متساويتين في النوع: تنافر. مختلفتين: تجاذب.",
-                "hint": "المتشابه بيتنافر.",
-                "accept": [
-                  "تنافر وتجاذب",
-                  "تجاذب وتنافر"
-                ]
+                "q": "Two charges of the same sign are placed near each other. What is the force between them? And if the signs are opposite?",
+                "options": [
+                  "Like charges repel; opposite charges attract",
+                  "Like charges attract; opposite charges repel",
+                  "There is no force in either case",
+                  "Both cases attract"
+                ],
+                "correct": 0,
+                "answer": "Like charges repel, opposite charges attract.",
+                "hint": "Like repels."
               }
             ],
             "medium": [
               {
-                "q": "إزاي الإلكترونسكوب يوضح إن جسم مشحون بشحنة سالبة؟",
-                "answer": "لو قرّبت الجسم المشحون سالب من قرص الإلكترونسكوب، الإلكترونات بتتنافر لأسفل للورقتين، فبيتباعدوا. لو الجسم موجب، الإلكترونات بتنجذب لأعلى والورقتين بيقربوا من بعض.",
-                "hint": "فكر في حركة الإلكترونات في الورقتين."
+                "q": "How does an electroscope show that an object carries a negative charge?",
+                "answer": "Bringing a negative object near the cap pushes electrons down into the leaves, so they spread apart. A positive object pulls electrons up and the leaves come together.",
+                "hint": "Follow the electrons in the leaves."
               }
             ],
             "hard": [
               {
-                "q": "شحنتين متساويتين في المقدار ومختلفتين في النوع (dipole). هل فيه نقطة المجال الكلي فيها صفر؟ ولو الشحنتين متساويتين في النوع، فين؟",
-                "answer": "في الـ dipole: بين الشحنتين المجالين في نفس الاتجاه، وبرّاهم الشحنة الأقرب مجالها أقوى، فمفيش نقطة مجالها صفر على الخط الواصل بينهم. لو الشحنتين متساويتين في النوع، النقطة المحايدة بتقع في النص بينهم لأن المجالين متساويين ومتعاكسين.",
-                "hint": "ارسم اتجاه المجال من كل شحنة عند النقطة."
+                "q": "Two equal-magnitude opposite charges form a dipole. Is there any point where the total field is zero? And for two equal like charges?",
+                "answer": "For the dipole: between them both fields point the same way, and outside the nearer charge dominates, so there is no zero point on the axis. For two equal like charges the neutral point sits exactly halfway between them, where the two fields cancel.",
+                "hint": "Draw the field direction from each charge at the point."
               }
             ]
-          },
-          "titleEn": "Electric Fields and Forces"
+          }
         },
         {
           "id": "phys-3",
           "code": "LO 3",
-          "title": "دوائر التيار المستمر: التيار والمقاومة وقانون أوم",
+          "title": "Direct current: current, resistance and Ohm's law",
           "outcome": "Explain conditions for continuous current flow, verify Ohm's law, and use terminal voltage–current graphs to find emf and internal resistance.",
           "concepts": [
             "Dynamic electricity",
@@ -605,56 +605,46 @@ window.STUDY_DATA = {
             "Explain how length and cross-sectional area of a wire affect its resistance"
           ],
           "summary": [
-            "التيار الكهربي هو معدل مرور الشحنة [[I = Q/t]]، وبيستمر لو فيه مصدر قوة دافعة ودائرة مقفولة.",
-            "قانون أوم: [[V = IR]]، والمقاومة [[R = ρL/A]] — بتزيد بالطول وتقل بمساحة المقطع، و ρ خاصية للمادة.",
-            "المصدر الحقيقي له مقاومة داخلية [[r]]، فالجهد الطرفي [[V = ε − Ir]]؛ من رسم V مع I بنستخرج ε (التقاطع) و r (الميل).",
-            "المواد الأومية بيدي رسم V–I خط مستقيم، وغير الأومية (زي المصباح والدايود) لأ."
+            "Current is the rate of charge flow [[I = Q/t]]; it keeps flowing only with an emf and a closed circuit.",
+            "Ohm's law [[V = IR]], and [[R = ρL/A]]: resistance rises with length and falls with cross-sectional area, while ρ belongs to the material.",
+            "A real cell has internal resistance, so terminal voltage is [[V = ε − Ir]]. A plot of V against I gives ε (intercept) and r (gradient).",
+            "Ohmic materials give a straight V–I line; non-ohmic ones such as lamps and diodes do not."
           ],
           "questions": {
             "easy": [
               {
-                "q": "سلك طوله اتضاعف ومساحة مقطعه فضلت ثابتة. مقاومته بتبقى كام؟",
-                "answer": "بتتضاعف، لأن [[R ∝ L]].",
-                "hint": "R = ρL/A.",
-                "accept": [
-                  "تتضاعف",
-                  "بتتضاعف",
-                  "تزيد للضعف"
-                ]
+                "q": "A wire's length is doubled while its cross-sectional area stays the same. What happens to its resistance?",
+                "options": [
+                  "It doubles",
+                  "It halves",
+                  "It stays the same",
+                  "It becomes four times larger"
+                ],
+                "correct": 0,
+                "answer": "It doubles, because [[R ∝ L]].",
+                "hint": "R = ρL/A."
               }
             ],
             "medium": [
               {
-                "q": "بطارية [[ε = 12 V]] و [[r = 2 Ω]] متصلة بمقاومة [[4 Ω]]. احسب التيار والجهد الطرفي.",
-                "answer": "[[I = ε/(R+r) = 12/6 = 2 A]]، والجهد الطرفي [[V = ε − Ir = 12 − 4 = 8 V]].",
-                "hint": "المقاومة الكلية R + r.",
-                "accept": [
-                  "2 A",
-                  "2",
-                  "8 V",
-                  "8"
-                ]
+                "q": "A battery with [[ε = 12 V]] and [[r = 2 Ω]] is connected to a [[4 Ω]] resistor. Find the current and the terminal voltage.",
+                "answer": "[[I = ε/(R+r) = 12/6 = 2 A]] and terminal voltage [[V = ε − Ir = 12 − 4 = 8 V]].",
+                "hint": "Total resistance is R + r."
               }
             ],
             "hard": [
               {
-                "q": "من رسم بياني للجهد الطرفي مع التيار: عند [[I = 0]] الجهد [[6 V]]، وعند [[I = 2 A]] الجهد [[4 V]]. إيه ε و r؟",
-                "answer": "[[ε = 6 V]] (التقاطع مع محور الجهد عند تيار صفر). الميل [[= (4 − 6)/2 = −1 Ω]]، إذن المقاومة الداخلية [[r = 1 Ω]].",
-                "hint": "V = ε − Ir معادلة خط مستقيم.",
-                "accept": [
-                  "6 V و 1 Ω",
-                  "6,1",
-                  "6 و 1"
-                ]
+                "q": "On a terminal-voltage against current graph, V is [[6 V]] at [[I = 0]] and [[4 V]] at [[I = 2 A]]. What are ε and r?",
+                "answer": "[[ε = 6 V]] from the intercept. The gradient is [[(4 − 6)/2 = −1 Ω]], so the internal resistance is [[r = 1 Ω]].",
+                "hint": "V = ε − Ir is a straight line."
               }
             ]
-          },
-          "titleEn": "Direct Current Circuits"
+          }
         },
         {
           "id": "phys-4",
           "code": "LO 4",
-          "title": "توصيل المقاومات وقوانين كيرشوف",
+          "title": "Resistor networks and Kirchhoff's laws",
           "outcome": "Determine net resistance of series and parallel combinations and analyze multi-loop DC circuits using Kirchhoff's laws.",
           "concepts": [
             "Connections of resistors (series and parallel)",
@@ -668,48 +658,47 @@ window.STUDY_DATA = {
             "Use Kirchhoff's laws to solve for current and voltage in a multi-loop DC circuit"
           ],
           "summary": [
-            "التوصيل على التوالي: المقاومة الكلية [[R = R₁ + R₂ + …]] والتيار ثابت في كل المقاومات.",
-            "التوصيل على التوازي: [[1/R = 1/R₁ + 1/R₂ + …]] والجهد ثابت، والمقاومة الكلية أصغر من أصغر مقاومة.",
-            "قانون كيرشوف للتيار: مجموع التيارات الداخلة لنقطة = الخارجة. وقانون الجهد: مجموع فروق الجهد في أي مسار مقفول = صفر.",
-            "أكبر تيار من المصدر بياخده التوصيل على التوازي (مقاومة أقل)، وأقل تيار من التوصيل على التوالي."
+            "Series: [[R = R₁ + R₂ + …]] and the same current flows through every resistor.",
+            "Parallel: [[1/R = 1/R₁ + 1/R₂ + …]], the voltage is the same across each, and the total resistance is smaller than the smallest resistor.",
+            "Kirchhoff's current law: currents into a junction equal currents out. Voltage law: the sum of potential differences round any closed loop is zero.",
+            "The largest supply current comes from a parallel arrangement, the smallest from a series one."
           ],
           "questions": {
             "easy": [
               {
-                "q": "مقاومتين [[6 Ω]] و [[3 Ω]] على التوازي. المقاومة الكلية؟",
-                "answer": "[[1/R = 1/6 + 1/3 = 1/2]]، إذن [[R = 2 Ω]].",
-                "hint": "أصغر من 3.",
+                "q": "Two resistors of [[6 Ω]] and [[3 Ω]] are connected in parallel. What is the total resistance?",
                 "accept": [
                   "2",
                   "2 Ω"
-                ]
+                ],
+                "answer": "[[1/R = 1/6 + 1/3 = 1/2]], so [[R = 2 Ω]].",
+                "hint": "It is smaller than 3."
               }
             ],
             "medium": [
               {
-                "q": "مقاومتين [[6 Ω]] و [[3 Ω]] على التوالي مع بطارية [[9 V]]. التيار؟ والجهد على كل مقاومة؟",
-                "answer": "[[R = 9 Ω]]، [[I = 9/9 = 1 A]]. الجهد: [[6 V]] على 6 Ω و [[3 V]] على 3 Ω.",
-                "hint": "التيار واحد في التوالي.",
+                "q": "A [[6 Ω]] and a [[3 Ω]] resistor are in series with a [[9 V]] battery. Find the current and the voltage across each resistor.",
                 "accept": [
                   "1 A",
                   "1"
-                ]
+                ],
+                "answer": "[[R = 9 Ω]] and [[I = 9/9 = 1 A]]. The voltages are [[6 V]] across the 6 Ω and [[3 V]] across the 3 Ω.",
+                "hint": "The current is the same in series."
               }
             ],
             "hard": [
               {
-                "q": "دائرة فيها مصدرين ومقاومتين (حلقة واحدة). اشرح إزاي قوانين كيرشوف تحل المسألة لما تيار مش عارفين اتجاهه.",
-                "answer": "أفترض اتجاه عشوائي للتيار، وأطبّق قانون الجهد على الحلقة: [[Σε = ΣIR]]. لو الناتج بالسالب، الاتجاه الحقيقي عكس اللي افترضته. الطريقة صح في كل الحالات لأن الإشارات بتصحح الافتراض.",
-                "hint": "الإشارة السالبة معناها اتجاه عكسي."
+                "q": "A single loop has two cells and two resistors. Explain how Kirchhoff's laws solve it when the current direction is unknown.",
+                "answer": "Assume a direction, then apply the voltage law round the loop: [[Σε = ΣIR]]. If the result is negative, the real current runs the other way. The method is valid either way because the signs correct the assumption.",
+                "hint": "A negative answer means the opposite direction."
               }
             ]
-          },
-          "titleEn": "Direct Current Circuits"
+          }
         },
         {
           "id": "phys-5",
           "code": "LO 5",
-          "title": "المكثفات والملفات",
+          "title": "Capacitors and inductors",
           "outcome": "Explain charging and discharging of capacitors, capacitance in series and parallel, RC time constants, and energy stored in an electric field.",
           "concepts": [
             "Capacitor charging and discharging",
@@ -727,50 +716,49 @@ window.STUDY_DATA = {
             "Calculate the energy stored in the electric field inside a fully charged capacitor"
           ],
           "summary": [
-            "السعة [[C = Q/V]]، وبتزيد بمساحة الألواح وتقل بزيادة المسافة بينهم، والوسط العازل (dielectric) بيزودها.",
-            "التوازي: [[C = C₁ + C₂]] (زي مساحة أكبر). التوالي: [[1/C = 1/C₁ + 1/C₂]] (زي مسافة أكبر).",
-            "الشحن والتفريغ بيتابعوا دالة أسية، وثابت الزمن [[τ = RC]] بيحدد سرعة الشحن.",
-            "الطاقة المخزنة [[E = ½CV² = ½QV]]."
+            "Capacitance [[C = Q/V]] rises with plate area and falls with separation; a dielectric between the plates increases it.",
+            "Parallel: [[C = C₁ + C₂]] (more effective area). Series: [[1/C = 1/C₁ + 1/C₂]] (more effective separation).",
+            "Charging and discharging follow an exponential curve with time constant [[τ = RC]].",
+            "Stored energy: [[E = ½CV² = ½QV]]."
           ],
           "questions": {
             "easy": [
               {
-                "q": "مكثف [[C = 4 µF]] متصل بجهد [[10 V]]. الشحنة المخزنة؟",
-                "answer": "[[Q = CV = 4×10⁻⁶ × 10 = 4×10⁻⁵ C]].",
-                "hint": "Q = CV.",
+                "q": "A [[4 µF]] capacitor is connected to [[10 V]]. What charge does it store?",
                 "accept": [
                   "4e-5",
                   "4×10^-5",
                   "4×10⁻⁵",
                   "0.00004"
-                ]
+                ],
+                "answer": "[[Q = CV = 4×10⁻⁶ × 10 = 4×10⁻⁵ C]].",
+                "hint": "Q = CV."
               }
             ],
             "medium": [
               {
-                "q": "ليه المكثفات على التوازي بتجمع مباشرة وعلى التوالي بالمعامل المقلوب؟",
-                "answer": "التوازي: نفس الجهد على كل مكثف ومساحة الألواح الفعّالة بتزيد، فالسعة تجمع. التوالي: نفس الشحنة على كل مكثف والمسافة الفعّالة بين الألواح بتزيد، فالسعة تقل وبتتجمع مقلوبها.",
-                "hint": "فكر في المساحة والمسافة."
+                "q": "Why do capacitors in parallel add directly while those in series add reciprocally?",
+                "answer": "In parallel every capacitor sees the same voltage and the effective plate area increases, so capacitances add. In series every capacitor carries the same charge and the effective separation increases, so the reciprocals add and the total falls.",
+                "hint": "Think area versus separation."
               }
             ],
             "hard": [
               {
-                "q": "دائرة RC فيها [[R = 10 kΩ]] و [[C = 100 µF]]. احسب ثابت الزمن، وقول نسبة الشحن بعد [[2τ]].",
-                "answer": "[[τ = RC = 10⁴ × 10⁻⁴ = 1 s]]. بعد [[2τ]] الشحنة وصلت [[1 − e⁻² ≈ 86%]] من قيمتها النهائية.",
-                "hint": "q = Q(1 − e^(−t/τ)).",
+                "q": "An RC circuit has [[R = 10 kΩ]] and [[C = 100 µF]]. Find the time constant and the fraction charged after [[2τ]].",
                 "accept": [
                   "1",
                   "1 s"
-                ]
+                ],
+                "answer": "[[τ = RC = 10⁴ × 10⁻⁴ = 1 s]]. After [[2τ]] the charge has reached [[1 − e⁻² ≈ 86%]] of its final value.",
+                "hint": "q = Q(1 − e^(−t/τ))."
               }
             ]
-          },
-          "titleEn": "Capacitors & Inductors"
+          }
         },
         {
           "id": "phys-6",
           "code": "LO 6",
-          "title": "المجال المغناطيسي ومصادره",
+          "title": "Magnetic fields and their sources",
           "outcome": "Draw magnetic field patterns, calculate field strength due to wires, loops and solenoids, and locate neutral points between parallel wires.",
           "concepts": [
             "Magnetic field: strength and direction",
@@ -790,52 +778,52 @@ window.STUDY_DATA = {
             "Determine the position of the neutral point near two long parallel wires"
           ],
           "summary": [
-            "خطوط المجال المغناطيسي بتخرج من القطب الشمالي وتدخل في الجنوبي، وبتتقارب حيث المجال أقوى.",
-            "المجال حول سلك مستقيم [[B = µ₀I / (2πr)]]، وفي مركز حلقة [[B = µ₀I / 2R]]، وجوه solenoid [[B = µ₀nI]].",
-            "اتجاه المجال بيتحدد بقاعدة اليد اليمنى (Ampere's rule): الإبهام مع التيار والأصابع بتلف في اتجاه المجال.",
-            "النقطة المحايدة بين سلكين متوازيين هي النقطة اللي فيها المجال الكلي صفر، ومكانها بيتوقف على اتجاه وقيمة التيارين."
+            "Field lines leave the north pole and enter the south pole, and crowd together where the field is strongest.",
+            "Around a straight wire [[B = µ₀I / (2πr)]]; at the centre of a loop [[B = µ₀I / 2R]]; inside a solenoid [[B = µ₀nI]].",
+            "Direction follows the right-hand (Ampere) rule: thumb along the current, fingers curl in the field direction.",
+            "The neutral point between two parallel wires is where the total field is zero; its position depends on the size and direction of each current."
           ],
           "questions": {
             "easy": [
               {
-                "q": "إيه شكل خطوط المجال المغناطيسي حول سلك مستقيم حامل للتيار؟",
-                "answer": "دوائر متمركزة حول السلك، في مستوى عمودي عليه، واتجاهها بقاعدة اليد اليمنى.",
-                "hint": "دوائر مش خطوط مستقيمة.",
+                "q": "What is the shape of the magnetic field lines around a straight current-carrying wire?",
                 "options": [
-                  "دوائر متمركزة حول السلك في مستوى عمودي عليه",
-                  "خطوط مستقيمة موازية للسلك",
-                  "خطوط بتخرج من القطب الشمالي للأرض",
-                  "دوائر في مستوى موازي للسلك"
+                  "Concentric circles around the wire in a plane perpendicular to it",
+                  "Straight lines parallel to the wire",
+                  "Lines leaving Earth's north pole",
+                  "Circles in a plane parallel to the wire"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "Concentric circles in a plane perpendicular to the wire, with direction given by the right-hand rule.",
+                "hint": "Circles, not straight lines."
               }
             ],
             "medium": [
               {
-                "q": "لو التيار في سلك مستقيم اتضاعف والمسافة من السلك اتضاعفت، المجال بيتغير إزاي؟",
-                "answer": "[[B ∝ I/r]]، فالبسط والمقام اتضاعفوا، إذن المجال بيفضل زي ما هو.",
-                "hint": "B = µ₀I/2πr.",
+                "q": "The current in a straight wire doubles and the distance from it also doubles. What happens to the field?",
                 "accept": [
-                  "زي ما هو",
-                  "ما يتغيرش",
-                  "ثابت"
-                ]
+                  "stays the same",
+                  "unchanged",
+                  "same",
+                  "constant"
+                ],
+                "answer": "[[B ∝ I/r]], so doubling both leaves the field unchanged.",
+                "hint": "B = µ₀I/2πr."
               }
             ],
             "hard": [
               {
-                "q": "سلكين متوازيين بتيارين في نفس الاتجاه. فين النقطة المحايدة؟",
-                "answer": "بين السلكين، أقرب للسلك الأقل تيارًا، لأن المجالين في المنطقة دي متضادين في الاتجاه. عندها [[µ₀I₁/(2πx) = µ₀I₂/(2π(d−x))]]، فنحل لـ x.",
-                "hint": "المجالان لازم يتساووا في المقدار ويتعاكسوا في الاتجاه."
+                "q": "Two parallel wires carry currents in the same direction. Where is the neutral point?",
+                "answer": "Between the wires, closer to the smaller current, because there the two fields point in opposite directions. At that point [[µ₀I₁/(2πx) = µ₀I₂/(2π(d−x))]], which is solved for x.",
+                "hint": "The two fields must be equal and opposite."
               }
             ]
-          },
-          "titleEn": "Magnetic Fields & Forces"
+          }
         },
         {
           "id": "phys-7",
           "code": "LO 7",
-          "title": "القوة المغناطيسية على الشحنات والتيار",
+          "title": "Magnetic force on charges and currents",
           "outcome": "Determine magnetic force direction on moving charges and current-carrying wires, explain torque on a loop and how motors and galvanometer-based meters work.",
           "concepts": [
             "Force on a moving charge in a magnetic field",
@@ -851,57 +839,56 @@ window.STUDY_DATA = {
             "Explain how a galvanometer works and how to convert it into an ammeter or a voltmeter"
           ],
           "summary": [
-            "القوة على شحنة متحركة [[F = qvB sinθ]]، واتجاهها بقاعدة اليد اليمنى وعمودية على السرعة والمجال.",
-            "القوة على سلك حامل للتيار [[F = BIL sinθ]]، والعزم على ملف [[τ = N B I A sinθ]] — وده أساس الموتور.",
-            "الموتور بيحول الطاقة الكهربية لحركة دورانية بفضل العزم على الملف في المجال المغناطيسي.",
-            "الجلفانومتر بيتحول لأميتر بمقاومة صغيرة على التوازي (shunt)، وللفولتميتر بمقاومة كبيرة على التوالي."
+            "Force on a moving charge [[F = qvB sinθ]], perpendicular to both velocity and field, direction by the right-hand rule.",
+            "Force on a current-carrying wire [[F = BIL sinθ]], and torque on a coil [[τ = N B I A sinθ]] — the basis of a motor.",
+            "A motor converts electrical energy into rotation because of the torque on the coil in a magnetic field.",
+            "A galvanometer becomes an ammeter with a small shunt in parallel, and a voltmeter with a large resistance in series."
           ],
           "questions": {
             "easy": [
               {
-                "q": "شحنة بتتحرك موازية لخطوط المجال المغناطيسي. القوة المؤثرة عليها؟",
-                "answer": "صفر، لأن [[F = qvB sinθ]] و [[sin 0 = 0]].",
-                "hint": "الزاوية بين v و B.",
+                "q": "A charge moves parallel to the magnetic field lines. What force acts on it?",
                 "options": [
-                  "صفر لأن الشحنة بتتحرك موازية للمجال",
-                  "أكبر ما يمكن لأن الزاوية صفر",
-                  "قوة ثابتة في اتجاه الحركة",
-                  "قوة في اتجاه المجال بس"
+                  "Zero, because the motion is parallel to the field",
+                  "Maximum, because the angle is zero",
+                  "A constant force along the motion",
+                  "A force along the field direction only"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "Zero, because [[F = qvB sinθ]] and [[sin 0 = 0]].",
+                "hint": "The angle between v and B."
               }
             ],
             "medium": [
               {
-                "q": "إزاي تحول جلفانومتر لمقياس فولتميتر؟",
-                "answer": "بتوصل مقاومة كبيرة على التوالي مع الجلفانومتر، عشان معظم الجهد يقع عليها والتيار يفضل صغير.",
-                "hint": "توالي = مقاومة كبيرة."
+                "q": "How do you convert a galvanometer into a voltmeter?",
+                "answer": "Connect a large resistance in series with it, so most of the voltage drops across that resistance and only a small current passes through the meter.",
+                "hint": "Series means a large resistance."
               }
             ],
             "hard": [
               {
-                "q": "اشرح ليه العزم على ملف في مجال مغناطيسي بيعتمد على الزاوية، وإمتى بيبقى أكبر؟",
-                "answer": "[[τ = N B I A sinθ]]، والزاوية هي بين العمودي على مستوى الملف والمجال. العزم أكبر لما [[θ = 90°]] (مستوى الملف موازي للمجال) وبيبقى صفر لما [[θ = 0]] (مستوى الملف عمودي على المجال). في الموتور الـ commutator بيقلب التيار عشان العزم يفضل في نفس الاتجاه.",
-                "hint": "sinθ بتوصل 1 عند 90°."
+                "q": "Explain why the torque on a coil in a magnetic field depends on angle, and when it is largest.",
+                "answer": "[[τ = N B I A sinθ]], where θ is between the field and the normal to the coil plane. The torque is largest at [[θ = 90°]] (coil plane parallel to the field) and zero at [[θ = 0]]. In a motor the commutator reverses the current so the torque keeps the same sense.",
+                "hint": "sinθ peaks at 90°."
               }
             ]
-          },
-          "titleEn": "Magnetic Fields & Forces"
+          }
         }
-      ],
-      "sample": false
+      ]
     },
     {
       "id": "math",
-      "name": "الرياضيات",
+      "name": "Mathematics",
       "icon": "graph",
+      "color": "#7c3aed",
       "doc": "Math: Grade 2, Semester 1 — Modeling with Functions",
+      "note": "The first LO has no code or week printed in the document, so its code (MA.2.01) is inferred from the sequence. Three LOs (MA.2.03, MA.2.04, MA.2.05) are marked \"move to second semester\" beside the code in the document, and are kept here as printed.",
       "los": [
         {
           "id": "math-2-01",
           "code": "MA.2.01",
-          "title": "نمذجة الدوال: كثيرات الحدود والقيمة المطلقة",
-          "note": "الملف مش مطبوع فيه كود ولا أسابيع للـ LO الأول؛ الكود مُستنتج من تسلسل الأكواد (اللي بعده MA.2.02).",
+          "title": "Modeling with functions: polynomials and absolute value",
           "outcome": "Create, interpret and analyze polynomial and absolute value functions that model real-world situations.",
           "concepts": [
             "Polynomial",
@@ -926,48 +913,48 @@ window.STUDY_DATA = {
             "Use multiplicity, the remainder theorem, the factor theorem, the intermediate value theorem, the fundamental theorem of algebra and Descartes' rule of signs"
           ],
           "essentialQuestion": "Why is modeling an indispensable tool? Why do we represent phenomena in multiple ways?",
+          "note": "The document prints no code or week for this LO; the code MA.2.01 is inferred from the sequence (the next one is MA.2.02).",
           "summary": [
-            "دالة كثيرة الحدود شكلها [[f(x) = aₙxⁿ + … + a₁x + a₀]]، ودرجتها [[n]] هي أعلى أس؛ الدرجة بتحدد شكل الرسم وعدد الجذور الممكنة.",
-            "خصائص الرسم: نقاط الانعطاف (turning points) عددها على الأكثر [[n − 1]]، والتماثل، وسلوك الأطراف (even/odd) بيتبعوا الدرجة ومعاملها الرئيسي.",
-            "دالة القيمة المطلقة [[f(x) = |x|]] شكلها V، ولها تطبيقات في المسافات والانحرافات؛ ومعكوس الدالة ممكن يتلاقى جبريًا أو بيانيًا (انعكاس حول [[y = x]]).",
-            "أدوات الجذور: نظرية الباقي، نظرية العامل، نظرية القيمة المتوسطة، النظرية الأساسية للجبر، وقاعدة ديكارت للإشارات."
+            "A polynomial has the form [[f(x) = aₙxⁿ + … + a₁x + a₀]], and its degree [[n]] is the highest power. The degree sets the shape of the graph and the number of possible roots.",
+            "Graph attributes: at most [[n − 1]] turning points; symmetry and end behaviour (even/odd) follow the degree and the leading coefficient.",
+            "The absolute value function [[f(x) = |x|]] has a V shape and models distances and deviations. The inverse of a function can be found algebraically or graphically (reflection in [[y = x]]).",
+            "Root tools: the remainder theorem, the factor theorem, the intermediate value theorem, the fundamental theorem of algebra, and Descartes' rule of signs."
           ],
           "questions": {
             "easy": [
               {
-                "q": "إيه درجة الدالة [[f(x) = 3x⁴ − 2x + 7]]؟ وكام جذر ممكن يكون لها؟",
-                "answer": "الدرجة [[4]]، فممكن يكون لها [[4]] جذور (حقيقية أو مركبة) على الأكثر.",
-                "hint": "أعلى أس = عدد الجذور الأقصى.",
+                "q": "What is the degree of [[f(x) = 3x⁴ − 2x + 7]], and how many roots can it have at most?",
                 "accept": [
                   "4"
-                ]
+                ],
+                "answer": "The degree is [[4]], so it can have at most [[4]] roots (real or complex).",
+                "hint": "Highest power = maximum number of roots."
               }
             ],
             "medium": [
               {
-                "q": "أوجد باقي قسمة [[x³ − 2x + 4]] على [[x − 2]].",
-                "answer": "بنظرية الباقي: [[f(2) = 8 − 4 + 4 = 8]]. الباقي [[8]].",
-                "hint": "عوّض x = 2.",
+                "q": "Find the remainder when [[x³ − 2x + 4]] is divided by [[x − 2]].",
                 "accept": [
                   "8"
-                ]
+                ],
+                "answer": "By the remainder theorem, [[f(2) = 8 − 4 + 4 = 8]]. The remainder is [[8]].",
+                "hint": "Substitute x = 2."
               }
             ],
             "hard": [
               {
-                "q": "دالة كثيرة حدود درجتها [[3]] ومعاملها الرئيسي موجب، وليها جذرين حقيقيين. إيه شكل الرسم وسلوك الأطراف؟",
-                "answer": "درجة فردية ومعامل موجب: الرسم بيطلع لـ [[+∞]] عند [[x → +∞]] و [[−∞]] عند [[x → −∞]]. عدد الجذور الحقيقية فردي عادةً (1 أو 3) لكن الجذر المكرر بيخلي العدد زوجي (2 هنا)، وفيه نقطة انعطاف واحدة على الأكثر.",
-                "hint": "الدرجة الفردية معناها طرفين في اتجاهين مختلفين."
+                "q": "A cubic has a positive leading coefficient and two real roots. Describe the graph's end behaviour and turning points.",
+                "answer": "Odd degree with a positive leading coefficient: the graph rises to [[+∞]] as [[x → +∞]] and falls to [[−∞]] as [[x → −∞]]. A real-root count is usually odd (1 or 3), but a repeated root makes it even (2 here), and there is at most one turning point per degree step: two here.",
+                "hint": "Odd degree means the two ends go opposite ways."
               }
             ]
-          },
-          "titleEn": "Modeling with Functions: Polynomial and Absolute Value Functions"
+          }
         },
         {
           "id": "math-2-02",
           "code": "MA.2.02",
           "week": "Week 05 - Week 06",
-          "title": "الدوال النسبية",
+          "title": "Rational functions",
           "outcome": "Create, interpret and analyze rational functions that model real-world situations.",
           "concepts": [
             "Rational polynomial expressions",
@@ -984,49 +971,52 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "Why is modeling an indispensable tool? Why do we represent phenomena in multiple ways?",
           "summary": [
-            "الدالة النسبية هي نسبة بين كثيرتي حدود؛ مجالها كل الأعداد ما عدا أصفار المقام.",
-            "المقارب الرأسي (vertical asymptote) بيظهر عند أصفار المقام اللي مش بتتشال بالاختصار، والمقارب الأفقي بيتحدد بمقارنة درجة البسط والمقام.",
-            "لو درجة البسط أكبر من المقام بواحد، بيظهر مقارب مائل (oblique) بالقسمة المطولة.",
-            "التبسيط بيشيل العوامل المشتركة، ولو العامل اتشال من المقام بتظهر فتحة (hole) مش مقارب."
+            "A rational function is one polynomial over another. Its domain is every number except the zeros of the denominator.",
+            "A vertical asymptote appears at zeros of the denominator that cancellation does not remove. The horizontal asymptote is set by comparing the degrees of numerator and denominator.",
+            "When the numerator's degree is exactly one more than the denominator's, an oblique (slant) asymptote appears, found by long division.",
+            "Simplifying removes common factors; a factor removed from the denominator leaves a hole, not an asymptote."
           ],
           "questions": {
             "easy": [
               {
-                "q": "إيه مجال الدالة [[f(x) = 1/(x − 3)]]؟",
-                "answer": "كل الأعداد الحقيقية ما عدا [[x = 3]]، وعندها مقارب رأسي.",
-                "hint": "المقام لا يساوي صفر.",
+                "q": "What is the domain of [[f(x) = 1/(x − 3)]]?",
                 "options": [
-                  "كل الأعداد الحقيقية ما عدا 3",
-                  "كل الأعداد الحقيقية",
-                  "الأعداد الأكبر من 3",
-                  "كل الأعداد ما عدا صفر"
+                  "All real numbers except 3",
+                  "All real numbers",
+                  "Numbers greater than 3",
+                  "All numbers except zero"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "All real numbers except [[x = 3]], where there is a vertical asymptote.",
+                "hint": "The denominator cannot be zero."
               }
             ],
             "medium": [
               {
-                "q": "أوجد المقارب الأفقي للدالة [[f(x) = (2x² + 1)/(x² − 4)]].",
-                "answer": "الدرجتين متساويتين، فالمقارب الأفقي [[y = 2/1 = 2]].",
-                "hint": "نسبة المعاملين الرئيسيين."
+                "q": "Find the horizontal asymptote of [[f(x) = (2x² + 1)/(x² − 4)]].",
+                "accept": [
+                  "y=2",
+                  "y = 2",
+                  "2"
+                ],
+                "answer": "The degrees are equal, so the horizontal asymptote is [[y = 2/1 = 2]].",
+                "hint": "Ratio of the leading coefficients."
               }
             ],
             "hard": [
               {
-                "q": "بسّط [[(x² − 9)/(x² + x − 12)]] وحدد المقاربات والفتحات.",
-                "answer": "البسط [[(x−3)(x+3)]] والمقام [[(x+4)(x−3)]]، فبعد الاختصار [[f(x) = (x+3)/(x+4)]] مع شرط [[x ≠ 3]]. فيه فتحة عند [[x = 3]]، ومقارب رأسي عند [[x = −4]]، ومقارب أفقي [[y = 1]].",
-                "hint": "اختصر الأول وبعدين شوف المقام."
+                "q": "Simplify [[(x² − 9)/(x² + x − 12)]] and state its asymptotes and holes.",
+                "answer": "Numerator [[(x−3)(x+3)]], denominator [[(x+4)(x−3)]], so [[f(x) = (x+3)/(x+4)]] with [[x ≠ 3]]. There is a hole at [[x = 3]], a vertical asymptote at [[x = −4]], and a horizontal asymptote [[y = 1]].",
+                "hint": "Factor first, then look at the denominator."
               }
             ]
-          },
-          "titleEn": "Modeling with Functions: Rational Functions"
+          }
         },
         {
           "id": "math-2-03",
           "code": "MA.2.03",
           "week": "Week 07 - Week 10",
-          "note": "مكتوب في المستند جانب الكود: (move to second semester).",
-          "title": "التباديل والتوافيق ونظرية ذات الحدين",
+          "title": "Permutations, combinations and the binomial theorem",
           "outcome": "Represent, analyze and solve counting problems.",
           "concepts": [
             "Fundamental Counting Principle",
@@ -1043,52 +1033,51 @@ window.STUDY_DATA = {
             "Use factorials to count combinations"
           ],
           "essentialQuestion": "Is order really important? Why predict the future?",
+          "note": "The document marks this code \"move to second semester\".",
           "summary": [
-            "مبدأ العد الأساسي: لو عندك خيارات متتالية، عدد الطرق = حاصل ضرب عدد الخيارات في كل خطوة.",
-            "التبديل [[nPr = n!/(n−r)!]] لما الترتيب مهم، والتوفيق [[nCr = n!/(r!(n−r)!)] ] لما الترتيب مش مهم.",
-            "لو فيه عناصر متكررة، بنقسم على مضروب تكرار كل عنصر: [[n!/(n₁!n₂!…)]].",
-            "السؤال الحاكم دايمًا: هل الترتيب بيفرق؟ لو أيوه تبديل، لو لأ توفيق."
+            "Fundamental counting principle: for successive choices, the number of ways is the product of the number of choices at each step.",
+            "Permutations [[nPr = n!/(n−r)!]] when order matters; combinations [[nCr = n!/(r!(n−r)!)] ] when order does not.",
+            "With repeated elements, divide by the factorial of each repetition: [[n!/(n₁!n₂!…)]].",
+            "The deciding question is always: does order matter? If yes, permutations; if no, combinations."
           ],
           "questions": {
             "easy": [
               {
-                "q": "كام طريقة ترتب بيها [[4]] كتب مختلفة على رف؟",
-                "answer": "[[4! = 24]] طريقة.",
-                "hint": "تبديل كامل.",
+                "q": "In how many ways can [[4]] different books be arranged on a shelf?",
                 "accept": [
                   "24"
-                ]
+                ],
+                "answer": "[[4! = 24]] ways.",
+                "hint": "A full permutation."
               }
             ],
             "medium": [
               {
-                "q": "كام طريقة تختار [[3]] طلاب من [[10]] لتكوين لجنة؟",
-                "answer": "[[10C3 = 10!/(3!·7!) = 120]] طريقة.",
-                "hint": "الترتيب مش مهم.",
+                "q": "In how many ways can [[3]] students be chosen from [[10]] to form a committee?",
                 "accept": [
                   "120"
-                ]
+                ],
+                "answer": "[[10C3 = 10!/(3!·7!) = 120]] ways.",
+                "hint": "Order does not matter."
               }
             ],
             "hard": [
               {
-                "q": "كام كلمة مختلفة ممكن تتكوّن من حروف كلمة [[LEVEL]]؟",
-                "answer": "[[5!/(2!·2!) = 120/4 = 30]]، لأن حرف [[L]] متكرر مرتين و [[E]] متكرر مرتين.",
-                "hint": "اقسم على مضروب تكرار كل حرف.",
+                "q": "How many different words can be formed from the letters of [[LEVEL]]?",
                 "accept": [
                   "30"
-                ]
+                ],
+                "answer": "[[5!/(2!·2!) = 120/4 = 30]], because [[L]] repeats twice and [[E]] repeats twice.",
+                "hint": "Divide by the factorial of each repeated letter."
               }
             ]
-          },
-          "titleEn": "Permutations, Combinations and the Binomial Theorem"
+          }
         },
         {
           "id": "math-2-04",
           "code": "MA.2.04",
           "week": "Week 11 - Week 11",
-          "note": "مكتوب في المستند جانب الكود: (move to second semester).",
-          "title": "نظرية ذات الحدين",
+          "title": "The binomial theorem",
           "outcome": "Know and apply the Binomial Theorem.",
           "concepts": [
             "Pascal's Triangle",
@@ -1099,51 +1088,54 @@ window.STUDY_DATA = {
             "Explain the expansion of (x+y)^n in powers of x and y for a positive integer n"
           ],
           "essentialQuestion": "Is order really important? Why predict the future?",
+          "note": "The document marks this code \"move to second semester\".",
           "summary": [
-            "نظرية ذات الحدين: [[(x + y)ⁿ = Σ nCr x^(n−r) y^r]] من [[r = 0]] لـ [[n]].",
-            "معاملات المفكوك هي صف [[n]] في مثلث باسكال، ومجموع كل صف = [[2ⁿ]].",
-            "حدود المفكوك عددها [[n + 1]]، وأسس x بتنقص وأسس y بتزيد بمقدار واحد في كل حد.",
-            "الحد العام [[T_(r+1) = nCr x^(n−r) y^r]] — بيفيد لإيجاد حد معين من غير فك الكل."
+            "Binomial theorem: [[(x + y)ⁿ = Σ nCr x^(n−r) y^r]] for [[r = 0]] to [[n]].",
+            "The coefficients are row [[n]] of Pascal's triangle, and each row sums to [[2ⁿ]].",
+            "The expansion has [[n + 1]] terms; powers of x fall and powers of y rise by one from term to term.",
+            "The general term [[T_(r+1) = nCr x^(n−r) y^r]] finds one term without expanding everything."
           ],
           "questions": {
             "easy": [
               {
-                "q": "فك [[(x + 1)³]].",
+                "q": "Expand [[(x + 1)³]].",
+                "accept": [
+                  "x^3+3x^2+3x+1",
+                  "x³ + 3x² + 3x + 1"
+                ],
                 "answer": "[[x³ + 3x² + 3x + 1]].",
-                "hint": "صف باسكال الثالث: 1 3 3 1."
+                "hint": "Third Pascal row: 1 3 3 1."
               }
             ],
             "medium": [
               {
-                "q": "إيه الحد الرابع في مفكوك [[(x + 2)⁵]]؟",
-                "answer": "الحد الرابع [[r = 3]]: [[5C3 x² 2³ = 10 × 8 x² = 80x²]].",
-                "hint": "T_(r+1) مع r = 3.",
+                "q": "What is the fourth term in the expansion of [[(x + 2)⁵]]?",
                 "accept": [
                   "80x^2",
                   "80x²",
                   "80 x²"
-                ]
+                ],
+                "answer": "The fourth term has [[r = 3]]: [[5C3 x² 2³ = 10 × 8 x² = 80x²]].",
+                "hint": "T_(r+1) with r = 3."
               }
             ],
             "hard": [
               {
-                "q": "إيه مجموع معاملات مفكوك [[(2x − 1)⁶]]؟",
-                "answer": "مجموع المعاملات = قيمة المفكوك عند [[x = 1]] = [[(2 − 1)⁶ = 1]].",
-                "hint": "عوّض x = 1.",
+                "q": "What is the sum of the coefficients in the expansion of [[(2x − 1)⁶]]?",
                 "accept": [
                   "1"
-                ]
+                ],
+                "answer": "The sum of the coefficients is the value of the expansion at [[x = 1]], which is [[(2 − 1)⁶ = 1]].",
+                "hint": "Substitute x = 1."
               }
             ]
-          },
-          "titleEn": "Binomial Theorem"
+          }
         },
         {
           "id": "math-2-05",
           "code": "MA.2.05",
           "week": "Week 12 - Week 14",
-          "note": "مكتوب في المستند جانب الكود: (move to second semester).",
-          "title": "الاحتمالات",
+          "title": "Probability",
           "outcome": "Use rules of probability to solve problems and predict behavior.",
           "concepts": [
             "Probability",
@@ -1166,65 +1158,65 @@ window.STUDY_DATA = {
             "Calculate expected values and use them to solve problems (heritable traits and diseases)"
           ],
           "essentialQuestion": "What is fair? What is luck? What would the world be without risk?",
+          "note": "The document marks this code \"move to second semester\".",
           "summary": [
-            "الاحتمال رقم بين [[0]] و [[1]]: [[P = عدد النواتج المناسبة / عدد النواتج الكلية]] في النموذج المنتظم.",
-            "الأحداث المستقلة: [[P(A و B) = P(A) × P(B)]]. الأحداث المتنافية: [[P(A أو B) = P(A) + P(B)]].",
-            "الاحتمال الشرطي [[P(B|A)]] بيغيّر المقام لمجموعة النواتج الممكنة بعد وقوع A.",
-            "القيمة المتوقعة = مجموع (كل ناتج × احتماله)، وبتستخدم في الوراثة وتقدير المخاطر."
+            "Probability is a number between [[0]] and [[1]]: [[P = favourable outcomes / total outcomes]] in a uniform model.",
+            "Independent events: [[P(A and B) = P(A) × P(B)]]. Mutually exclusive events: [[P(A or B) = P(A) + P(B)]].",
+            "Conditional probability [[P(B|A)]] changes the denominator to the outcomes possible once A has happened.",
+            "Expected value is the sum of (each outcome × its probability); it is used in genetics and risk estimates."
           ],
           "questions": {
             "easy": [
               {
-                "q": "احتمال ظهور رقم زوجي عند رمي حجر نرد؟",
-                "answer": "[[3/6 = 1/2]]، لأن النواتج الزوجية [[2, 4, 6]].",
-                "hint": "عد النواتج المناسبة.",
+                "q": "What is the probability of an even number when a die is rolled?",
                 "accept": [
                   "1/2",
                   "0.5",
                   "50%"
-                ]
+                ],
+                "answer": "[[3/6 = 1/2]], because the even outcomes are [[2, 4, 6]].",
+                "hint": "Count the favourable outcomes."
               }
             ],
             "medium": [
               {
-                "q": "رميتين متتاليتين لعملة عادلة. إيه احتمال ظهور صورة في الاتنين؟",
-                "answer": "الأحداث مستقلة: [[1/2 × 1/2 = 1/4]].",
-                "hint": "اضرب الاحتمالات.",
+                "q": "A fair coin is tossed twice. What is the probability of heads both times?",
                 "accept": [
                   "1/4",
                   "0.25",
                   "25%"
-                ]
+                ],
+                "answer": "The tosses are independent: [[1/2 × 1/2 = 1/4]].",
+                "hint": "Multiply the probabilities."
               }
             ],
             "hard": [
               {
-                "q": "أب وأم حاملين لصفة متنحية (Aa × Aa). إيه احتمال إن طفلين من ثلاثة يبقوا حاملين للصفة (Aa)؟",
-                "answer": "احتمال Aa في الطفل = [[1/2]]. نستخدم ذات الحدين: [[3C2 (1/2)²(1/2)¹ = 3 × 1/8 = 3/8]].",
-                "hint": "توزيع ذات الحدين على 3 أطفال.",
+                "q": "Two carrier parents (Aa × Aa). What is the probability that two of three children are carriers (Aa)?",
                 "accept": [
                   "3/8",
                   "0.375"
-                ]
+                ],
+                "answer": "The probability of Aa in one child is [[1/2]]. Using the binomial: [[3C2 (1/2)²(1/2)¹ = 3 × 1/8 = 3/8]].",
+                "hint": "A binomial distribution over 3 children."
               }
             ]
-          },
-          "titleEn": "Probability"
+          }
         }
-      ],
-      "sample": false
+      ]
     },
     {
       "id": "mech",
-      "name": "الميكانيكا",
+      "name": "Mechanics",
       "icon": "gear",
+      "color": "#b45309",
       "doc": "Mechanics: Grade 2, Semester 1 — Change, Equilibrium and Cycles",
       "los": [
         {
           "id": "mech-2-01",
           "code": "ME.2.01",
           "week": "Week 01 - Week 04",
-          "title": "نمذجة قوة الاحتكاك في مسائل نيوتن",
+          "title": "Modeling the force of friction in Newtonian problems",
           "outcome": "Students will be able to model the force of friction when analyzing applied problems in Newtonian mechanics.",
           "concepts": [
             "Kinetic friction",
@@ -1241,48 +1233,49 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "Why do we need the friction in our life?",
           "summary": [
-            "الاحتكاك السكوني (static) بيمنع الحركة وبيقدر يوصل لأقصى قيمة [[f_s(max) = µ_s N]]، والحركي (kinetic) بيقاوم الحركة وقيمته [[f_k = µ_k N]] وأقل من السكوني.",
-            "القوة العمودية [[N]] مش دايمًا [[mg]]: على سطح مائل [[N = mg cosθ]]، ولو فيه قوة مائلة بتغيّرها.",
-            "زاوية الاحتكاك [[tan θ = µ]]، ودي بتتقاس عمليًا بميل السطح لحد ما الجسم يبدأ يتحرك.",
-            "رسم الجسم الحر (free-body diagram) أساس الحل: كل القوى على الجسم في الاتجاهين الموازي والعمودي على السطح."
+            "Static friction holds a body still and can rise to a maximum [[f_s(max) = µ_s N]]. Kinetic friction opposes a body already moving, with [[f_k = µ_k N]], smaller than the static maximum.",
+            "The normal force [[N]] is not always [[mg]]: on a slope [[N = mg cosθ]], and an angled applied force changes it.",
+            "The angle of friction satisfies [[tan θ = µ]]; it is measured in practice by tilting the surface until the body just starts to slide.",
+            "The free-body diagram is the basis of the solution: every force on the body, resolved parallel and perpendicular to the surface."
           ],
           "questions": {
             "easy": [
               {
-                "q": "إيه الفرق بين الاحتكاك السكوني والحركي؟",
-                "answer": "السكوني بيأثر على جسم ساكن وبيمنع بدء الحركة وبيقدر يزيد لحد قيمة عظمى [[µ_s N]]. الحركي بيأثر على جسم بيتحرك بالفعل وقيمته ثابتة تقريبًا [[µ_k N]] وأقل من السكوني.",
-                "hint": "واحد قبل الحركة والتاني بعدها.",
+                "q": "What is the difference between static and kinetic friction?",
                 "options": [
-                  "السكوني بيمنع بدء الحركة وله قيمة عظمى، والحركي بيقاوم حركة شغالة وقيمته أقل",
-                  "السكوني أصغر من الحركي دايمًا",
-                  "الاتنين بيقاوموا الحركة بنفس القيمة",
-                  "الحركي بيأثر على الأجسام الساكنة بس"
+                  "Static friction prevents motion from starting and has a maximum; kinetic friction opposes motion already happening and is smaller",
+                  "Static is always smaller than kinetic",
+                  "Both resist motion with the same value",
+                  "Kinetic acts only on stationary bodies"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "Static friction acts on a body at rest, prevents motion from starting, and can rise to a maximum [[µ_s N]]. Kinetic friction acts on a body already moving, is roughly constant at [[µ_k N]], and is smaller than the static maximum.",
+                "hint": "One before motion, one after."
               }
             ],
             "medium": [
               {
-                "q": "صندوق كتلته [[10 kg]] على سطح أفقي ومعامل الاحتكاك السكوني [[0.4]]. إيه أقل قوة أفقية تحركه؟ (g = 10)",
-                "answer": "القوة العمودية [[N = mg = 100 N]]. أقصى احتكاك سكوني [[f_s = 0.4 × 100 = 40 N]]. فأقل قوة تحركه أكبر من [[40 N]] بقليل.",
-                "hint": "f = µN.",
+                "q": "A [[10 kg]] box sits on a horizontal floor with [[µ_s = 0.4]]. What is the smallest horizontal force that moves it? (g = 10)",
                 "accept": [
                   "40",
                   "40 N",
                   "40N"
-                ]
+                ],
+                "answer": "Normal force [[N = mg = 100 N]]. Maximum static friction [[f_s = 0.4 × 100 = 40 N]], so a force just above [[40 N]] moves it.",
+                "hint": "f = µN."
               }
             ],
             "hard": [
               {
-                "q": "جسم على مستوى مائل بزاوية [[30°]] وبدأ ينزلق بسرعة ثابتة. إيه معامل الاحتكاك الحركي؟",
-                "answer": "السرعة ثابتة يعني القوى متوازنة: [[mg sinθ = µ_k mg cosθ]]، إذن [[µ_k = tan 30° ≈ 0.58]].",
-                "hint": "tanθ بيطلع من تساوي المركبتين.",
+                "q": "A body slides down a [[30°]] incline at constant speed. What is the coefficient of kinetic friction?",
                 "accept": [
                   "0.58",
                   "0.577",
-                  "tan30"
-                ]
+                  "tan30",
+                  "0.5774"
+                ],
+                "answer": "Constant speed means the forces balance: [[mg sinθ = µ_k mg cosθ]], so [[µ_k = tan 30° ≈ 0.58]].",
+                "hint": "tanθ comes from equating the two components."
               }
             ]
           }
@@ -1291,7 +1284,7 @@ window.STUDY_DATA = {
           "id": "mech-2-02",
           "code": "ME.2.02",
           "week": "Week 05 - Week 07",
-          "title": "الشغل باستخدام الضرب القياسي للمتجهات",
+          "title": "Work using the scalar product of vectors",
           "outcome": "Students will be able to determine the work done on an object by an external force using the scalar (dot) product of vectors.",
           "concepts": [
             "Dot product",
@@ -1308,41 +1301,41 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "Why do you think the cross and vector product are not equivalent?",
           "summary": [
-            "الضرب القياسي [[A·B = AB cosθ]] بيدي كمية قياسية، والضرب الاتجاهي [[A×B = AB sinθ]] بيدي متجه عمودي على المستوى اللي فيه الاتنين.",
-            "الشغل [[W = F·d = Fd cosθ]]، فبيبقى صفر لو القوة عمودية على الحركة، وأقصى قيمة لو القوة في اتجاه الحركة.",
-            "المسقط (projection) للـ A على B طوله [[A cosθ]]، وده اللي بيربط الضرب القياسي بطول المتجه والزاوية بينهم.",
-            "الاتنين مش متكافئين: القياسي بيدي مقدار في اتجاه واحد، والاتجاهي بيدي مقدار واتجاه عمودي، ولذلك بنستخدم كل واحد في مسائل مختلفة."
+            "The dot product [[A·B = AB cosθ]] gives a scalar. The cross product [[A×B = AB sinθ]] gives a vector perpendicular to the plane containing both.",
+            "Work [[W = F·d = Fd cosθ]]: zero when the force is perpendicular to the motion, largest when the force points along it.",
+            "The projection of A on B has length [[A cosθ]], which links the dot product to the lengths and the angle between the vectors.",
+            "The two products are not equivalent: one returns a single magnitude, the other a magnitude and a perpendicular direction, so each suits different problems."
           ],
           "questions": {
             "easy": [
               {
-                "q": "قوة [[10 N]] أفقية حرّكت جسم [[3 m]] أفقيًا. الشغل؟",
-                "answer": "[[W = Fd cos0 = 10 × 3 = 30 J]].",
-                "hint": "الزاوية صفر.",
+                "q": "A horizontal force of [[10 N]] moves a body [[3 m]] horizontally. Find the work.",
                 "accept": [
                   "30",
                   "30 J",
                   "30J"
-                ]
+                ],
+                "answer": "[[W = Fd cos0 = 10 × 3 = 30 J]].",
+                "hint": "The angle is zero."
               }
             ],
             "medium": [
               {
-                "q": "قوة [[20 N]] بتعمل زاوية [[60°]] مع اتجاه الحركة، والجسم اتحرك [[5 m]]. الشغل؟",
-                "answer": "[[W = 20 × 5 × cos60 = 100 × 0.5 = 50 J]].",
-                "hint": "cos60 = 0.5.",
+                "q": "A force of [[20 N]] makes [[60°]] with the direction of motion, and the body moves [[5 m]]. Find the work.",
                 "accept": [
                   "50",
                   "50 J",
                   "50J"
-                ]
+                ],
+                "answer": "[[W = 20 × 5 × cos60 = 100 × 0.5 = 50 J]].",
+                "hint": "cos60 = 0.5."
               }
             ],
             "hard": [
               {
-                "q": "متجهين [[A = 3i + 4j]] و [[B = 2i − j]]. احسب [[A·B]] والزاوية بينهم.",
-                "answer": "[[A·B = 3×2 + 4×(−1) = 6 − 4 = 2]]. المقدارين [[|A| = 5]] و [[|B| = √5]]. إذن [[cosθ = 2 / (5√5) ≈ 0.179]]، و [[θ ≈ 79.7°]].",
-                "hint": "الضرب في المركبات، وبعدين cosθ = A·B / |A||B|."
+                "q": "Given [[A = 3i + 4j]] and [[B = 2i − j]], find [[A·B]] and the angle between them.",
+                "answer": "[[A·B = 3×2 + 4×(−1) = 6 − 4 = 2]]. The lengths are [[|A| = 5]] and [[|B| = √5]], so [[cosθ = 2/(5√5) ≈ 0.179]] and [[θ ≈ 79.7°]].",
+                "hint": "Multiply components, then cosθ = A·B / |A||B|."
               }
             ]
           }
@@ -1351,7 +1344,7 @@ window.STUDY_DATA = {
           "id": "mech-2-03",
           "code": "ME.2.03",
           "week": "Week 08 - Week 10",
-          "title": "نظرية الشغل والطاقة",
+          "title": "The work-energy theorem",
           "outcome": "Students will be able to apply the work-energy theorem to analyze the state of an object subject to a variety of forces.",
           "concepts": [
             "Work-Energy Theorem"
@@ -1361,42 +1354,42 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "How does work affect our life?",
           "summary": [
-            "نظرية الشغل والطاقة: الشغل الكلي على جسم = التغير في طاقة حركته [[W_net = ΔKE = ½mv² − ½mu²]].",
-            "الشغل ممكن يكون موجب (سرعة تزيد) أو سالب (قوة الاحتكاك بتقلل الطاقة الحركية).",
-            "الطاقة الحركية [[KE = ½mv²]]، وبتتناسب مع مربع السرعة — فمضاعفة السرعة بتضاعف الطاقة أربع مرات.",
-            "القوة العمودية على الحركة (زي الجاذبية في المسار الأفقي) شغلها صفر."
+            "Work-energy theorem: the net work on a body equals its change in kinetic energy, [[W_net = ΔKE = ½mv² − ½mu²]].",
+            "Work can be positive (speed rises) or negative (friction drains kinetic energy).",
+            "Kinetic energy is [[KE = ½mv²]], proportional to the square of speed, so doubling speed quadruples the energy.",
+            "A force perpendicular to the motion, such as gravity on a horizontal path, does zero work."
           ],
           "questions": {
             "easy": [
               {
-                "q": "جسم كتلته [[2 kg]] بيتحرك بسرعة [[3 m/s]]. طاقة حركته؟",
-                "answer": "[[KE = ½ × 2 × 9 = 9 J]].",
-                "hint": "½mv².",
+                "q": "A [[2 kg]] body moves at [[3 m/s]]. Find its kinetic energy.",
                 "accept": [
                   "9",
                   "9 J",
                   "9J"
-                ]
+                ],
+                "answer": "[[KE = ½ × 2 × 9 = 9 J]].",
+                "hint": "½mv²."
               }
             ],
             "medium": [
               {
-                "q": "عربية [[1000 kg]] بسرعة [[10 m/s]] فرملت ووقفت في [[25 m]]. إيه متوسط قوة الفرملة؟",
-                "answer": "[[ΔKE = ½ × 1000 × 100 = 50000 J]]. الشغل = [[F × 25]]، إذن [[F = 50000/25 = 2000 N]] في اتجاه عكس الحركة.",
-                "hint": "W = ΔKE.",
+                "q": "A [[1000 kg]] car at [[10 m/s]] brakes to a stop in [[25 m]]. Find the average braking force.",
                 "accept": [
                   "2000",
                   "2000 N",
                   "2000N",
                   "2×10^3"
-                ]
+                ],
+                "answer": "[[ΔKE = ½ × 1000 × 100 = 50000 J]]. Work is [[F × 25]], so [[F = 50000/25 = 2000 N]] opposing the motion.",
+                "hint": "W = ΔKE."
               }
             ],
             "hard": [
               {
-                "q": "صندوق اتدفع لقمة مستوى مائل وبعدين رجع لنفس النقطة. إيه الشغل الكلي اللي عمله الاحتكاك على الرحلة الكاملة؟",
-                "answer": "الاحتكاك بيقاوم الحركة في الاتجاهين، فشغله سالب في الصعود وسالب في الهبوط: [[W = −f·d − f·d = −2fd]]. ده سبب إن الطاقة الميكانيكية مش بترجع زي ما كانت والجسم بيقف في النهاية.",
-                "hint": "الاحتكاك دايمًا ضد الحركة."
+                "q": "A box is pushed up a slope and slides back to the same point. What is the total work done by friction over the round trip?",
+                "answer": "Friction opposes motion both ways, so its work is negative going up and negative coming down: [[W = −f·d − f·d = −2fd]]. That is why the mechanical energy does not come back and the box ends up stopping.",
+                "hint": "Friction always opposes motion."
               }
             ]
           }
@@ -1405,7 +1398,7 @@ window.STUDY_DATA = {
           "id": "mech-2-04",
           "code": "ME.2.04",
           "week": "Week 11 - Week 12",
-          "title": "قانون حفظ الطاقة الميكانيكية",
+          "title": "Conservation of mechanical energy",
           "outcome": "Students will be able to apply the Law of Conservation of Energy to analyze the state of mechanical systems.",
           "concepts": [
             "Conservation of mechanical energy",
@@ -1420,45 +1413,45 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "What do you learn from the law of conservation of energy?",
           "summary": [
-            "في غياب الاحتكاك، الطاقة الميكانيكية الكلية ثابتة: [[KE + PE_g + PE_s = constant]].",
-            "طاقة الوضع الجاذبية [[PE = mgh]]، وطاقة وضع الزنبرك [[PE_s = ½kx²]].",
-            "الطاقة بتتحول من صورة لصورة: جسم بيسقط بيحوّل PE لـ KE، وزنبرك مضغوط بيحوّل طاقة مرونة لحركة.",
-            "لو فيه احتكاك، الطاقة الميكانيكية بتقل والفرق بيتحول حرارة — الطاقة الكلية محفوظة بس مش الميكانيكية."
+            "With no friction, total mechanical energy is constant: [[KE + PE_g + PE_s = constant]].",
+            "Gravitational potential energy [[PE = mgh]] and spring potential energy [[PE_s = ½kx²]].",
+            "Energy changes form: a falling body turns PE into KE, and a compressed spring turns elastic energy into motion.",
+            "With friction, mechanical energy falls and the difference becomes heat. Total energy is conserved; mechanical energy is not."
           ],
           "questions": {
             "easy": [
               {
-                "q": "كتلة [[2 kg]] على ارتفاع [[5 m]]. طاقة وضعها؟ (g = 10)",
-                "answer": "[[PE = 2 × 10 × 5 = 100 J]].",
-                "hint": "mgh.",
+                "q": "A [[2 kg]] mass is at a height of [[5 m]]. Find its potential energy. (g = 10)",
                 "accept": [
                   "100",
                   "100 J",
                   "100J"
-                ]
+                ],
+                "answer": "[[PE = 2 × 10 × 5 = 100 J]].",
+                "hint": "mgh."
               }
             ],
             "medium": [
               {
-                "q": "كرة اتسقطت من [[5 m]]. سرعتها قبل ما تلمس الأرض (من غير احتكاك)؟",
-                "answer": "[[mgh = ½mv²]] → [[v = √(2gh) = √100 = 10 m/s]].",
-                "hint": "الكتلة بتتشال من المعادلة.",
+                "q": "A ball is dropped from [[5 m]]. Find its speed just before it lands, ignoring friction.",
                 "accept": [
                   "10",
                   "10 m/s",
                   "10 m s"
-                ]
+                ],
+                "answer": "[[mgh = ½mv²]], so [[v = √(2gh) = √100 = 10 m/s]]. The mass cancels out.",
+                "hint": "The mass cancels from the equation."
               }
             ],
             "hard": [
               {
-                "q": "زنبرك [[k = 200 N/m]] مضغوط [[0.1 m]] بيدفع كتلة [[0.5 kg]] على سطح أملس. سرعة الكتلة بعد ما تسيب الزنبرك؟",
-                "answer": "[[½kx² = ½mv²]] → [[0.5 × 200 × 0.01 = 0.5 × 0.5 × v²]] → [[1 = 0.25v²]] → [[v = 2 m/s]].",
-                "hint": "طاقة الزنبرك = طاقة الحركة.",
+                "q": "A spring with [[k = 200 N/m]] is compressed [[0.1 m]] and pushes a [[0.5 kg]] mass along a smooth surface. Find the mass's speed after it leaves the spring.",
                 "accept": [
                   "2",
                   "2 m/s"
-                ]
+                ],
+                "answer": "[[½kx² = ½mv²]], so [[0.5 × 200 × 0.01 = 0.5 × 0.5 × v²]], giving [[1 = 0.25v²]] and [[v = 2 m/s]].",
+                "hint": "Spring energy = kinetic energy."
               }
             ]
           }
@@ -1467,7 +1460,7 @@ window.STUDY_DATA = {
           "id": "mech-2-05",
           "code": "ME.2.05",
           "week": "Week 13 - Week 14",
-          "title": "القدرة وتحويل الطاقة",
+          "title": "Power and energy transfer",
           "outcome": "Students will be able to apply the concept of power to analyze energy transfer in mechanical systems.",
           "concepts": [
             "Power"
@@ -1479,67 +1472,63 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "How does power affect our life?",
           "summary": [
-            "القدرة هي معدل تحويل الطاقة [[P = W/t]]، ووحدتها الوات = جول/ثانية.",
-            "الصيغة الثانية [[P = Fv cosθ]]، وبتفيد في مسائل السرعة القصوى: عند السرعة الثابتة القوة الدافعة = قوة المقاومة، فـ [[P = Fv]].",
-            "السرعة القصوى للعربية بتتحسب من قدرة الموتور وقوة المقاومة: [[v_max = P/F]].",
-            "القدرة بتقيس سرعة الشغل مش مقداره — ممكن موتورين يعملوا نفس الشغل بزمن مختلف."
+            "Power is the rate of energy transfer, [[P = W/t]], measured in watts, which are joules per second.",
+            "The second form [[P = Fv cosθ]] handles maximum-speed problems: at constant speed the driving force equals the resisting force, so [[P = Fv]].",
+            "A car's maximum speed follows from engine power and resisting force: [[v_max = P/F]].",
+            "Power measures how fast work is done, not how much. Two engines can do the same work in different times."
           ],
           "questions": {
             "easy": [
               {
-                "q": "موتور عمل شغل [[600 J]] في [[3 s]]. قدرته؟",
-                "answer": "[[P = 600/3 = 200 W]].",
-                "hint": "W/t.",
+                "q": "An engine does [[600 J]] of work in [[3 s]]. Find its power.",
                 "accept": [
                   "200",
                   "200 W",
                   "200W"
-                ]
+                ],
+                "answer": "[[P = 600/3 = 200 W]].",
+                "hint": "W/t."
               }
             ],
             "medium": [
               {
-                "q": "موتور قدرته [[2 kW]] بيرفع كتلة بسرعة ثابتة [[2 m/s]]. إيه قوة الرفع؟",
-                "answer": "[[P = Fv]] → [[F = 2000/2 = 1000 N]].",
-                "hint": "P = Fv عند السرعة الثابتة.",
+                "q": "A [[2 kW]] motor lifts a mass at a steady [[2 m/s]]. Find the lifting force.",
                 "accept": [
                   "1000",
                   "1000 N",
                   "1000N"
-                ]
+                ],
+                "answer": "[[P = Fv]], so [[F = 2000/2 = 1000 N]].",
+                "hint": "P = Fv at constant speed."
               }
             ],
             "hard": [
               {
-                "q": "عربية قدرة موتورها [[40 kW]] وقوة المقاومة الكلية [[800 N]]. إيه سرعتها القصوى؟ وإيه اللي يحصل لو زادت مقاومة الهوا؟",
-                "answer": "[[v = P/F = 40000/800 = 50 m/s]]. لو المقاومة زادت، السرعة القصوى بتقل، لأن القدرة ثابتة والقوة المطلوبة أكبر.",
-                "hint": "P = Fv.",
+                "q": "A car's engine delivers [[40 kW]] against a total resisting force of [[800 N]]. Find its maximum speed, and say what happens if air resistance increases.",
                 "accept": [
                   "50",
                   "50 m/s"
-                ]
+                ],
+                "answer": "[[v = P/F = 40000/800 = 50 m/s]]. If resistance rises, the maximum speed falls, because the power is fixed while the force needed is larger.",
+                "hint": "P = Fv."
               }
             ]
           }
         }
-      ],
-      "sample": false
+      ]
     },
     {
       "id": "bio",
-      "name": "الأحياء",
+      "name": "Biology",
       "icon": "dna",
+      "color": "#15803d",
       "doc": "Biology: Grade 2, Semester 1 — Genetically Modified Food",
       "los": [
         {
           "id": "bio-2-01",
           "code": "BI.2.01",
           "week": "Week 01 - Week 01",
-          "title": "تقييم مقايضات الأغذية المعدلة وراثيًا",
-          "subCodes": [
-            "HSS-Bi 2.02.04",
-            "HSS-Bi 2.02.05"
-          ],
+          "title": "Evaluating the trade-offs of genetically modified food",
           "outcome": "Use evidence to evaluate the trade-offs of using genetically modified food to support economic, social and environmental sustainability. Describe the tradeoffs of the use of genetically modified food. Explain the intended and unintended consequences of the use of GMO's.",
           "concepts": [
             "Genetically modified organisms",
@@ -1552,32 +1541,43 @@ window.STUDY_DATA = {
             "Argue a stance and support it with evidence"
           ],
           "essentialQuestion": "Should people engineer organisms?",
+          "subCodes": [
+            "HSS-Bi 2.02.04",
+            "HSS-Bi 2.02.05"
+          ],
           "summary": [
-            "الأغذية المعدلة وراثيًا (GMOs) بتدّي صفات مفيدة زي مقاومة الأمراض والجفاف وقيمة غذائية أعلى، وده بيفيد الاقتصاد والغذاء.",
-            "المقايضات (trade-offs): إنتاج أعلى وتكلفة أقل مقابل مخاطر غير مقصودة على الإنسان والنظام البيئي، زي انتقال الجينات أو تأثير على حشرات غير مستهدفة.",
-            "التقييم لازم يكون مبني على أدلة، مش رأي: كل ادعاء محتاج دليل من تجربة أو دراسة، والموقف بيتقدم مع الاعتراف بالمخاطر.",
-            "السياق المصري: الجفاف ونقص المياه بيخلوا صفات تحمّل الجفاف ذات قيمة اقتصادية كبيرة."
+            "Genetically modified organisms (GMOs) carry useful traits such as disease resistance, drought tolerance and higher nutritional value, which support the economy and the food supply.",
+            "The trade-offs: higher yield and lower cost against unintended risks to people and ecosystems, such as gene transfer or harm to non-target insects.",
+            "The judgement must rest on evidence, not opinion: every claim needs evidence from an experiment or a study, and a position is stronger when it names the risks it accepts.",
+            "Egyptian context: drought and water scarcity give drought-tolerance traits real economic weight."
           ],
           "questions": {
             "easy": [
               {
-                "q": "اذكر صفتين مفيدتين بتضاف للمحاصيل بالهندسة الوراثية.",
-                "answer": "مقاومة الآفات/الأمراض، وتحمّل الجفاف، وتحسين القيمة الغذائية (زي فيتامين أ في الأرز الذهبي).",
-                "hint": "من قائمة Beneficial characteristics."
+                "q": "Which pair of traits is added to crops by genetic engineering?",
+                "options": [
+                  "Disease resistance and drought tolerance",
+                  "Thicker stems and deeper roots",
+                  "Longer shelf life and brighter colour",
+                  "Faster germination and taller stems"
+                ],
+                "correct": 0,
+                "answer": "Disease resistance and drought tolerance, both from the document's beneficial characteristics list, along with higher nutritional value.",
+                "hint": "From the Beneficial characteristics list."
               }
             ],
             "medium": [
               {
-                "q": "إيه الفرق بين نتيجة مقصودة ونتيجة غير مقصودة لاستخدام GMO؟ مثال لكل واحدة.",
-                "answer": "المقصودة: محصول مقاوم للحشرات فيقل استخدام المبيدات. غير المقصودة: ظهور حشرات مقاومة أو تأثير على حشرات نافعة زي النحل، أو انتقال الجين لمحاصيل مجاورة.",
-                "hint": "الفرق بين اللي خططنا له واللي حصل بالفعل."
+                "q": "What is the difference between an intended and an unintended consequence of using a GMO? Give an example of each.",
+                "answer": "Intended: an insect-resistant crop, so less pesticide is used. Unintended: resistant insects appearing, harm to useful insects such as bees, or the gene spreading to neighbouring crops.",
+                "hint": "What we planned versus what actually happened."
               }
             ],
             "hard": [
               {
-                "q": "فلاح في مصر عايز يزرع محصول معدّل وراثيًا لتحمّل الجفاف. إزاي تقيّم القرار بأدلة؟ اذكر معيارين على الأقل.",
-                "answer": "المعيار الأول: الدليل على زيادة الإنتاج في ظروف مياه محدودة (تجارب حقلية مش معملية). المعيار الثاني: أثر الجين على الكائنات غير المستهدفة والتنوع الحيوي في المنطقة. ويمكن إضافة: هل البذور متاحة للفلاح بسعر مناسب، وهل فيه إطار تنظيمي بيسمح بالزراعة والتسويق. القرار لازم يوازن بين الفايدة الاقتصادية والمخاطر البيئية.",
-                "hint": "أدلة إنتاج + أثر بيئي + إطار تنظيمي."
+                "q": "An Egyptian farmer wants to grow a drought-tolerant GM crop. How would you evaluate that decision with evidence? Give at least two criteria.",
+                "answer": "First, evidence of higher yield under limited water: field trials, not just lab work. Second, the gene's effect on non-target organisms and local biodiversity. You could add whether the seed is affordable for the farmer and whether a regulatory framework allows growing and selling it. The decision has to weigh economic benefit against environmental risk.",
+                "hint": "Yield evidence, environmental effect, regulation."
               }
             ]
           }
@@ -1586,13 +1586,7 @@ window.STUDY_DATA = {
           "id": "bio-2-02",
           "code": "BI.2.02",
           "week": "Week 02 - Week 03",
-          "title": "نمذجة عملية التعديل الوراثي وتوريث المادة الوراثية",
-          "subCodes": [
-            "HSS-Bi 2.02.6",
-            "HSS-Bi 2.0.7",
-            "HSS-Bi 2.0.8",
-            "HSS-BI 2.01.11"
-          ],
+          "title": "Modeling genetic modification and how new genetic material is inherited",
           "outcome": "Create a model to show the process of genetically modifying organisms and how the new genetic material is inherited: 1) conduct experiments on the process of creating GMO's; and 2) model inheritance by mitosis.",
           "concepts": [
             "Bacterial transformation technique",
@@ -1608,39 +1602,45 @@ window.STUDY_DATA = {
             "Develop conclusions based on evidence"
           ],
           "essentialQuestion": "How can GMO's affect our lives?",
+          "subCodes": [
+            "HSS-Bi 2.02.6",
+            "HSS-Bi 2.0.7",
+            "HSS-Bi 2.0.8",
+            "HSS-BI 2.01.11"
+          ],
           "summary": [
-            "البلازميد (plasmid) حلقة DNA صغيرة في البكتيريا بتستخدم كناقل: بنحط فيها الجين المطلوب وبنرجّعها للبكتيريا (transformation).",
-            "التحول البكتيري محتاج تقنية معقمة (sterile technique) عشان ما يتلوثش، وبنختار البكتيريا اللي أخدت الجين بمزرعة انتقائية.",
-            "الميتوزي هو توريث المادة الوراثية في الخلايا الجسمية: كروموسومات بتتضاعف وبعدين تنفصل، فالخليتين البنتين بيبقوا مطابقين للأم.",
-            "الملاحظات والبيانات هي أساس الاستنتاج: بنسجل النتائج ونشوف الاتجاهات ونطلع استنتاج مبني على دليل."
+            "A plasmid is a small ring of DNA in a bacterium used as a vector: the wanted gene is inserted into it and it is put back into the bacterium (transformation).",
+            "Bacterial transformation needs sterile technique to avoid contamination, and the bacteria that took up the gene are selected on a selective medium.",
+            "Mitosis is how body cells pass on genetic material: chromosomes duplicate, then separate, so both daughter cells match the parent.",
+            "Observations and data drive the conclusion: record results, look for trends, and state a conclusion built on evidence."
           ],
           "questions": {
             "easy": [
               {
-                "q": "إيه وظيفة البلازميد في التعديل الوراثي؟",
-                "answer": "ناقل (vector) بيشيل الجين المطلوب ويدخله للبكتيريا.",
-                "hint": "حلقة DNA صغيرة.",
+                "q": "What is the role of a plasmid in genetic modification?",
                 "options": [
-                  "ناقل بيشيل الجين المطلوب ويدخله للبكتيريا",
-                  "إنزيم بيقطع الـ DNA",
-                  "وسط انتقائي لتنمية البكتيريا",
-                  "علامة بتلوّن الخلايا المعدلة"
+                  "A vector that carries the wanted gene into the bacterium",
+                  "An enzyme that cuts DNA",
+                  "A selective medium for growing bacteria",
+                  "A marker that colours modified cells"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "It is a vector that carries the wanted gene into the bacterium.",
+                "hint": "A small ring of DNA."
               }
             ],
             "medium": [
               {
-                "q": "ليه بنستخدم تقنية معقمة في تجربة التحول البكتيري؟",
-                "answer": "عشان نمنع تلوث المزرعة بميكروبات تانية تغيّر النتائج وتخلي الاستنتاج غير موثوق، ولأن البكتيريا الدخيلة تنمو أسرع وتغطي على المستعمرات المطلوبة.",
-                "hint": "التلوث بيغيّر نتيجة التجربة."
+                "q": "Why is sterile technique used in a bacterial transformation experiment?",
+                "answer": "To stop other microbes contaminating the culture, which would change the results and make the conclusion unreliable. Contaminants also grow faster and can hide the colonies you need.",
+                "hint": "Contamination changes the result."
               }
             ],
             "hard": [
               {
-                "q": "إزاي الميتوزي بيضمن إن الجين الجديد يفضل في كل خلايا النبات المعدّل؟",
-                "answer": "لما الجين يدخل خلية، الميتوزي بيضاعف كل الكروموسومات (بما فيها اللي فيه الجين) قبل الانقسام، فكل خلية بنت بتاخد نسخة كاملة مطابقة. لذلك كل الخلايا الجديدة بتحتوي على الجين، ولو الخلية المعدلة خلية جنسية ممكن الجين ينتقل للنسل.",
-                "hint": "تضاعف الكروموسومات قبل الانقسام."
+                "q": "How does mitosis make sure the new gene stays in every cell of a modified plant?",
+                "answer": "Once the gene is in a cell, mitosis duplicates every chromosome (including the one carrying the gene) before division, so each daughter cell gets a complete matching copy. Every new cell therefore carries the gene; if the modified cell is a reproductive cell, the gene can pass to offspring.",
+                "hint": "Chromosomes duplicate before division."
               }
             ]
           }
@@ -1649,24 +1649,7 @@ window.STUDY_DATA = {
           "id": "bio-2-03",
           "code": "BI.2.03",
           "week": "Week 04 - Week 06",
-          "title": "تركيب DNA وتضاعفه والتعبير الجيني",
-          "subCodes": [
-            "HSS-Bi 2.01.01",
-            "HSS-Bi 2.01.02",
-            "HSS-Bi 2.01.03",
-            "HSS-Bi 2.01.04",
-            "HSS-Bi 2.01.05",
-            "HSS-Bi 2.01.07",
-            "HSS-Bi 2.01.08",
-            "HSS-Bi 2.01.09",
-            "HSS-Bi 2.01.10",
-            "HSS-Bi 2.01.12",
-            "HSS-Bi 2.01.13",
-            "HSS-Bi 2.01.15",
-            "HSS-Bi 2.01.16",
-            "HSS-Bi 2.02.01",
-            "HSS-Bi 2.02.12"
-          ],
+          "title": "DNA structure, replication and gene expression",
           "outcome": "Discuss how the chemical and structural properties of DNA and its replication result in the creation of new genotypes: 1) design a model to show the structure of DNA; 2) determine how DNA replicates; 3) gene expression and protein synthesis.",
           "concepts": [
             "DNA as a macromolecule with nucleotide subunits",
@@ -1686,36 +1669,53 @@ window.STUDY_DATA = {
             "Express and defend a scientific argument"
           ],
           "essentialQuestion": "How does DNA's structure enable its function?",
+          "subCodes": [
+            "HSS-Bi 2.01.01",
+            "HSS-Bi 2.01.02",
+            "HSS-Bi 2.01.03",
+            "HSS-Bi 2.01.04",
+            "HSS-Bi 2.01.05",
+            "HSS-Bi 2.01.07",
+            "HSS-Bi 2.01.08",
+            "HSS-Bi 2.01.09",
+            "HSS-Bi 2.01.10",
+            "HSS-Bi 2.01.12",
+            "HSS-Bi 2.01.13",
+            "HSS-Bi 2.01.15",
+            "HSS-Bi 2.01.16",
+            "HSS-Bi 2.02.01",
+            "HSS-Bi 2.02.12"
+          ],
           "summary": [
-            "DNA بوليمر من نيوكليوتيدات، كل واحد فيه سكر ديؤكسي ريبوز وفوسفات وقاعدة نيتروجينية؛ القواعد A مع T و G مع C (complementary strands).",
-            "الشكل الحلزوني المزدوج (double helix) والروابط الهيدروجينية بين القواعد بتسمح بالنسخ الدقيق: التضاعف شبه المحافظ (semiconservative) لأن كل شريط بيبقى قالب لشريط جديد.",
-            "التعبير الجيني: نسخ (transcription) من DNA لـ mRNA، وبعدين ترجمة (translation) على الريبوسوم لسلسلة أحماض أمينية = بروتين.",
-            "أنواع RNA: mRNA ناقل الرسالة، tRNA ناقل الأحماض الأمينية، rRNA مكوّن الريبوسوم."
+            "DNA is a polymer of nucleotides, each built from deoxyribose sugar, a phosphate and a nitrogenous base; A pairs with T and G with C, which makes the strands complementary.",
+            "The double helix and the hydrogen bonds between bases allow exact copying: replication is semiconservative, because each old strand is the template for a new one.",
+            "Gene expression: transcription of DNA into mRNA, then translation on the ribosome into a chain of amino acids, which is a protein.",
+            "RNA types: mRNA carries the message, tRNA carries amino acids, rRNA makes up the ribosome."
           ],
           "questions": {
             "easy": [
               {
-                "q": "لو شريط DNA فيه [[A T G C]]، إيه الشريط المكمل؟",
-                "answer": "[[T A C G]] (A مع T و G مع C).",
-                "hint": "قواعد التكامل.",
+                "q": "One DNA strand reads [[A T G C]]. What is the complementary strand?",
                 "accept": [
                   "TACG",
                   "T A C G"
-                ]
+                ],
+                "answer": "[[T A C G]], since A pairs with T and G pairs with C.",
+                "hint": "Base pairing rules."
               }
             ],
             "medium": [
               {
-                "q": "ليه التضاعف بيوصف بأنه semiconservative؟",
-                "answer": "لأن كل جزيء DNA جديد بيحتوي على شريط قديم واحد (الأصل) وشريط جديد واحد، فالمعلومة الأصلية محفوظة في كل نسخة.",
-                "hint": "قديم + جديد."
+                "q": "Why is replication described as semiconservative?",
+                "answer": "Because each new DNA molecule keeps one old strand and one new strand, so the original information survives in every copy.",
+                "hint": "Old plus new."
               }
             ],
             "hard": [
               {
-                "q": "اشرح إزاي تركيب DNA بيضمن دقة النسخ، وإيه اللي يحصل لو قاعدة اتغيرت؟",
-                "answer": "التكامل بين القواعد والروابط الهيدروجينية بيخلي كل شريط يحدد بدقة الشريط الجديد، والبوليميراز بيراجع ويصحح الأخطاء. لو قاعدة اتغيرت (mutation)، ممكن تتغير الشفرة في الكودون وتتحول لحمض أميني مختلف أو يتوقف الترجمة، وده بيغيّر البروتين وربما الصفة.",
-                "hint": "التكامل + تصحيح البوليميراز."
+                "q": "Explain how DNA's structure makes copying accurate, and what happens if a base changes.",
+                "answer": "Base pairing and the hydrogen bonds let each strand specify the new one exactly, and the polymerase checks and corrects errors. If a base changes (a mutation), the codon may code for a different amino acid or translation may stop, which changes the protein and possibly the trait.",
+                "hint": "Complementary pairing plus polymerase proofreading."
               }
             ]
           }
@@ -1724,13 +1724,7 @@ window.STUDY_DATA = {
           "id": "bio-2-04",
           "code": "BI.2.04",
           "week": "Week 07 - Week 08",
-          "title": "خطوات إنشاء التعديل الوراثي والكشف عنه",
-          "subCodes": [
-            "HSS-Bi 2.02.02",
-            "HSS-Bi 2.02.03",
-            "HSS-BI 2.02.11",
-            "HSS-BI 2.02.12"
-          ],
+          "title": "The steps of making a genetic modification and detecting it",
           "outcome": "Describe the key steps in the creation of genetic modifications and analyze the DNA of organisms to determine whether it is modified or not using electrophoresis.",
           "concepts": [
             "Genetically modified organisms",
@@ -1747,32 +1741,45 @@ window.STUDY_DATA = {
             "Argue a position and support it with evidence"
           ],
           "essentialQuestion": "Are GMO's the solution?",
+          "subCodes": [
+            "HSS-Bi 2.02.02",
+            "HSS-Bi 2.02.03",
+            "HSS-BI 2.02.11",
+            "HSS-BI 2.02.12"
+          ],
           "summary": [
-            "خطوات إنشاء GMO: تحديد الجين المرغوب، عزله، تحضير DNA construct مع علامة (marker)، إدخاله للكائن (gene gun أو بكتيريا أو فيروس)، وبعدين تنمية الكائنات المعدلة على وسط انتقائي.",
-            "الرحلات الكهربائي (electrophoresis) بيفصل قطع DNA حسب الحجم على هلام، فبنقارن نمط الأشرطة بين عينة معدلة وأخرى غير معدلة.",
-            "العلامات (markers) بتدينا طريقة نعرف بيها الخلايا اللي أخدت الجين فعلًا.",
-            "القرار في استخدام GMO بيتضمن مقايضات، وكل وجهة نظر لازم تتحط في الاعتبار مع الدليل."
+            "Steps of making a GMO: identify the wanted gene, isolate it, build a DNA construct with a marker, deliver it into the organism (gene gun, bacteria or virus), then raise the transformed organisms on a selective medium.",
+            "Electrophoresis separates DNA fragments by size on a gel, so you can compare the band pattern of a modified sample with an unmodified one.",
+            "Markers give a way to tell which cells actually took up the gene.",
+            "Decisions about GMO use involve trade-offs, and every perspective has to be weighed against the evidence."
           ],
           "questions": {
             "easy": [
               {
-                "q": "اذكر ثلاث طرق لإدخال الجين في الخلية.",
-                "answer": "مدفع الجينات (gene gun)، التحول البكتيري، والتوصيل الفيروسي.",
-                "hint": "من قائمة DNA construct insertion."
+                "q": "Which set lists three ways of delivering a gene into a cell?",
+                "options": [
+                  "Gene gun, bacterial transformation, viral delivery",
+                  "Centrifugation, filtration, distillation",
+                  "Electrophoresis, PCR, karyotyping",
+                  "Transcription, translation, replication"
+                ],
+                "correct": 0,
+                "answer": "Gene gun, bacterial transformation, and viral delivery.",
+                "hint": "From the DNA construct insertion list."
               }
             ],
             "medium": [
               {
-                "q": "إزاي electrophoresis بيساعدك تعرف إن النبات معدّل وراثيًا؟",
-                "answer": "لو الجين الدخيل موجود، هتظهر أشرطة إضافية بحجم معين مش موجودة في النبات غير المعدل. المقارنة بين نمط الأشرطة في العينتين بتأكد وجود الجين.",
-                "hint": "قارن الأشرطة بين عينتين."
+                "q": "How does electrophoresis help you tell whether a plant is genetically modified?",
+                "answer": "If the inserted gene is present, extra bands of a particular size appear that the unmodified plant does not have. Comparing the band patterns of the two samples confirms the gene.",
+                "hint": "Compare the bands of two samples."
               }
             ],
             "hard": [
               {
-                "q": "إزاي تضمن إن البكتيريا اللي أخدت البلازميد بس هي اللي هتنمو؟",
-                "answer": "البلازميد بيحتوي على علامة انتقائية، مثلًا جين مقاومة لمضاد حيوي. نزرع البكتيريا على وسط فيه المضاد الحيوي، فالبكتيريا اللي ما أخدتش البلازميد بتموت، واللي أخدتها بتنمو. ممكن نضيف علامة تانية (زي اللون أو اللمعان) لتأكيد الجين المرغوب نفسه مش البلازميد بس.",
-                "hint": "الوسط الانتقائي = مضاد حيوي."
+                "q": "How do you make sure only the bacteria that took up the plasmid will grow?",
+                "answer": "The plasmid carries a selectable marker, for example an antibiotic-resistance gene. Growing the bacteria on a medium containing that antibiotic kills the ones without the plasmid and lets the ones with it grow. A second marker, such as colour or fluorescence, can confirm the wanted gene itself rather than just the plasmid.",
+                "hint": "Selective medium means antibiotic."
               }
             ]
           }
@@ -1781,15 +1788,7 @@ window.STUDY_DATA = {
           "id": "bio-2-05",
           "code": "BI.2.05",
           "week": "Week 09 - Week 10",
-          "title": "الانتخاب الاصطناعي مقابل التعديل الوراثي ومربعات بانيت",
-          "subCodes": [
-            "HSS-BI 1.05.01",
-            "HSS-BI 1.05.02",
-            "HSS-BI 1.05.03",
-            "HSS-Bi 2.02.09",
-            "HSS-Bi 2.02.10",
-            "HSS-Bi 2.02.11"
-          ],
+          "title": "Selective breeding versus genetic modification, and Punnett squares",
           "outcome": "Compare and contrast selective breeding and genetic modification to breed a new type of wheat in Egypt with a minimum of two desired traits.",
           "concepts": [
             "Distinguish between genes and alleles",
@@ -1804,36 +1803,51 @@ window.STUDY_DATA = {
             "Develop conclusions based on evidence"
           ],
           "essentialQuestion": "How could genetic modification improve the agricultural wealth or food deficiency in Egypt?",
+          "subCodes": [
+            "HSS-BI 1.05.01",
+            "HSS-BI 1.05.02",
+            "HSS-BI 1.05.03",
+            "HSS-Bi 2.02.09",
+            "HSS-Bi 2.02.10",
+            "HSS-Bi 2.02.11"
+          ],
           "summary": [
-            "الجين هو وحدة الوراثة، والأليل هو نسخة من الجين؛ الفرد المتماثل (homozygote) عنده أليلين متشابهين، والمختلف (heterozygote) عنده أليلين مختلفين.",
-            "مربع بانيت بيتوقع نسبة الطرز الجينية والمظهرية في الجيل الناتج، وقانون مندل الأول (الانفصال) والتاني (التوزيع الحر) أساس التوقع.",
-            "الانتخاب الاصطناعي بيستخدم التزاوج بين أفراد عندهم صفات مرغوبة على مدى أجيال؛ التعديل الوراثي بينقل جين معروف مباشرة.",
-            "أنماط السيادة: سيادة تامة، سيادة غير تامة (خليط)، وسيادة مشتركة (الصفتين بيظهروا مع بعض)."
+            "A gene is the unit of inheritance and an allele is a version of it. A homozygote has two identical alleles and a heterozygote has two different ones.",
+            "A Punnett square predicts the genotypic and phenotypic ratios of the offspring; Mendel's first law (segregation) and second law (independent assortment) underlie the prediction.",
+            "Selective breeding mates individuals with wanted traits over many generations; genetic modification moves a known gene directly.",
+            "Patterns of dominance: complete dominance, incomplete dominance (a blend), and codominance (both traits show)."
           ],
           "questions": {
             "easy": [
               {
-                "q": "إيه الفرق بين الطراز الجيني والطراز المظهري؟",
-                "answer": "الطراز الجيني هو الأليلات (زي Aa)، والطراز المظهري هو الصفة الظاهرة (زي لون البذور).",
-                "hint": "جينات مقابل صفة ظاهرة."
+                "q": "An individual is Aa for seed colour. What is Aa, and what is the visible colour called?",
+                "options": [
+                  "Aa is the genotype; the visible colour is the phenotype",
+                  "Aa is the phenotype; the visible colour is the genotype",
+                  "Both are the genotype",
+                  "Both are the phenotype"
+                ],
+                "correct": 0,
+                "answer": "Aa is the genotype (the alleles) and the visible colour is the phenotype (the trait you can see).",
+                "hint": "Genes versus visible trait."
               }
             ],
             "medium": [
               {
-                "q": "في تزاوج [[Aa × Aa]]، إيه نسبة الطرز المظهرية لو A سائدة تمامًا؟",
-                "answer": "[[3:1]] (3 سائد : 1 متنحي)، والطرز الجينية [[1 AA : 2 Aa : 1 aa]].",
-                "hint": "مربع بانيت 2×2.",
+                "q": "In an [[Aa × Aa]] cross, what is the phenotypic ratio if A is completely dominant?",
                 "accept": [
                   "3:1",
-                  "3 إلى 1"
-                ]
+                  "3 to 1"
+                ],
+                "answer": "[[3:1]] (3 dominant : 1 recessive), with genotypes [[1 AA : 2 Aa : 1 aa]].",
+                "hint": "A 2×2 Punnett square."
               }
             ],
             "hard": [
               {
-                "q": "خطّط تزاوج لتكوين قمح مصري بصفين مرغوبين (مقاومة صدأ + إنتاج عالي) بالانتخاب الاصطناعي، واذكر خطوة واحدة لازم تتعمل قبل الزراعة الموسعة.",
-                "answer": "نختار أبوين كل واحد عنده صفة: A (مقاومة الصدأ) و B (إنتاج عالي). نزاوجهم، وفي الجيل الأول [[F1]] كل الأفراد هيبقوا هجين [[AaBb]]، بعدين نزاوج F1 مع بعض ونفحص [[F2]] ونختار الأفراد اللي عندها الصفتين مع بعض (نسبة تقريبية [[9/16]] لو الجينات مستقلة). بعد كذا جيل انتخاب بنحصل على سلالة نقية، وقبل الزراعة الموسعة لازم اختبار حقلي للتأكد من ثبات الصفتين في الظروف المحلية.",
-                "hint": "F1 ثم F2 ثم انتخاب متكرر."
+                "q": "Plan a cross to produce an Egyptian wheat with two wanted traits (rust resistance and high yield) by selective breeding, and name one step needed before large-scale planting.",
+                "answer": "Choose two parents, one carrying trait A (rust resistance) and one carrying trait B (high yield). Cross them: the [[F1]] are all heterozygous [[AaBb]]. Cross F1 together, examine the [[F2]] and select individuals with both traits (about [[9/16]] if the genes are independent). After several generations of selection you have a stable line, and before large-scale planting you need a field trial to confirm both traits hold under local conditions.",
+                "hint": "F1, then F2, then repeated selection."
               }
             ]
           }
@@ -1842,15 +1856,7 @@ window.STUDY_DATA = {
           "id": "bio-2-06",
           "code": "BI.2.06",
           "week": "Week 11 - Week 12",
-          "title": "الكروموسومات الجنسية والشذوذ الكروموسومي",
-          "subCodes": [
-            "HSS-Bi 2.02.08",
-            "HSS-BI 1.05.04",
-            "HSS-BI 1.05.05",
-            "HSS-BI 1.05.06",
-            "HSS-BI 2.03.01",
-            "HSS-BI 2.03.02"
-          ],
+          "title": "Sex chromosomes and chromosomal abnormalities",
           "outcome": "Interpret how sex-linked chromosomes and abnormalities of chromosomes affect the inheritance of traits and solve problems about sex-linked traits.",
           "concepts": [
             "Genes, chromosomes, mitosis",
@@ -1866,39 +1872,47 @@ window.STUDY_DATA = {
             "Interpret how sex-linked traits are inherited"
           ],
           "essentialQuestion": "Why and how is there variation among living organisms?",
+          "subCodes": [
+            "HSS-Bi 2.02.08",
+            "HSS-BI 1.05.04",
+            "HSS-BI 1.05.05",
+            "HSS-BI 1.05.06",
+            "HSS-BI 2.03.01",
+            "HSS-BI 2.03.02"
+          ],
           "summary": [
-            "الصفات المرتبطة بالجنس (sex-linked) جيناتها على كروموسوم X غالبًا، فالأولاد (XY) بيظهروا الصفة المتنحية أكتر من البنات (XX).",
-            "التنوع بييجي من الانفصال المستقل للكروموسومات، والعبور (crossing over)، والتلقيح العشوائي.",
-            "الانقسام الميوزي بيدي جاميتات أحادية (haploid)، والإخصاب بيرجع العدد ثنائي (diploid).",
-            "الكاريوتايب صورة مرتبة لكل الكروموسومات، وبتكشف الشذوذ العددي أو التركيبي (زي زيادة كروموسوم)."
+            "Sex-linked traits sit mostly on the X chromosome, so boys (XY) show recessive traits more often than girls (XX).",
+            "Variation comes from independent assortment of chromosomes, crossing over, and random fertilisation.",
+            "Meiosis produces haploid gametes, and fertilisation restores the diploid number.",
+            "A karyotype is a picture of all the chromosomes arranged in order; it reveals numerical or structural abnormalities, such as an extra chromosome."
           ],
           "questions": {
             "easy": [
               {
-                "q": "ليه الصفات المتنحية المرتبطة بالجنس بتظهر أكتر في الذكور؟",
-                "answer": "لأن الذكر عنده كروموسوم X واحد، فلو فيه أليل متنحي عليه بيظهر على طول، بينما الأنثى عندها Xين ومحتاجة الأليل المتنحي في الاتنين.",
-                "hint": "XY مقابل XX.",
+                "q": "Why do recessive sex-linked traits show up more often in males?",
                 "options": [
-                  "الذكر عنده X واحد فالأليل المتنحي بيظهر على طول",
-                  "الذكر عنده Xين فبيظهر أكتر",
-                  "الأنثى مبتورثش من الأب",
-                  "الكروموسوم Y أقوى من X"
+                  "A male has one X, so a recessive allele shows at once",
+                  "A male has two X chromosomes, so it shows more",
+                  "A female inherits nothing from her father",
+                  "The Y chromosome is stronger than the X"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "A male has a single X, so a recessive allele on it shows immediately, while a female has two X chromosomes and needs the recessive allele on both.",
+                "hint": "XY versus XX."
               }
             ],
             "medium": [
               {
-                "q": "أم حاملة لعمى الألوان (XᶜX) وأب سليم (XY). إيه احتمال إصابة الأبناء الذكور؟",
-                "answer": "الذكور بياخدوا X من الأم: [[50%]] منهم هياخدوا [[Xᶜ]] ويبقوا مصابين، و [[50%]] سليمين. البنات مش هيبقوا مصابين لكن نصهم ممكن يكون حامل.",
-                "hint": "الابن بياخد Y من الأب."
+                "q": "A carrier mother (XᶜX) and an unaffected father (XY). What is the chance a son is colour blind?",
+                "answer": "Sons take their X from the mother: [[50%]] get [[Xᶜ]] and are colour blind, [[50%]] are unaffected. Daughters are not colour blind, but half of them can be carriers.",
+                "hint": "A son takes Y from the father."
               }
             ],
             "hard": [
               {
-                "q": "اشرح إزاي العبور (crossing over) بيزود التنوع، وإزاي الكاريوتايب بيكشف شذوذ كروموسومي.",
-                "answer": "العبور بيحصل في الطور الأول من الميوزي، لما كروماتيدات غير شقيقة بتبادل قطع، فبتظهر تركيبات جديدة من الأليلات على نفس الكروموسوم — وده بيزود التنوع في الجاميتات. الكاريوتايب بيرتب الكروموسومات حسب الحجم والشكل، فأي زيادة أو نقص أو تغير في التركيب (زي كروموسوم 21 الزائد في متلازمة داون) بيبان بالمقارنة مع النمط الطبيعي.",
-                "hint": "تبادل قطع + ترتيب الكروموسومات."
+                "q": "Explain how crossing over increases variation, and how a karyotype reveals a chromosomal abnormality.",
+                "answer": "Crossing over happens in prophase I of meiosis, when non-sister chromatids swap segments, producing new allele combinations on one chromosome and so more varied gametes. A karyotype arranges the chromosomes by size and shape, so any extra, missing or rearranged chromosome stands out against the normal pattern, such as the extra chromosome 21 in Down syndrome.",
+                "hint": "Segment swapping plus arranged chromosomes."
               }
             ]
           }
@@ -1907,15 +1921,7 @@ window.STUDY_DATA = {
           "id": "bio-2-07",
           "code": "BI.2.07",
           "week": "Week 13 - Week 14",
-          "title": "الجينوم وتحليل النسب",
-          "subCodes": [
-            "HSS-BI 1.05.07",
-            "HSS-BI 1.05.08",
-            "HSS-Bi 2.02.13",
-            "HSS-Bi 2.02.14",
-            "HSS-Bi 2.02.15",
-            "HSS-Bi 2.02.16"
-          ],
+          "title": "Genomics and pedigree analysis",
           "outcome": "Explain how genomics has the potential to contribute in solving sustainability problems to infer the genetic mechanism of inheritance for a given trait.",
           "concepts": [
             "Genomics",
@@ -1929,58 +1935,73 @@ window.STUDY_DATA = {
             "Apply logic, knowledge and reasoning to construct explanations"
           ],
           "essentialQuestion": "How has genomics contributed to our understanding of inheritance mechanisms of traits and genetic disease?",
+          "subCodes": [
+            "HSS-BI 1.05.07",
+            "HSS-BI 1.05.08",
+            "HSS-Bi 2.02.13",
+            "HSS-Bi 2.02.14",
+            "HSS-Bi 2.02.15",
+            "HSS-Bi 2.02.16"
+          ],
           "summary": [
-            "الجينوم هو كل المادة الوراثية للكائن؛ مشروع الجينوم البشري رسم تسلسل قواعد DNA البشري وحدد الجينات.",
-            "الجينوم بيساعد في الصحة (تشخيص الأمراض الوراثية)، والتنوع الحيوي، والطاقة البديلة، والزراعة المستدامة.",
-            "شجرة النسب (pedigree) بتوضح انتقال الصفة بين الأجيال، ومنها بنستنتج إذا كانت سائدة أو متنحية ومرتبطة بالجنس.",
-            "الاستنتاج من النسب لازم يكون مبني على منطق: كل جيل بيحكم على الفرضية، ولو ظهر فرد مخالف للفرضية، الفرضية بتترفض أو بتتعدل."
+            "The genome is all the genetic material of an organism; the Human Genome Project sequenced human DNA and identified its genes.",
+            "Genomics helps health (diagnosing genetic disease), biodiversity, alternative energy, and sustainable agriculture.",
+            "A pedigree shows how a trait passes between generations, and from it you infer whether the trait is dominant or recessive and whether it is sex-linked.",
+            "A pedigree conclusion must be logical: each generation tests the hypothesis, and one individual who contradicts it forces the hypothesis to be rejected or revised."
           ],
           "questions": {
             "easy": [
               {
-                "q": "إيه فايدة شجرة النسب (pedigree)؟",
-                "answer": "بتوضح انتقال صفة أو مرض وراثي بين أفراد العيلة على مدى الأجيال، وبتساعد نحدد نوع الوراثة.",
-                "hint": "مربعات ودوائر على أجيال.",
+                "q": "What is a pedigree used for?",
                 "options": [
-                  "بتوضح انتقال صفة أو مرض وراثي بين أجيال العيلة",
-                  "بتحدد تسلسل قواعد DNA",
-                  "بتحسب نسبة الطفرات في الجينوم",
-                  "بتقيس التعبير الجيني في الخلية"
+                  "It shows how a trait or genetic disease passes between generations of a family",
+                  "It determines the sequence of DNA bases",
+                  "It calculates the mutation rate in a genome",
+                  "It measures gene expression in a cell"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "It shows how a trait or genetic disease passes between family members across generations, which helps identify the pattern of inheritance.",
+                "hint": "Squares and circles across generations."
               }
             ],
             "medium": [
               {
-                "q": "أبوين سليمين وعندهم بنت مصابة بمرض وراثي. إيه نوع الوراثة المحتمل؟",
-                "answer": "متنحية، لأن الأبوين حاملين (heterozygotes) والصفة مخفية فيهم وظهرت في البنت. مش ممكن تكون سائدة لأن وقتها واحد من الأبوين كان لازم يكون مصاب.",
-                "hint": "الصفة اختفت جيل وظهرت في اللي بعده."
+                "q": "Two unaffected parents have a daughter with a genetic disease. Which pattern of inheritance fits?",
+                "options": [
+                  "Recessive, with both parents carriers",
+                  "Dominant, with one parent affected",
+                  "Codominant, with both traits showing",
+                  "It cannot be inherited"
+                ],
+                "correct": 0,
+                "answer": "Recessive: both parents are carriers (heterozygotes) with the trait hidden, and it appeared in the daughter. It cannot be dominant, since then one parent would have been affected.",
+                "hint": "The trait skipped a generation."
               }
             ],
             "hard": [
               {
-                "q": "إزاي الجينوم يساعد في حل مشكلة الاستدامة في مصر؟ اذكر مثالين مع تفسير.",
-                "answer": "الأول: تحسين محاصيل تتحمل الملوحة والجفاف عن طريق تحديد جينات التحمل من كائنات أخرى أو من أصناف محلية، فالإنتاج يزيد بمياه أقل. الثاني: استخدام الجينوم في مراقبة التنوع الحيوي وصحة الحيوان (زي الكشف عن الأمراض الوراثية في الماشية) لتحسين الإنتاج الحيواني. في الحالتين القرار محتاج دليل من تحليل الجينوم + اختبار ميداني.",
-                "hint": "زراعة + صحة حيوانية/تنوع حيوي."
+                "q": "How can genomics help solve a sustainability problem in Egypt? Give two examples with an explanation.",
+                "answer": "First, breeding crops that tolerate salinity and drought by identifying tolerance genes in other organisms or local varieties, so yield rises with less water. Second, using genomics to monitor biodiversity and animal health, such as detecting genetic disease in livestock to improve production. Both need genomic evidence plus field testing before a decision.",
+                "hint": "Agriculture plus animal health or biodiversity."
               }
             ]
           }
         }
-      ],
-      "sample": false
+      ]
     },
     {
-      "id": "earth",
-      "name": "علوم الأرض",
+      "id": "es",
+      "name": "Earth Science",
       "icon": "globe",
+      "color": "#0369a1",
       "doc": "Earth Science: Grade 2, Semester 1 — Change, Equilibrium and Cycles",
-      "note": "المستند بيطبع الأكواد ببادئة CH (CH.2.01 … CH.2.08) — نفس بادئة أكواد الكيمياء، مع إن المحتوى علوم أرض. الأكواد اتسابت زي ما هي مطبوعة. كمان CH.2.06 و CH.2.07 مكتوبين بنفس الأسبوع (Week 11 - Week 12).",
+      "note": "The document prints these codes with the CH prefix (CH.2.01 … CH.2.08), the same prefix as the Chemistry codes, even though the content is Earth Science. The codes are kept exactly as printed. CH.2.06 and CH.2.07 are both printed on Week 11 - Week 12.",
       "los": [
         {
           "id": "earth-2-01",
           "code": "CH.2.01",
           "week": "Week 01 - Week 02",
-          "title": "خواص الماء ومساراتها في أنظمة الأرض",
+          "title": "Properties of water and its pathways through Earth's systems",
           "outcome": "Students will analyze how the unusual properties of water contribute to its pathways through earth's systems.",
           "concepts": [
             "The abundance of liquid water and its unique combination of physical and chemical properties are central to the planet's dynamics",
@@ -1996,35 +2017,35 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "How does water determine the nature of Earth?",
           "summary": [
-            "الماء بيغطي معظم سطح الأرض، وله خواص غير عادية: سعة حرارية عالية (بيخزن ويطلق طاقة كبيرة)، وبيتمدد عند التجمد، ومذيب قوي.",
-            "توزيع الماء: [[97%]] مياه مالحة في المحيطات، و [[3%]] عذبة أغلبها محبوس في الجليد؛ وده اللي يفسر ندرة الماء العذب.",
-            "دورة الماء: تبخر، تكاثف، تساقط، جريان سطحي، وتسرب (infiltration) لمياه جوفية — والماء بيتنقل بين خزانات (reservoirs).",
-            "في مصر: أي تغير في المناخ أو السدود أو السحب الجوفي بيأثر مباشرة على كمية الماء المتاحة."
+            "Water covers most of Earth's surface and behaves unusually: a high heat capacity (it stores and releases a lot of energy), it expands on freezing, and it is a strong solvent.",
+            "Water distribution: [[97%]] is salt water in the oceans and [[3%]] is fresh, most of it locked in ice, which is why fresh water is scarce.",
+            "The water cycle: evaporation, condensation, precipitation, surface runoff and infiltration into groundwater, moving water between reservoirs.",
+            "In Egypt, any change in climate, dams or groundwater withdrawal acts directly on the water available."
           ],
           "questions": {
             "easy": [
               {
-                "q": "كام في المية من ماء الأرض عذب، وفين أغلبه؟",
-                "answer": "حوالي [[3%]] عذب، وأغلبه محبوس في الجليد والقمم الجليدية.",
-                "hint": "المحيطات 97%.",
+                "q": "What percentage of Earth's water is fresh, and where is most of it?",
                 "accept": [
                   "3",
                   "3%"
-                ]
+                ],
+                "answer": "About [[3%]] is fresh, and most of it is locked in ice and glaciers.",
+                "hint": "The oceans hold 97%."
               }
             ],
             "medium": [
               {
-                "q": "ليه قدرة الماء العالية على تخزين الحرارة مهمة للمناخ؟",
-                "answer": "لأن الماء بيقدر يمتص طاقة كبيرة من الشمس من غير ما ترتفع حرارته بسرعة، وبيطلقها ببطء، فبينظّم حرارة السواحل والمناطق المجاورة ويقلل فرق الحرارة بين النهار والليل.",
-                "hint": "سعة حرارية عالية."
+                "q": "Why does water's high heat storage matter for climate?",
+                "answer": "Water can absorb a lot of solar energy without its temperature rising much, then release it slowly, so it moderates coastal temperatures and narrows the day-night range.",
+                "hint": "High heat capacity."
               }
             ],
             "hard": [
               {
-                "q": "لو درجة الحرارة العالمية زادت، إيه اللي يحصل لتوزيع الماء العذب في مصر؟ اشرح بخطوتين.",
-                "answer": "الحرارة بتزود التبخر وبالتالي بخار الماء في الجو وتغيّر نمط التساقط، فيقل الماء في بعض المناطق ويزيد في غيرها. في مصر: الطلب على المياه بيرتفع مع الحرارة، والتساقط على منابع النيل ممكن يتغير، ومستوى سطح البحر الزائد بيهدد الدلتا بالتسرب الملحي للخزان الجوفي. النتيجة: كمية أقل وماء أكثر ملوحة.",
-                "hint": "تبخر ← تساقط ← ملوحة الدلتا."
+                "q": "If global temperature rises, what happens to Egypt's fresh water distribution? Explain in two steps.",
+                "answer": "Higher heat increases evaporation and the water vapour in the atmosphere and shifts rainfall patterns, so water falls in some regions and rises in others. In Egypt, water demand rises with heat, rainfall over the Nile sources can change, and a higher sea level threatens the Delta with salt intrusion into the aquifer. The result is less water that is also more saline.",
+                "hint": "Evaporation, then rainfall, then Delta salinity."
               }
             ]
           }
@@ -2033,7 +2054,7 @@ window.STUDY_DATA = {
           "id": "earth-2-02",
           "code": "CH.2.02",
           "week": "Week 03 - Week 04",
-          "title": "خزانات الماء والعوامل المؤثرة عليها",
+          "title": "Water reservoirs and the factors that affect them",
           "outcome": "Students will model factors which affect water reservoirs and associated costs.",
           "concepts": [
             "Water is a vital earth resource that flows through the Earth system and can be stored in natural or human constructed reservoirs, either on the surface, or as groundwater"
@@ -2046,31 +2067,38 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "How does water determine the nature of communities?",
           "summary": [
-            "الماء بيتخزن في خزانات سطحية (بحيرات، سدود) أو جوفية (طبقات مائية)، وكل واحد ليه عوامل مؤثرة مختلفة.",
-            "المخزون السطحي بيتأثر بالتساقط والتبخر والسحب؛ والجوفي بيتأثر بالتسرب ومعدل الضخ والتلوث.",
-            "الاستهلاك البشري بيختلف حسب النشاط: الزراعة أكبر مستهلك، وبعدها الصناعة، ثم الاستخدام المنزلي.",
-            "قراءة بيانات تحليل الماء (سطحية وجوفية) بتوضح الفرق في الجودة والملوحة بين الخزانات."
+            "Water is stored in surface reservoirs (lakes, dams) or underground in aquifers, and each has different controlling factors.",
+            "Surface storage is governed by rainfall, evaporation and withdrawal; groundwater by recharge, pumping rate and contamination.",
+            "Human use varies by activity: agriculture consumes the most, then industry, then domestic use.",
+            "Reading water analysis data for surface and subsurface samples shows the difference in quality and salinity between reservoirs."
           ],
           "questions": {
             "easy": [
               {
-                "q": "اذكر خزانين للماء العذب في الطبيعة.",
-                "answer": "الأنهار والبحيرات (سطحي)، والمياه الجوفية (تحت الأرض)، بالإضافة للجليد.",
-                "hint": "سطحي وجوفي."
+                "q": "Which pair are natural fresh water reservoirs?",
+                "options": [
+                  "Rivers and lakes",
+                  "Oceans and seas",
+                  "The atmosphere and clouds only",
+                  "Salt flats and lagoons"
+                ],
+                "correct": 0,
+                "answer": "Rivers and lakes on the surface, and groundwater underground, along with ice. Oceans hold salt water, not fresh.",
+                "hint": "Surface fresh water."
               }
             ],
             "medium": [
               {
-                "q": "ليه الضخ الزائد من البئر بيأثر على الخزان الجوفي؟",
-                "answer": "الضخ أسرع من معدل إعادة التسرب (recharge)، فمنسوب الماء بيقل، وممكن يحصل هبوط في الأرض أو تدخل مياه مالحة من البحر. وده بيرفع تكلفة الضخ والعمق المطلوب.",
-                "hint": "الضخ أسرع من التسرب."
+                "q": "Why does over-pumping a well affect the aquifer?",
+                "answer": "Pumping outruns the recharge rate, so the water table falls, and the ground can subside or salt water can intrude from the sea. That raises the pumping cost and the depth needed.",
+                "hint": "Pumping faster than recharge."
               }
             ],
             "hard": [
               {
-                "q": "مدينة ساحلية بتعتمد على الخزان الجوفي. إزاي تقارن تكلفة الاعتماد على التحلية بالاعتماد على الضخ؟",
-                "answer": "قارن: تكلفة الطاقة والتشغيل لكل متر مكعب (التحلية غالية لكن مستدامة)، مقابل تكلفة الضخ ومخاطر هبوط المنسوب والتسرب الملحي (رخيصة قصيرًا وغالية طويلًا). الحل المعقول مزيج: ترشيد وضخ منظم + إعادة تغذية صناعية + تحلية بجزء من الطلب.",
-                "hint": "تكلفة الآن مقابل تكلفة ومخاطر بعد سنين."
+                "q": "A coastal city depends on its aquifer. How would you compare the cost of desalination with continued pumping?",
+                "answer": "Compare the energy and running cost per cubic metre (desalination is expensive but sustainable) against the cost of pumping plus the risk of a falling water table and salt intrusion (cheap now, expensive later). A sensible answer is a mix: conservation, managed pumping, artificial recharge, and desalination for part of the demand.",
+                "hint": "Cost now versus cost and risk years from now."
               }
             ]
           }
@@ -2079,7 +2107,7 @@ window.STUDY_DATA = {
           "id": "earth-2-03",
           "code": "CH.2.03",
           "week": "Week 05 - Week 05",
-          "title": "عوامل التحكم في مصادر الماء وطرق الترشيد",
+          "title": "What controls water resources, and how to conserve water",
           "outcome": "Students will investigate human and natural factors that control water resources and options for water conservation.",
           "concepts": [
             "Many processes transfer water between stores",
@@ -2091,31 +2119,38 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "How does availability of fresh water impact local areas?",
           "summary": [
-            "الماء بيتنقل بين المخزونات بعمليات طبيعية (تبخر، تساقط، جريان، تسرب) وعمليات بشرية (سدود، قنوات، آبار).",
-            "إدارة الماء بتحاول توزّع الماء العذب بشكل أكثر عدالة عبر السدود والقنوات والآبار.",
-            "الترشيد ممكن يكون في الزراعة (الري بالتنقيط)، الصناعة (إعادة استخدام)، والمنازل (تقليل الفقد).",
-            "اختيار طريقة الترشيد لازم يكون مبني على بيانات الاستهلاك، مش على تخمين."
+            "Water moves between stores through natural processes (evaporation, precipitation, runoff, infiltration) and human ones (dams, canals, wells).",
+            "Water management tries to spread fresh water more evenly through dams, canals and wells.",
+            "Conservation can be in agriculture (drip irrigation), industry (reuse) and homes (cutting losses).",
+            "Choosing a conservation method has to rest on consumption data, not guesswork."
           ],
           "questions": {
             "easy": [
               {
-                "q": "اذكر طريقة ترشيد واحدة في الزراعة.",
-                "answer": "الري بالتنقيط بدل الغمر، لأنه بيوصل الماء للجذور مباشرة ويقلل الفقد بالتبخر.",
-                "hint": "إيه اللي بيقلل الفقد؟"
+                "q": "Which method conserves the most water in agriculture?",
+                "options": [
+                  "Drip irrigation instead of flooding",
+                  "Flooding at night instead of daytime",
+                  "Widening the canals",
+                  "Spraying water to cool the field"
+                ],
+                "correct": 0,
+                "answer": "Drip irrigation, because it delivers water straight to the roots and cuts evaporation losses.",
+                "hint": "What reduces loss?"
               }
             ],
             "medium": [
               {
-                "q": "ليه السد بيساعد في التوزيع لكن ممكن يضر بالبيئة؟",
-                "answer": "السد بيخزن الماء ويوزعه على مدار السنة، لكنه بيقطع مسار الأسماك، وبيحبس الرسوبيات (فيتآكل مجرى النهر تحت السد)، وبيغيّر نظام الفيضان الطبيعي للدلتا.",
-                "hint": "خزين مفيد مقابل تغيير طبيعي."
+                "q": "Why does a dam help distribution but can harm the environment?",
+                "answer": "A dam stores water and spreads it across the year, but it blocks fish migration, traps sediment (so the river channel below erodes), and changes the natural flood regime of the Delta.",
+                "hint": "Useful storage versus natural change."
               }
             ],
             "hard": [
               {
-                "q": "معاك بيانات استهلاك: زراعة [[80%]]، صناعة [[12%]]، منازل [[8%]]. اقترح خطة ترشيد وأولوية.",
-                "answer": "الزراعة هي المفتاح: تحويل الري بالغمر للتنقيط وتحديث شبكات الري، وده بيوفر أكتر كتير من أي إجراء تاني. بعدها الصناعة بإعادة استخدام مياه التبريد، وأخيرًا المنازل بتركيب قطع موفرة وحملات وعي. الأولوية للقطاع الأكبر أثرًا (الزراعة) لأن نسبة التوفير فيه أعلى.",
-                "hint": "ابدأ بالقطاع الأكبر استهلاكًا."
+                "q": "Consumption data shows agriculture [[80%]], industry [[12%]], homes [[8%]]. Suggest a conservation plan and its priority.",
+                "answer": "Agriculture is the key: convert flood irrigation to drip and modernise the irrigation network, which saves far more than any other measure. Next, industry by reusing cooling water, and finally homes with efficient fittings and awareness campaigns. The priority goes to the sector with the largest effect (agriculture), because its saving is the largest.",
+                "hint": "Start with the largest consumer."
               }
             ]
           }
@@ -2124,7 +2159,7 @@ window.STUDY_DATA = {
           "id": "earth-2-04",
           "code": "CH.2.04",
           "week": "Week 06 - Week 07",
-          "title": "ملوثات الماء وطرق المعالجة",
+          "title": "Water pollutants and treatment methods",
           "outcome": "Students will apply their knowledge of the movement of pollutants into water reservoirs and existing water treatment methods to create innovative methods to supply fresh water to areas of Egypt.",
           "concepts": [
             "Pollutants released into the environment can contaminate both surface water and groundwater supplies",
@@ -2141,31 +2176,31 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "How can water pollution problems be solved in Egypt?",
           "summary": [
-            "الملوثات بتوصل للماء السطحي والجوفي من الصرف والزراعة والصناعة، والماء السطحي عادةً بيحتوي تنوع أكبر من الملوثات.",
-            "الملوثات نوعين: عضوية وغير عضوية، وحركتها في المياه الجوفية بتعتمد على نوع التربة وسرعة تدفق الماء.",
-            "الطبيعة بتنقّي الماء بعمليات: تبخر، تكاثف، ونشاط بكتيري.",
-            "معالجة مياه الصرف بتمر بمراحل (تصفية، ترسيب، معالجة بيولوجية، تطهير)، والمراحل بتختلف من مكان لمكان."
+            "Pollutants reach surface and groundwater from sewage, farming and industry, and surface water usually holds a wider range of them.",
+            "Pollutants are organic or inorganic, and their movement in groundwater depends on the soil type and the flow speed.",
+            "Nature purifies water through evaporation, condensation and bacterial activity.",
+            "Waste water treatment runs through stages (screening, sedimentation, biological treatment, disinfection), and the stages vary from place to place."
           ],
           "questions": {
             "easy": [
               {
-                "q": "إيه الفرق بين ملوث عضوي وغير عضوي؟ مثال لكل واحد.",
-                "answer": "العضوي فيه كربون مرتبط بجزيئات حيوية زي الصرف والزيوت والمبيدات؛ غير العضوي زي الأملاح والمعادن الثقيلة والنترات.",
-                "hint": "كربون مقابل أملاح ومعادن."
+                "q": "What is the difference between an organic and an inorganic pollutant? Give an example of each.",
+                "answer": "Organic pollutants contain carbon bound in biological molecules, such as sewage, oils and pesticides; inorganic ones include salts, heavy metals and nitrates.",
+                "hint": "Carbon versus salts and metals."
               }
             ],
             "medium": [
               {
-                "q": "إزاي بئر قريب من مزرعة ممكن يتلوث بالنترات؟",
-                "answer": "الأسمدة النيتروجينية بتتسرب مع مياه الري أو المطر، وبتتحرك مع الماء في التربة لحد الخزان الجوفي، وبعدها بتنسحب مع الضخ من البئر.",
-                "hint": "من سطح الأرض لتحت بالرشح."
+                "q": "How can a well near a farm become contaminated with nitrates?",
+                "answer": "Nitrogen fertiliser leaches with irrigation or rain water, moves through the soil down to the aquifer, and is then drawn out with the pumped water.",
+                "hint": "Downward seepage from the surface."
               }
             ],
             "hard": [
               {
-                "q": "مصنع بيرمي مياه في ترعة. صمّم خطوات معالجة تخلي الماء آمن للري.",
-                "answer": "1) تصفية لإزالة العوالق الصلبة. 2) ترسيب لإزالة المواد العالقة. 3) معالجة بيولوجية لتكسير المواد العضوية. 4) ترسيب كيميائي أو تبادل أيوني للمعادن الثقيلة. 5) تطهير (كلور أو UV). 6) فحص دوري للـ pH والأملاح والميكروبات قبل التصريف. لازم كمان منع خلط مياه الصرف الصحي بالترعة.",
-                "hint": "خطوات متتابعة من العوالق للميكروبات."
+                "q": "A factory discharges into an irrigation canal. Design treatment steps that make the water safe for irrigation.",
+                "answer": "1) Screen out solid debris. 2) Settle suspended material. 3) Biological treatment to break down organic matter. 4) Chemical precipitation or ion exchange for heavy metals. 5) Disinfection with chlorine or UV. 6) Regular testing of pH, salts and microbes before discharge. Sewage must also be kept out of the canal.",
+                "hint": "Sequential steps from debris to microbes."
               }
             ]
           }
@@ -2174,7 +2209,7 @@ window.STUDY_DATA = {
           "id": "earth-2-05",
           "code": "CH.2.05",
           "week": "Week 08 - Week 09",
-          "title": "الخرائط الطبوغرافية وأحواض الصرف",
+          "title": "Topographic maps and drainage basins",
           "outcome": "Students interpret topographic maps of river systems to create a definition of a drainage basin.",
           "concepts": [
             "A river system is a network of streams and is important in the hydrologic cycle",
@@ -2188,38 +2223,38 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "How does water interact with landforms?",
           "summary": [
-            "نظام النهر شبكة من المجاري المائية، وكل جزء له شكل ووظيفة مختلفة (منبع، مجرى أعلى، مجرى أدنى، مصب).",
-            "حوض الصرف (drainage basin) هي المنطقة اللي كل الماء اللي بيتساقط عليها بيصرف في نهر واحد، وتفصلها عن غيرها حدود اسمها drainage divide.",
-            "الخريطة الطبوغرافية بتوريك خطوط الكنتور والانحدار، ومنها بنستنتج اتجاه الجريان والحدود بين الأحواض.",
-            "شكل المجرى بيتحدد بعوامل: الانحدار، نوع الصخور، وكمية الماء."
+            "A river system is a network of streams, and each part has a different form and function (source, upper course, lower course, mouth).",
+            "A drainage basin is the area whose entire rainfall drains into one river, separated from its neighbours by a drainage divide.",
+            "A topographic map shows contour lines and slope, from which you infer flow direction and basin boundaries.",
+            "Channel form is set by slope, rock type and water volume."
           ],
           "questions": {
             "easy": [
               {
-                "q": "إيه حوض الصرف؟",
-                "answer": "المنطقة اللي كل الماء اللي بيتساقط عليها بيصرف في نهر واحد ومجاريه.",
-                "hint": "كل الماء بيصرف في نهر واحد.",
+                "q": "What is a drainage basin?",
                 "options": [
-                  "المنطقة اللي كل الماء اللي بيتساقط عليها بيصرف في نهر واحد",
-                  "طول مجرى النهر من المنبع للمصب",
-                  "مساحة سطح البحر اللي بيدخلها النهر",
-                  "الطبقة الجوفية اللي بتخزن الماء"
+                  "The area whose entire rainfall drains into one river",
+                  "The length of a river from source to mouth",
+                  "The area of sea the river empties into",
+                  "The underground layer that stores water"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "The area whose entire rainfall drains into one river and its tributaries.",
+                "hint": "All the water drains into one river."
               }
             ],
             "medium": [
               {
-                "q": "إزاي تحدد اتجاه جريان النهر من خريطة طبوغرافية؟",
-                "answer": "خطوط الكنتور بتقرب عند المنحدرات وتتباعد عند السهول، والمجرى بيقطعها في اتجاه الانحدار. كمان شكل حرف V في خط الكنتور بيشاور في اتجاه أعلى (عكس الجريان)، فالجريان في الاتجاه المعاكس.",
-                "hint": "V في الكنتور بتشاور لفوق."
+                "q": "How do you find the flow direction of a river on a topographic map?",
+                "answer": "Contour lines crowd on steep slopes and spread on plains, and the channel crosses them downslope. The V of a contour line also points upstream, so the flow runs the other way.",
+                "hint": "The contour V points uphill."
               }
             ],
             "hard": [
               {
-                "q": "نهر بيعبر من منطقة شديدة الانحدار لمنطقة سهلة. إيه الفرق في الشكل والوظيفة بين الجزئين؟",
-                "answer": "في الجزء العالي (high gradient): سرعة عالية وقدرة على النقل، تعرية (erosion) رأسي، مجرى ضيق وصخور كبيرة. في الجزء السفلي (low gradient): سرعة أقل وترسيب، مجرى عريض ورسوبيات ناعمة، وممكن يتكوّن دلتا. كل جزء شكله بيخدم وظيفته في نقل الماء والرسوبيات.",
-                "hint": "سرعة عالية = تعرية، سرعة قليلة = ترسيب."
+                "q": "A river runs from steep terrain into flat terrain. How do the form and function of the two parts differ?",
+                "answer": "In the high-gradient part: high velocity and transport power, vertical erosion, a narrow channel and large boulders. In the low-gradient part: lower velocity and deposition, a wide channel with fine sediment, and possibly a delta. Each part's form serves its job of moving water and sediment.",
+                "hint": "High speed means erosion, low speed means deposition."
               }
             ]
           }
@@ -2228,7 +2263,7 @@ window.STUDY_DATA = {
           "id": "earth-2-06",
           "code": "CH.2.06",
           "week": "Week 11 - Week 12",
-          "title": "نظام النهر في مصر وأثره على السكان",
+          "title": "Egypt's river system and its effect on settlement",
           "outcome": "Students can infer how the features of a river system in Egypt has affected the lives of local residents.",
           "concepts": [
             "Rivers are most effective in causing erosion and deposition of land",
@@ -2242,36 +2277,43 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "What affects river flow change and how does that affect communities?",
           "summary": [
-            "النهر بيعمل تعرية وترسيب، والميل (slope) هو اللي بيحدد سرعة الماء وقدرته على نقل الرسوبيات.",
-            "الرسوبيات الكبيرة بتترسب في الأجزاء السريعة، والناعمة بتوصل للسهول والدلتا.",
-            "في مصر: النيل والدلتا هما أساس الزراعة والسكن، وأي تغير في الفيضان أو السدود بيأثر على خصوبة الأرض والملوحة.",
-            "المجاري عالية الانحدار والمجاري الهادية ليها أشكال مختلفة (V ضيق مقابل واسع وضحل)."
+            "A river erodes and deposits, and the slope sets the water's speed and its power to carry sediment.",
+            "Coarse sediment settles in fast stretches; fine sediment reaches the plains and the delta.",
+            "In Egypt the Nile and the Delta underpin farming and settlement, so any change in flooding or dams affects soil fertility and salinity.",
+            "High-gradient and gentle streams have different forms: narrow and V-shaped against wide and shallow."
           ],
           "questions": {
             "easy": [
               {
-                "q": "إزاي سرعة الماء بتأثر على حجم الرسوبيات؟",
-                "answer": "الماء السريع بيشيل الحبيبات الكبيرة والصغيرة، ولما السرعة تقل بيبدأ يرسّب الكبيرة الأول وبعدها الصغيرة.",
-                "hint": "السرعة تحدد وزن الحبيبة اللي تتشال."
+                "q": "Fast water slows down. What happens to the sediment it carries?",
+                "options": [
+                  "The large grains settle first, then the small ones",
+                  "The small grains settle first, then the large ones",
+                  "Everything stays suspended",
+                  "Nothing settles at all"
+                ],
+                "correct": 0,
+                "answer": "Fast water carries both large and small grains; as speed falls it drops the large grains first, then the small ones.",
+                "hint": "Heavy grains drop first."
               }
             ],
             "medium": [
               {
-                "q": "ليه الدلتا بتتكوّن في نهاية النهر مش في أوله؟",
-                "answer": "لأن الميل بيقل والسرعة تقل، فقدرة النهر على نقل الرسوبيات بتضعف، فبيبدأ يرسّبها ويعمل شكل الدلتا عند المصب.",
-                "hint": "السرعة بتقل عند المصب."
+                "q": "Why does a delta form at the mouth of a river rather than at its source?",
+                "answer": "Because the slope and the speed fall, the river's power to carry sediment weakens, so it starts to deposit and builds the delta shape at the mouth.",
+                "hint": "Speed falls at the mouth."
               }
             ],
             "hard": [
               {
-                "q": "نهر ميله [[0.002]] ولآخر [[0.02]]. إيه الفرق المتوقع في شكل المجرى والرسوبيات؟",
-                "answer": "الميل [[0.02]] أكبر [[10]] مرات، فسرعة الماء أعلى وقدرته على التعرية أقوى: مجرى ضيق أعمق وصخور أكبر. النهر الهادي ([[0.002]]) بيميل للترسيب: مجرى عريض وضحل ورسوبيات ناعمة، وممكن يتفرع لمجارٍ جانبية.",
-                "hint": "الميل ×10 معناها سرعة وقدرة نقل أعلى.",
+                "q": "One river has a slope of [[0.002]] and another [[0.02]]. What difference do you expect in channel form and sediment?",
                 "accept": [
                   "10",
-                  "10 مرات",
-                  "عشرة"
-                ]
+                  "10 times",
+                  "ten"
+                ],
+                "answer": "The [[0.02]] slope is [[10]] times steeper, so the water is faster and erosion stronger: a narrow, deeper channel with larger rocks. The gentle river ([[0.002]]) tends to deposit: a wide shallow channel with fine sediment, and it may branch into side channels.",
+                "hint": "A 10× slope means higher speed and transport."
               }
             ]
           }
@@ -2280,7 +2322,7 @@ window.STUDY_DATA = {
           "id": "earth-2-07",
           "code": "CH.2.07",
           "week": "Week 11 - Week 12",
-          "title": "حركة الرسوبيات بالرياح وترسيبها",
+          "title": "Wind transport and deposition of sediment",
           "outcome": "Using elements of experimental design, students will create their own experiments to explore factors which affect the movement and deposition of loose sediments by wind.",
           "concepts": [
             "Wind is one of the major factors that creates the physical properties of landforms and human-made features",
@@ -2294,38 +2336,38 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "What is the role of wind-blown materials in the geology and environment of Egypt?",
           "summary": [
-            "الرياح عامل رئيسي في تشكيل سطح الأرض: بتعرّي الصخور وتنقل الرسوبيات وترسّبها.",
-            "حجم الحبيبات وسرعة الرياح مرتبطين: الرياح السريعة بتنقل حبيبات أكبر، والبطيئة بترسّب الأكبر الأول.",
-            "عوامل أخرى مؤثرة: رطوبة السطح، وجود غطاء نباتي، وشكل الحبيبات.",
-            "التجربة الجيدة: متغير مستقل واحد، ثبات الباقي، قياسات متكررة، ومجموعة ضابطة."
+            "Wind is a major shaper of the surface: it erodes rock, transports sediment and deposits it.",
+            "Grain size and wind speed are linked: fast wind moves larger grains, and slowing wind deposits the largest first.",
+            "Other factors matter too: surface moisture, plant cover, and grain shape.",
+            "Good experimental design: one independent variable, everything else held constant, repeated measurements, and a control group."
           ],
           "questions": {
             "easy": [
               {
-                "q": "إيه علاقة حجم الحبيبة بسرعة الرياح اللازمة لتحريكها؟",
-                "answer": "الحبيبة الأكبر محتاجة سرعة رياح أعلى لتحريكها، لكن الحبيبات الصغيرة جدًا (الغبار) ممكن تتحرك بسهولة وتفضل معلقة في الهوا.",
-                "hint": "الوزن ضد السرعة.",
+                "q": "How does grain size relate to the wind speed needed to move it?",
                 "options": [
-                  "الحبيبة الأكبر محتاجة سرعة رياح أعلى لتحريكها",
-                  "الحبيبة الأكبر بتتحرك بسرعة رياح أقل",
-                  "مفيش علاقة بين الحجم والسرعة",
-                  "الحبيبات الناعمة مبتتحركش بالرياح"
+                  "A larger grain needs a higher wind speed to move it",
+                  "A larger grain moves at a lower wind speed",
+                  "There is no relation between size and speed",
+                  "Fine grains never move in wind"
                 ],
-                "correct": 0
+                "correct": 0,
+                "answer": "A larger grain needs a higher wind speed, though very fine dust moves easily and stays suspended in the air.",
+                "hint": "Weight against speed."
               }
             ],
             "medium": [
               {
-                "q": "صمّم تجربة بسيطة تختبر فيها تأثير سرعة الرياح على كمية الرمل المنقولة.",
-                "answer": "أستخدم مروحة بسرعات مختلفة على صينية رمل بنفس الكمية والرطوبة، وأقيس كمية الرمل اللي اتنقلت لمسافة ثابتة في زمن ثابت (بالوزن). أثبّت المسافة والزمن ونوع الرمل، وأكرر كل سرعة 3 مرات وأحسب المتوسط.",
-                "hint": "متغير مستقل: السرعة. ثابت: الزمن والمسافة."
+                "q": "Design a simple experiment to test how wind speed affects the amount of sand moved.",
+                "answer": "Use a fan at different speeds on a tray of sand with the same amount and moisture, and weigh the sand carried a fixed distance in a fixed time. Hold distance, time and sand type constant, repeat each speed three times, and average.",
+                "hint": "Independent variable: speed. Constant: time and distance."
               }
             ],
             "hard": [
               {
-                "q": "ليه تعرية الرياح أخطر في المناطق الجافة زي الصحراء الغربية في مصر؟",
-                "answer": "قلة الأمطار معناها غطاء نباتي ضعيف وتربة جافة مفككة، فمقاومة السطح للرياح قليلة. ومع الحرارة العالية والتبخر، السطح بيفقد رطوبته وبيبقى عرضة لنقل الحبيبات وتكوين الكثبان، وده بيقلل الأراضي الصالحة للزراعة ويأثر على الطرق والمباني.",
-                "hint": "غطاء نباتي قليل + تربة جافة."
+                "q": "Why is wind erosion more dangerous in dry regions such as Egypt's Western Desert?",
+                "answer": "Little rain means weak plant cover and dry, loose soil, so the surface resists wind poorly. High heat and evaporation strip surface moisture, leaving grains free to move and build dunes, which shrinks arable land and damages roads and buildings.",
+                "hint": "Little plant cover plus dry soil."
               }
             ]
           }
@@ -2334,7 +2376,7 @@ window.STUDY_DATA = {
           "id": "earth-2-08",
           "code": "CH.2.08",
           "week": "Week 13 - Week 14",
-          "title": "مكونات التربة وخواصها الفيزيائية",
+          "title": "Soil components and physical properties",
           "outcome": "Students will be able to recognize the major components of soil and identify and explain the basic physical properties of soils.",
           "concepts": [
             "Soils are the last products of different erosional and depositional factors",
@@ -2348,37 +2390,43 @@ window.STUDY_DATA = {
           ],
           "essentialQuestion": "Where does soil come from and what is the importance of soil in our lives?",
           "summary": [
-            "التربة ناتج نهائي لعمليات التعرية والترسيب، وبتتكون من فتات صخور ومعادن وطين ومادة عضوية بنسب مختلفة.",
-            "نسب المكونات بتحدد خواص التربة: المسامية، النفاذية، القدرة على الاحتفاظ بالماء، والتهوية.",
-            "في المناطق الجافة زي مصر: التفاعل بين قلة الأمطار والتبخر العالي بيعمل تربة ملحية أو طبقة caliche صلبة.",
-            "التربة أساس الزراعة، وفقدها بالتصحر أو التملح معناه فقدان إنتاجية الأرض."
+            "Soil is the end product of erosion and deposition, built from rock and mineral fragments, clay and organic matter in varying proportions.",
+            "The proportions set the soil's properties: porosity, permeability, water retention and aeration.",
+            "In dry regions such as Egypt, low rainfall and high evaporation produce saline soil or a hard caliche layer.",
+            "Soil underpins farming, and losing it to desertification or salinisation means losing the land's productivity."
           ],
           "questions": {
             "easy": [
               {
-                "q": "اذكر ثلاث مكونات رئيسية للتربة.",
-                "answer": "فتات صخور ومعادن، طين، ومادة عضوية (مع فراغات هوائية وماء).",
-                "hint": "معادن + طين + عضوي."
+                "q": "Which set lists three main components of soil?",
+                "options": [
+                  "Rock and mineral fragments, clay, organic matter",
+                  "Sand, gravel, bedrock",
+                  "Water, air, roots only",
+                  "Humus, salt, oil"
+                ],
+                "correct": 0,
+                "answer": "Rock and mineral fragments, clay, and organic matter, along with air spaces and water.",
+                "hint": "Minerals, clay, organic matter."
               }
             ],
             "medium": [
               {
-                "q": "ليه التربة الطينية بتحتفظ بالماء أكتر من الرملية؟",
-                "answer": "حبيبات الطين أصغر بكتير، فالمسامات ضيقة ومساحة السطح أكبر، وده بيخلي الماء يتحرك ببطء ويفضل محتجز؛ بينما الرمل مساماته واسعة والماء بينزل بسرعة.",
-                "hint": "حجم الحبيبات يحدد المسامية."
+                "q": "Why does clay soil hold water better than sandy soil?",
+                "answer": "Clay particles are far smaller, so the pores are narrow and the surface area is larger; water moves slowly and stays trapped, while sand has wide pores and water drains quickly.",
+                "hint": "Particle size sets porosity."
               }
             ],
             "hard": [
               {
-                "q": "أرض زراعية في مصر بدأت تملح. اشرح السبب واقترح حلين.",
-                "answer": "السبب: ري بكميات زائدة مع تبخر عالي بيرفع الماء الجوفي المالح بالخاصية الشعرية للسطح، والملح بيفضل بعد تبخر الماء. الحلول: تحسين الصرف وإزالة الأملاح بغسيل منظم، واستخدام الري بالتنقيط لتقليل الماء الزائد، وزراعة محاصيل متحملة للملوحة مؤقتًا.",
-                "hint": "تبخر ← ملح على السطح."
+                "q": "Farmland in Egypt has started to salinise. Explain the cause and suggest two solutions.",
+                "answer": "Cause: over-irrigation with high evaporation draws saline groundwater up by capillary action, and the salt stays behind when the water evaporates. Solutions: improve drainage and leach the salts with controlled washing, use drip irrigation to cut excess water, and grow salt-tolerant crops in the meantime.",
+                "hint": "Evaporation leaves salt on the surface."
               }
             ]
           }
         }
-      ],
-      "sample": false
+      ]
     }
   ]
 };

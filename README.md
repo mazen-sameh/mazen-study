@@ -1,61 +1,62 @@
-# مذاكرة — تطبيق مراجعة الترم الأول (الصف الحادي عشر)
+# Study — Term 1 revision app (Grade 11)
 
-تطبيق ويب بسيط، عربي، من اليمين للشمال، مصمم للموبايل الأول. بيفتح بسرعة، من غير إنترنت ومن غير تسجيل.
+A small, phone-first web app for revising the Term 1 learning outcomes. It opens fast, works offline, and needs no sign-up.
 
-## إزاي تفتحه
+## How to open it
 
-- **الأسهل:** افتح `index.html` (دبل كليك). كل حاجة بتشتغل من غير سيرفر.
-- أو ارفع الفولدر على GitHub Pages / أي استضافة ثابتة، وافتح اللينك من الموبايل واعمله "إضافة للشاشة الرئيسية".
+- **Easiest:** open `index.html` (double-click). Everything works without a server.
+- Or put the folder on GitHub Pages or any static host, open the link on your phone, and add it to the home screen.
 
-## تركيبه كتطبيق (PWA)
+## Installing it as an app (PWA)
 
-على GitHub Pages أو أي استضافة HTTPS: افتح اللينك من Chrome على الأندرويد → القائمة → "تثبيت التطبيق" (أو "إضافة للشاشة الرئيسية"). التطبيق بيفتح في وضع standalone وبيشتغل من غير إنترنت بعد أول فتح (service worker في `sw.js` + `manifest.webmanifest` + `icons/`).
-لو فتحته كملف `index.html` من غير سيرفر، كل حاجة بتشتغل ما عدا التثبيت وخدمة العمل بدون إنترنت.
+On GitHub Pages or any HTTPS host: open the link in Chrome on Android, then the menu, then "Install app" (or "Add to Home screen"). The app opens in standalone mode and works offline after the first visit (service worker in `sw.js`, `manifest.webmanifest`, and `icons/`).
+Opened straight from `index.html` without a server, everything works except installing and offline caching.
 
-## الملفات
+## Files
 
-| الملف | وظيفته |
+| File | What it does |
 |---|---|
-| `index.html` | الصفحة الوحيدة — مش محتاج تلمسها |
-| `app.js` | منطق التطبيق (الصفحات، الحفظ، الحسابات) |
-| `styles.css` | الشكل والألوان |
-| `data/subjects.js` | **ملف المحتوى** — كل المنهج هنا |
+| `index.html` | The single page; you should not need to touch it |
+| `app.js` | App logic (screens, saving, grading) |
+| `styles.css` | Look and colours |
+| `data/subjects.js` | **The content file** — the whole curriculum lives here |
 
-## المحتوى الحالي
+## The content
 
-39 LO من ملفات الترم الأول الستة: الكيمياء (7)، الفيزياء (7)، الرياضيات (5)، الميكانيكا (5)، الأحياء (7)، علوم الأرض (8).
-الكود والعنوان والأسبوع والمفاهيم والمهارات والسؤال الكبير منقولة من المستندات زي ما هي. الملخصات والأسئلة مكتوبة على أساس محتوى كل LO.
+39 LOs from your six Term 1 documents: Chemistry (7), Physics (7), Mathematics (5), Mechanics (5), Biology (7), Earth Science (8).
+Each LO's code, title, week, concepts, skills and essential question are the document's own text, kept exactly as printed. The key-point summaries and the questions are written from that LO's own concepts and skills.
 
-## شكل البيانات
+Each subject has its own colour, and the ring on the home screen is split into one segment per subject in that subject's colour, filling as you tick LOs off.
+
+## Data shape
 
 ```js
 {
-  id: "chem-2-01",            // ثابت — التقدم مربوط بيه، متغيّرش
+  id: "chem-2-01",            // permanent — progress is keyed to it, do not change
   code: "CH.2.01",
   week: "Week 01 - Week 02",
-  title: "عنوان الـ LO",
-  outcome: "نص ناتج التعلم من المستند",
-  titleEn: "Original English title",   // اختياري
-  subCodes: ["HSS-Bi 2.02.04"],   // اختياري
-  concepts: ["..."],              // اختياري
-  skills: ["..."],                // اختياري
-  essentialQuestion: "...",       // اختياري
-  summary: ["نقطة 1", "نقطة 2"],
-  note: "ملاحظة على المستند",     // اختياري
+  title: "The LO's title",
+  outcome: "The learning outcome text from the document",
+  subCodes: ["HSS-Bi 2.02.04"],   // optional
+  concepts: ["..."],              // optional
+  skills: ["..."],                // optional
+  essentialQuestion: "...",       // optional
+  summary: ["key point 1", "key point 2"],
+  note: "A note about the document",  // optional
   questions: {
-    easy:   [{ q: "السؤال", answer: "الإجابة", hint: "تلميح" }],
+    easy:   [{ q: "Question", answer: "Answer", hint: "Hint" }],
     medium: [ ... ],
     hard:   [ ... ]
   }
 }
 ```
 
-- أنواع الأسئلة: سؤال فيه `options` + `correct` = اختيار من متعدد بيتصحح فورًا؛ سؤال فيه `accept` = إجابة قصيرة بتتصحح بمقارنة مع القائمة (وبيتقبل الأرقام بالعربي)؛ سؤال مفيهوش الاتنين = تقييم ذاتي ومكتوب على الصفحة "تقييم ذاتي".
-- أي حقل اختياري مش موجود، القسم بتاعه مايظهرش.
-- المعادلات والأرقام المتسلسلة تتكتب جوه `[[ ]]` عشان تظهر من الشمال لليمين صح (مثال: `[[2, 8, 7]]`).
-- لإضافة مادة: عنصر جديد في `subjects` بنفس الشكل.
+- Question types: a question with `options` + `correct` is multiple choice and is graded instantly; a question with `accept` is a short answer graded against the list (numbers are matched leniently); a question with neither is a self-check, and the page says so.
+- Any optional field that is missing simply hides its section.
+- Wrap formulas and number sequences in `[[ ]]` so they render left to right inside the sentence (example: `[[2, 8, 7]]`).
+- To add a subject: add an entry to `subjects` in the same shape.
 
-## التقدم
+## Progress
 
-- بيتحفظ تلقائيًا في المتصفح (localStorage) تحت مفتاح `mazen-study-v1`، وبيفضل بعد إغلاق الصفحة.
-- الحفظ مربوط بالمتصفح والجهاز: لو فتحته من متصفح تاني أو مسحت بيانات الموقع، التقدم بيروح.
+- Saved automatically in the browser (localStorage) under the key `mazen-study-v1`, and it survives closing the page.
+- It belongs to that browser and device: opening the app in another browser, or clearing site data, starts over.
