@@ -205,6 +205,68 @@
     return h;
   }
 
+  /* ---------- progress report ---------- */
+  function progressReport() {
+    var date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    var lines = ["Study progress | " + date];
+    (DATA.subjects || []).forEach(function (s) {
+      var c = counts(s);
+      var correct = 0, graded = 0, selfCheck = 0;
+      (s.los || []).forEach(function (lo) {
+        ["easy", "medium", "hard"].forEach(function (level) {
+          ((lo.questions && lo.questions[level]) || []).forEach(function (q, i) {
+            if (qKind(q) === "self") { selfCheck++; return; }
+            graded++;
+            var a = answerState(lo.id + "-" + level + "-" + i);
+            if (a && a.correct === true) correct++;
+          });
+        });
+      });
+      lines.push(s.name + ": " + c.done + "/" + c.total + " LOs, " + correct + "/" + graded + " correct, " + selfCheck + " self-check");
+    });
+    lines.push("LOs marked done; correct out of auto-graded; self-checks aren't scored.");
+    return lines.join("\n");
+  }
+
+  function copyReport(text, status) {
+    function showResult(copied) {
+      status.textContent = copied ? "Copied to clipboard." : "Couldn't copy automatically. Select the report below to copy it.";
+    }
+    function copyLegacy() {
+      var oldFocus = document.activeElement;
+      var field = document.createElement("textarea");
+      field.value = text;
+      field.readOnly = true;
+      field.style.cssText = "position:fixed;inset:0 auto auto 0;opacity:0;pointer-events:none;font-size:16px";
+      document.body.appendChild(field);
+      var copied = false;
+      try {
+        field.focus();
+        field.select();
+        copied = document.execCommand("copy");
+      } catch (e) { /* Manual selection is still available. */ }
+      field.remove();
+      if (oldFocus) oldFocus.focus({ preventScroll: true });
+      showResult(copied);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showResult(true); }, copyLegacy);
+    } else {
+      copyLegacy();
+    }
+  }
+
+  function showProgressReport() {
+    var text = progressReport();
+    var panel = document.getElementById("progress-report");
+    var status = document.getElementById("report-status");
+    document.getElementById("report-text").textContent = text;
+    document.getElementById("report-share").href = "https://wa.me/?text=" + encodeURIComponent(text);
+    status.textContent = "";
+    panel.hidden = false;
+    copyReport(text, status);
+  }
+
   /* ---------- views ---------- */
   function viewHome() {
     var o = overall();
@@ -222,6 +284,13 @@
       html += '<span class="lg"><i style="background:' + esc(s.color || "#0f766e") + '"></i>' + esc(s.name) + '</span>';
     });
     html += '</div>';
+
+    html += '<div class="report-tools"><button type="button" class="btn primary" data-act="report"' +
+      ' aria-controls="progress-report" aria-expanded="false">Copy progress report</button>' +
+      '<div class="card report-panel" id="progress-report" hidden>' +
+      '<div class="report-status" id="report-status" role="status"></div>' +
+      '<pre id="report-text" class="report-text" aria-label="Progress report" tabindex="0"></pre>' +
+      '<a id="report-share" class="btn" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a></div></div>';
 
     (DATA.subjects || []).forEach(function (s) {
       var c = counts(s);
@@ -419,6 +488,11 @@
     if (!el) return;
     var act = el.getAttribute("data-act");
 
+    if (act === "report") {
+      el.setAttribute("aria-expanded", "true");
+      showProgressReport();
+      return;
+    }
     if (act === "toggle") {
       ev.preventDefault();
       ev.stopPropagation();
