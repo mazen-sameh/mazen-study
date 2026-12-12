@@ -1,12 +1,13 @@
 /* خدمة العمل بدون إنترنت: تخزين ملفات التطبيق وتقديمها من الكاش */
-var CACHE = "mazen-study-v4";
+var CACHE = "mazen-study-v5";
 var FILES = [
   "./", "./index.html", "./styles.css", "./app.js", "./data/subjects.js",
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
+  var freshFiles = FILES.map(function (url) { return new Request(url, { cache: "reload" }); });
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(freshFiles); }).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener("activate", function (e) {
