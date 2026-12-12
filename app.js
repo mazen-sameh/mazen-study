@@ -303,6 +303,11 @@
         '<div class="chev">' + icon("left") + '</div></a>';
     });
 
+    html += '<a class="card subj" href="#/plan" style="--sc:#0f766e;--sc-soft:rgba(15,118,110,.12)">' +
+      '<div class="icon">' + icon("chart") + '</div><div class="meta"><div class="name">Plan</div>' +
+      '<div class="count">Next LO, today&#39;s blocks and the day-by-day schedule</div></div>' +
+      '<div class="chev">' + icon("left") + '</div></a>';
+
     html += '<a class="card subj" href="#/progress">' +
       '<div class="icon">' + icon("chart") + '</div><div class="meta"><div class="name">All progress</div>' +
       '<div class="count">Per subject and overall</div></div><div class="chev">' + icon("left") + '</div></a>';
@@ -445,6 +450,446 @@
       '<div class="card">Go back to the home screen and pick a subject.</div>';
   }
 
+  /* ---------- plan: order, weights, days, checks ---------- */
+  /* Study order and per-LO load from the plan classification.
+     "H" = heavy, stands alone in a day; "L" = light, may share a day with
+     the light LO that follows it. Edit this table when the classification changes. */
+  var PLAN_SEQ = [
+    ["earth-2-01", "L"],
+    ["earth-2-02", "L"],
+    ["earth-2-03", "L"],
+    ["earth-2-04", "H"],
+    ["earth-2-05", "H"],
+    ["earth-2-06", "L"],
+    ["earth-2-07", "L"],
+    ["earth-2-08", "L"],
+    ["bio-2-03", "H"],
+    ["bio-2-05", "H"],
+    ["bio-2-06", "H"],
+    ["bio-2-07", "H"],
+    ["bio-2-02", "L"],
+    ["bio-2-04", "H"],
+    ["bio-2-01", "L"],
+    ["chem-2-02", "H"],
+    ["chem-2-01", "H"],
+    ["chem-2-03", "H"],
+    ["chem-2-04", "L"],
+    ["chem-2-05", "L"],
+    ["chem-2-06", "H"],
+    ["chem-2-07", "H"],
+    ["phys-2", "H"],
+    ["phys-3", "H"],
+    ["phys-4", "H"],
+    ["phys-5", "H"],
+    ["phys-6", "H"],
+    ["phys-7", "H"],
+    ["phys-1", "H"],
+    ["mech-2-01", "H"],
+    ["mech-2-02", "H"],
+    ["mech-2-03", "L"],
+    ["mech-2-04", "H"],
+    ["mech-2-05", "L"],
+    ["math-2-01", "H"],
+    ["math-2-02", "H"],
+    ["math-2-03", "H"],
+    ["math-2-04", "L"],
+    ["math-2-05", "H"]  ];
+
+  /* Pace is a property of the week, not of the page. */
+  var WEEKS = [
+    { n: 1, days: 7, checks: 4, aim: "8-11", max: 11, note: "No school: three blocks a day",
+      blocks: [
+        { at: "11:00", mins: 45, what: "New LOs", kind: "new" },
+        { at: "15:00", mins: 20, what: "Easy and Medium on today's new LOs", kind: "first" },
+        { at: "19:00", mins: 25, what: "Quiz on old LOs", kind: "check" }
+      ] },
+    { n: 2, days: 7, checks: 1, aim: "", note: "School: one new LO and one check",
+      blocks: [
+        { at: "11:00", mins: 25, what: "New LO", kind: "new" },
+        { at: "19:00", mins: 20, what: "Check an old LO", kind: "check" }
+      ] },
+    { n: 3, days: 7, checks: 1, aim: "", note: "School: one new LO and one check",
+      blocks: [
+        { at: "11:00", mins: 25, what: "New LO", kind: "new" },
+        { at: "19:00", mins: 20, what: "Check an old LO", kind: "check" }
+      ] }
+  ];
+
+  var WEIGHT = {};
+  PLAN_SEQ.forEach(function (r) { WEIGHT[r[0]] = r[1] === "H" ? "heavy" : "light"; });
+  function weightOf(loId) { return WEIGHT[loId] || "light"; }
+  var PLAN_SUBJECTS = {}, PLAN_ORDER = [];
+  (DATA.subjects || []).forEach(function (s) {
+    var hit = false;
+    (s.los || []).forEach(function (l) { if (WEIGHT[l.id]) hit = true; });
+    if (hit) PLAN_SUBJECTS[s.id] = 1;
+  });
+  PLAN_SEQ.forEach(function (r) {
+    var p = planFind(r[0]);
+    if (p && PLAN_ORDER.indexOf(p.subject.id) < 0) PLAN_ORDER.push(p.subject.id);
+  });
+
+  function planState() {
+    if (!state.plan || typeof state.plan !== "object") state.plan = {};
+    if (!state.plan.verify || typeof state.plan.verify !== "object") state.plan.verify = {};
+    return state.plan;
+  }
+  function planLOs() {
+    var out = [], seen = {};
+    PLAN_SEQ.forEach(function (r) {
+      var subj = null;
+      (DATA.subjects || []).forEach(function (s) {
+        if (subj) return;
+        (s.los || []).forEach(function (l) { if (l.id === r[0]) subj = s; });
+      });
+      if (subj) { seen[r[0]] = 1; out.push({ subject: subj, lo: loById(subj, r[0]) }); }
+    });
+    /* safety: any LO missing from the table is still reachable */
+    (DATA.subjects || []).forEach(function (s) {
+      (s.los || []).forEach(function (l) { if (!seen[l.id]) out.push({ subject: s, lo: l }); });
+    });
+    return out;
+  }
+  function planFind(loId) {
+    var all = planLOs();
+    for (var i = 0; i < all.length; i++) if (all[i].lo.id === loId) return all[i];
+    return null;
+  }
+  function planRemaining() {
+    return planLOs().filter(function (x) { return !isDone(x.lo.id); });
+  }
+  function planWeekFor(dayN) {
+    var acc = 0;
+    for (var i = 0; i < WEEKS.length; i++) {
+      acc += WEEKS[i].days;
+      if (dayN <= acc) return WEEKS[i];
+    }
+    return WEEKS[WEEKS.length - 1];
+  }
+  /* Walk the order, keep what is not done, and pack it into days:
+     a heavy LO stands alone, a light LO shares with the next light one,
+     and from week 2 on the pace is one new LO a day. */
+  function planDays() {
+    var rem = planRemaining(), idx = 0, days = [], dayN = 0, weekNew = 0;
+    WEEKS.forEach(function (w) {
+      weekNew = 0;
+      for (var d = 0; d < w.days; d++) {
+        dayN++;
+        var items = [];
+        if (idx < rem.length && !(w.max && weekNew >= w.max)) {
+          items.push(rem[idx]); idx++;
+          if (w.n === 1 && weightOf(items[0].lo.id) === "light" && idx < rem.length && weightOf(rem[idx].lo.id) === "light") {
+            items.push(rem[idx]); idx++;
+          }
+        }
+        weekNew += items.length;
+        days.push({ n: dayN, week: w, items: items });
+      }
+    });
+    return days;
+  }
+  function planCurrentDay(days) {
+    for (var i = 0; i < days.length; i++) {
+      var d = days[i];
+      if (!d.items.length) return d.n;
+      for (var j = 0; j < d.items.length; j++) if (!isDone(d.items[j].lo.id)) return d.n;
+    }
+    return days.length;
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function dayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function verifyKey(loId, level) { return dayKey() + ":" + loId + ":" + level; }
+  function verifyRec(loId, level) { return planState().verify[verifyKey(loId, level)] || null; }
+  function verifiedToday(loId) {
+    var v = planState().verify;
+    for (var k in v) {
+      if (Object.prototype.hasOwnProperty.call(v, k) && v[k] && v[k].day === dayKey() && k.split(":")[1] === loId) return true;
+    }
+    return false;
+  }
+  function lastVerified(loId) {
+    var v = planState().verify, best = "";
+    for (var k in v) {
+      if (!Object.prototype.hasOwnProperty.call(v, k)) continue;
+      if (k.split(":")[1] === loId && v[k] && v[k].at && v[k].at > best) best = v[k].at;
+    }
+    return best;
+  }
+  function loAnsweredRight(lo) {
+    var hit = false;
+    ["easy", "medium", "hard"].forEach(function (level) {
+      ((lo.questions && lo.questions[level]) || []).forEach(function (q, i) {
+        if (qKind(q) === "self") return;
+        var a = answerState(lo.id + "-" + level + "-" + i);
+        if (a && a.correct) hit = true;
+      });
+    });
+    var v = planState().verify;
+    for (var k in v) {
+      if (Object.prototype.hasOwnProperty.call(v, k) && k.split(":")[1] === lo.id && v[k] && v[k].correct) hit = true;
+    }
+    return hit;
+  }
+  function loFailed(lo) {
+    var wrong = false;
+    ["easy", "medium", "hard"].forEach(function (level) {
+      ((lo.questions && lo.questions[level]) || []).forEach(function (q, i) {
+        if (qKind(q) === "self") return;
+        var a = answerState(lo.id + "-" + level + "-" + i);
+        if (a && !a.correct) wrong = true;
+      });
+    });
+    var v = planState().verify;
+    for (var k in v) {
+      if (Object.prototype.hasOwnProperty.call(v, k) && k.split(":")[1] === lo.id && v[k] && v[k].correct === false) wrong = true;
+    }
+    return wrong && !loAnsweredRight(lo);
+  }
+  /* Today's old-LO checks: done LOs not checked today, the longest-unchecked first. */
+  function todayChecks(n) {
+    var p = planState();
+    var done = planLOs().filter(function (x) { return isDone(x.lo.id); });
+    if (!done.length) return [];
+    if (p.today && p.today.date === dayKey() && p.today.ids && p.today.ids.length) {
+      var pinned = p.today.ids.map(planFind).filter(Boolean);
+      if (pinned.length) return pinned;
+    }
+    var pool = done.filter(function (x) { return !verifiedToday(x.lo.id); });
+    if (!pool.length) pool = done;
+    var scored = pool.map(function (x, i) { return { x: x, t: lastVerified(x.lo.id), i: i }; });
+    scored.sort(function (a, b) { return a.t === b.t ? a.i - b.i : (a.t < b.t ? -1 : 1); });
+    var ids = scored.slice(0, n).map(function (s) { return s.x.lo.id; });
+    p.today = { date: dayKey(), ids: ids };
+    return ids.map(planFind).filter(Boolean);
+  }
+  function recordVerify(loId, level, raw, correct) {
+    var p = planState();
+    p.verify[verifyKey(loId, level)] = { raw: raw, correct: !!correct, at: new Date().toISOString(), day: dayKey() };
+    saveState(state);
+  }
+  /* What today can actually hit, given a failed check on the day's own LOs. */
+  function dayTarget(d) {
+    var items = d.items, blocked = null;
+    for (var i = 0; i < items.length; i++) if (loFailed(items[i].lo)) blocked = items[i];
+    var target = items.length;
+    if (blocked) target = Math.max(1, items.length - 1);
+    return { target: target, blocked: blocked };
+  }
+
+  /* ---------- plan: questions ready to answer ---------- */
+  function planQuestion(lo, level, label) {
+    var qs = (lo.questions && lo.questions[level]) || [];
+    if (!qs.length) return '<div class="empty">No ' + label + ' question on this LO yet.</div>';
+    var q = qs[0], kind = qKind(q), rec = verifyRec(lo.id, level);
+    var h = '<div class="q" data-v="' + esc(lo.id + ":" + level) + '">' +
+      '<div class="qtext"><span class="qn">' + label + '.</span> ' + rich(q.q) + '</div>' +
+      (q.hint ? '<div class="hint">Hint: ' + rich(q.hint) + '</div>' : '');
+
+    if (kind === "mcq") {
+      h += '<div class="opts">';
+      (q.options || []).forEach(function (op, oi) {
+        var cls = "";
+        if (rec) { if (oi === q.correct) cls = " ok"; else if (oi === rec.raw) cls = " bad"; }
+        h += '<button class="opt' + cls + '" data-pact="vpick" data-lo="' + esc(lo.id) + '" data-level="' + level +
+          '" data-val="' + oi + '"' + (rec ? ' disabled' : '') + '>' + rich(op) + '</button>';
+      });
+      h += '</div>';
+    } else if (kind === "short") {
+      h += '<div class="actions"><input class="short" type="text" placeholder="Type your answer…" aria-label="Your answer"' +
+        ' value="' + (rec ? esc(rec.raw) : '') + '"' + (rec ? ' disabled' : '') + ' data-vinput="' + esc(lo.id + ":" + level) + '">' +
+        (rec ? '' : '<button class="btn primary" data-pact="vcheck" data-lo="' + esc(lo.id) + '" data-level="' + level + '">Check</button>') +
+        '</div>';
+    } else {
+      h += '<div class="actions"><button class="btn primary" data-pact="vreveal" data-lo="' + esc(lo.id) + '" data-level="' + level + '">' +
+        (rec ? "Hide model answer" : "Reveal model answer") + '</button>' +
+        '<span class="self-tag">self-check</span></div>' +
+        '<div class="answer' + (rec ? " show" : "") + '" id="vans-' + esc(lo.id + "-" + level) + '"><b>Model answer</b>' + rich(q.answer) + '</div>' +
+        '<div class="actions vself" id="vself-' + esc(lo.id + "-" + level) + '">' +
+        (rec ? '' : '<button class="btn" data-pact="vself" data-val="1" data-lo="' + esc(lo.id) + '" data-level="' + level + '">I had it right</button>' +
+          '<button class="btn ghost" data-pact="vself" data-val="0" data-lo="' + esc(lo.id) + '" data-level="' + level + '">I missed it</button>') +
+        '</div>';
+      if (rec) h += '<div class="fb ' + (rec.correct ? "ok" : "bad") + '">' + (rec.correct ? "Counted as right" : "Marked as missed") + '</div>';
+    }
+
+    if (kind !== "self" && rec) {
+      h += '<div class="fb ' + (rec.correct ? "ok" : "bad") + '">' + (rec.correct ? "Correct" : "Not quite — read the model answer") + '</div>';
+      if (!rec.correct) h += '<div class="answer show"><b>Model answer</b>' + rich(q.answer) + '</div>';
+    }
+    return h + '</div>';
+  }
+
+  function planCheckRow(entry, openId) {
+    var lo = entry.lo, s = entry.subject;
+    var doneCount = (verifyRec(lo.id, "easy") ? 1 : 0) + (verifyRec(lo.id, "medium") ? 1 : 0);
+    var open = openId === lo.id;
+    var h = '<div class="chk' + (open ? " open" : "") + '">' +
+      '<button class="chk-head" data-pact="vexpand" data-lo="' + esc(lo.id) + '">' +
+      '<span class="chk-dot" style="background:' + esc(s.color || "#0f766e") + '"></span>' +
+      '<span class="chk-txt"><span class="chk-code">' + esc(s.name) + ' · ' + esc(lo.code || "") + '</span>' +
+      '<span class="chk-title">' + rich(lo.title) + '</span></span>' +
+      '<span class="chk-state">' + (doneCount === 2 ? "done" : doneCount ? "1/2" : "") + '</span></button>';
+    if (open) {
+      h += '<div class="chk-body" style="--sc:' + esc(s.color || "#0f766e") + '">' +
+        planQuestion(lo, "easy", "Easy") + planQuestion(lo, "medium", "Medium") + '</div>';
+    }
+    return h + '</div>';
+  }
+
+  /* ---------- plan: to-do list ---------- */
+  var TASK_KEY = "mazen-study-plan-v1";
+  var tasksCache = null;
+  function loadTasks() {
+    if (tasksCache) return tasksCache;
+    try {
+      var raw = localStorage.getItem(TASK_KEY);
+      tasksCache = raw ? JSON.parse(raw) : {};
+    } catch (e) { tasksCache = {}; }
+    if (!tasksCache || typeof tasksCache !== "object") tasksCache = {};
+    if (!tasksCache.tasks || typeof tasksCache.tasks !== "object") tasksCache.tasks = {};
+    return tasksCache;
+  }
+  function saveTasks() {
+    try { localStorage.setItem(TASK_KEY, JSON.stringify(loadTasks())); } catch (e) { /* no storage */ }
+  }
+  function isTicked(key) { return !!loadTasks().tasks[key]; }
+  function toggleTask(key) {
+    var t = loadTasks();
+    if (t.tasks[key]) delete t.tasks[key];
+    else t.tasks[key] = { at: new Date().toISOString() };
+    saveTasks();
+  }
+  function dayTasks(d, isToday, checks) {
+    var out = [], codes = [];
+    d.items.forEach(function (x) {
+      codes.push(esc(x.lo.code || x.lo.id));
+      out.push({ key: "new|" + x.lo.id, kind: "new", html: '<b>' + esc(x.lo.code || "") + '</b> ' + rich(x.lo.title) });
+    });
+    if (d.items.length) {
+      out.push({ key: "first|" + d.items.map(function (x) { return x.lo.id; }).join(","), kind: "first",
+        html: "Easy and Medium on " + codes.join(" and ") });
+    }
+    if (isToday) {
+      if (checks.length) {
+        out.push({ key: "check|" + dayKey() + "|" + checks.map(function (x) { return x.lo.id; }).join(","), kind: "check",
+          html: "Quiz on " + checks.map(function (x) { return esc(x.lo.code || x.lo.id); }).join(", ") });
+      }
+    } else {
+      out.push({ key: "check|" + d.n, kind: "check", html: "Quiz on " + d.week.checks + " old LOs" });
+    }
+    return out;
+  }
+  function dayCard(d, isToday, checks, open) {
+    var tasks = dayTasks(d, isToday, checks);
+    var ticked = tasks.filter(function (t) { return isTicked(t.key); }).length;
+    var loDone = d.items.filter(function (x) { return isDone(x.lo.id); }).length;
+    var tgt = dayTarget(d);
+    var past = d.n < planCurrentDay(planDays());
+    var h = '<div class="dcard' + (isToday ? " today" : "") + (past ? " past" : "") + '">' +
+      '<button class="dhead" data-pact="dexpand" data-day="' + d.n + '">' +
+      '<span class="dnum">' + d.n + '</span>' +
+      '<span class="dmeta"><span class="dtitle">' + (isToday ? "Today" : "Day " + d.n) +
+      ' <span class="dweek">' + (d.n >= 18 ? "repair and review" : d.week.n === 1 ? "week 1" : "week " + d.week.n) + '</span></span>' +
+      '<span class="dcount">' + ticked + "/" + tasks.length + ' tasks</span></span></button>';
+    if (open) {
+      h += '<div class="dbody">';
+      tasks.forEach(function (t) {
+        var on = isTicked(t.key);
+        h += '<button class="task' + (on ? " on" : "") + '" data-pact="ptick" data-key="' + esc(t.key) + '">' +
+          '<span class="tick">✓</span><span class="ttxt"><span class="tkind">' +
+          (t.kind === "new" ? "New LO" : t.kind === "first" ? "Questions" : "Old-LO check") + '</span>' + t.html + '</span></button>';
+      });
+      h += '<div class="dhonest">' + (d.items.length
+        ? 'LOs marked done: ' + loDone + ' of ' + d.items.length + ' · target ' + tgt.target
+        : 'No new LOs in this day') +
+        (tgt.blocked ? ' · ' + esc(tgt.blocked.lo.code || tgt.blocked.lo.id) + ' failed a check' : '') +
+        ((d.items.length && ticked === tasks.length && loDone < tgt.target)
+          ? '<span class="warn">All tasks ticked, but only ' + loDone + ' of ' + tgt.target + ' LOs are marked done.</span>' : '') +
+        '</div></div>';
+    }
+    return h + '</div>';
+  }
+
+  /* ---------- plan: view ---------- */
+  var openCheck = null, openDay = null;
+  function viewPlan() {
+    var days = planDays();
+    var cur = planCurrentDay(days);
+    var week = planWeekFor(cur);
+    var today = days[cur - 1] || { items: [], n: cur, week: week };
+    var checks = todayChecks(week.checks);
+    var rem = planRemaining();
+    var doneAll = planLOs().filter(function (x) { return isDone(x.lo.id); });
+    var verified = doneAll.filter(function (x) { return loAnsweredRight(x.lo); });
+    var failed = planLOs().filter(function (x) { return loFailed(x.lo); });
+    var weekCount = days.filter(function (d) { return d.week.n === week.n; })
+      .reduce(function (n, d) { return n + d.items.length; }, 0);
+
+    var html = '<div class="top"><a class="back" href="#/" aria-label="Back">' + icon("right") + '</a>' +
+      '<div><h1>Plan</h1><div class="sub">' + rem.length + ' LOs left · day ' + cur + ' of 21</div></div></div>';
+
+    html += '<div class="banner plan-rule">Write your answer before revealing the self-check, and do the graded questions closed-notes.</div>';
+
+    html += dayCard(today, true, checks, true);
+
+    var nx = rem[0] || null;
+    html += '<div class="card">' + (nx
+      ? '<div class="section-title">Next LO to study</div>' +
+        '<div class="next" style="--sc:' + esc(nx.subject.color || "#0f766e") + '">' +
+        '<div class="next-sub">' + esc(nx.subject.name) + '</div>' +
+        '<div class="next-code">' + esc(nx.lo.code || "") + ' <i class="w ' + weightOf(nx.lo.id) + '">' + weightOf(nx.lo.id) + '</i></div>' +
+        '<div class="next-title">' + rich(nx.lo.title) + '</div>' +
+        '<div class="next-meta">' + (nx.lo.summary || []).length + ' key points' + (nx.lo.week ? ' · ' + esc(nx.lo.week) : '') + '</div>' +
+        '<a class="btn primary" href="#/s/' + esc(nx.subject.id) + '/lo/' + esc(nx.lo.id) + '">Open ' + esc(nx.lo.code || "LO") + '</a></div>'
+      : '<div class="section-title">Next LO to study</div><div class="empty">All 39 LOs are marked done. Use the checks and the repair list.</div>') + '</div>';
+
+    html += '<div class="card"><div class="line"><div class="section-title" style="margin:0">Today\'s checks</div>' +
+      '<span class="pc">' + checks.length + ' old LOs</span></div>';
+    if (!checks.length) html += '<div class="empty">Nothing marked done yet, so there is nothing to check.</div>';
+    checks.forEach(function (x) {
+      if (openCheck === null) openCheck = x.lo.id;
+      html += planCheckRow(x, openCheck);
+    });
+    html += '</div>';
+
+    html += '<div class="card"><div class="section-title">What is left</div><div class="prow"><div class="line">' +
+      '<span class="nm">Total</span><span class="pc">' + rem.length + ' of ' + planLOs().length + ' left</span></div>' +
+      '<div class="dt">' + doneAll.length + ' marked done · ' + verified.length + ' of ' + doneAll.length + ' verified by answering</div>' +
+      '<div class="bar"><i style="width:' + Math.round((doneAll.length / (planLOs().length || 1)) * 100) + '%"></i></div></div>';
+    PLAN_ORDER.forEach(function (sid) {
+      var s = subjectById(sid);
+      if (!s) return;
+      var c = counts(s), left = c.total - c.done;
+      html += '<div class="prow" style="--sc:' + esc(s.color || "#0f766e") + '"><div class="line">' +
+        '<span class="nm"><i class="dot" style="background:' + esc(s.color || "#0f766e") + '"></i>' + esc(s.name) + '</span>' +
+        '<span class="pc">' + left + ' left</span></div>' +
+        '<div class="dt">' + c.done + ' of ' + c.total + ' done</div></div>';
+    });
+    if (week.aim) {
+      html += '<div class="blk-note" style="margin-top:10px">Week ' + week.n + ': ' + weekCount + ' new LOs packed, aim ' + esc(week.aim) + '.</div>';
+    }
+    html += '</div>';
+
+    html += '<div class="card"><div class="section-title">Days 18-21 · repair and review</div>' +
+      (failed.length
+        ? '<div class="blk-note">Failed a check: ' + failed.length + '</div>' + failed.map(function (x) {
+            return '<a class="blk-lo" href="#/s/' + esc(x.subject.id) + '/lo/' + esc(x.lo.id) + '"><b>' + esc(x.lo.code || "") + '</b> ' + rich(x.lo.title) + '</a>';
+          }).join("")
+        : '<div class="empty">Nothing has failed a check yet. These four days stay free for whatever does.</div>') +
+      '</div>';
+
+    html += '<div class="section-title" style="margin:20px 0 8px 2px">All days</div>';
+    days.forEach(function (d) {
+      if (d.n === cur) return;
+      html += dayCard(d, false, [], openDay === d.n);
+    });
+
+    html += '<div class="footnote">Ticking a task saves on this device. The plan follows your own ticks: days refill from the LOs you have left, and a ticked day still shows how many of its LOs are actually marked done.</div>';
+    return html;
+  }
+
   /* ---------- router ---------- */
   var app = document.getElementById("app");
   var currentLevel = "easy";
@@ -452,6 +897,7 @@
   function parseHash() {
     var h = (location.hash || "").replace(/^#\/?/, "");
     var parts = h.split("/").filter(Boolean);
+    if (parts[0] === "plan") return { view: "plan" };
     if (parts[0] === "progress") return { view: "progress" };
     if (parts[0] === "s" && parts[1]) {
       if (parts[2] === "lo" && parts[3]) return { view: "lo", sid: parts[1], lid: parts[3] };
@@ -466,6 +912,7 @@
     else if (r.view === "subject") app.innerHTML = viewSubject(r.sid);
     else if (r.view === "lo") app.innerHTML = viewLO(r.sid, r.lid, currentLevel);
     else if (r.view === "progress") app.innerHTML = viewProgress();
+    else if (r.view === "plan") app.innerHTML = viewPlan();
     else app.innerHTML = viewNotFound();
     window.scrollTo(0, 0);
   }
@@ -556,6 +1003,66 @@
   window.addEventListener("hashchange", function () {
     if (parseHash().view !== "lo") currentLevel = "easy";
     render();
+  });
+
+
+  /* ---------- plan interactions ---------- */
+  document.addEventListener("click", function (ev) {
+    var el = ev.target.closest ? ev.target.closest("[data-pact]") : null;
+    if (!el) return;
+    var act = el.getAttribute("data-pact");
+    var loId = el.getAttribute("data-lo"), level = el.getAttribute("data-level");
+    var entry = loId ? planFind(loId) : null;
+    var q = entry ? ((entry.lo.questions && entry.lo.questions[level]) || [])[0] : null;
+
+    if (act === "ptick") {
+      ev.preventDefault();
+      toggleTask(el.getAttribute("data-key"));
+      render();
+      return;
+    }
+    if (act === "dexpand") {
+      ev.preventDefault();
+      var dn = parseInt(el.getAttribute("data-day"), 10);
+      openDay = (openDay === dn) ? null : dn;
+      render();
+      return;
+    }
+    if (act === "vexpand") {
+      ev.preventDefault();
+      openCheck = (openCheck === loId) ? "" : loId;
+      render();
+      return;
+    }
+    if (act === "vpick") {
+      ev.preventDefault();
+      if (!q || verifyRec(loId, level)) return;
+      var val = parseInt(el.getAttribute("data-val"), 10);
+      recordVerify(loId, level, val, val === q.correct);
+      render();
+      return;
+    }
+    if (act === "vcheck") {
+      ev.preventDefault();
+      var inp = app.querySelector("[data-vinput=\"" + loId + ":" + level + "\"]");
+      if (!q || !inp) return;
+      if (!normalizeAnswer(inp.value)) { inp.focus(); return; }
+      recordVerify(loId, level, inp.value, gradeShort(q, inp.value));
+      render();
+      return;
+    }
+    if (act === "vself") {
+      ev.preventDefault();
+      recordVerify(loId, level, "", el.getAttribute("data-val") === "1");
+      render();
+      return;
+    }
+    if (act === "vreveal") {
+      ev.preventDefault();
+      var box = document.getElementById("vans-" + loId + "-" + level);
+      if (box) box.classList.toggle("show");
+      return;
+    }
   });
 
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
