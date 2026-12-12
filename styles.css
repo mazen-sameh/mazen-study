@@ -173,3 +173,11 @@ input.short[disabled]{opacity:1;color:var(--ink)}
 .pager .btn{flex:1;text-align:center}
 .footnote{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:24px;line-height:1.7}
 .empty{color:var(--ink-soft);font-size:14px;padding:8px 0}
+
+/* progress report */
+.report-tools{margin:0 0 12px}
+.report-tools > .btn{width:100%}
+.report-panel{margin:10px 0 0}
+.report-status{font-size:13px;color:var(--ink-soft)}
+.report-text{margin:8px 0 12px;padding:10px;background:var(--bg);border-radius:10px;
+  white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;line-height:1.5;user-select:text;-webkit-user-select:text}
