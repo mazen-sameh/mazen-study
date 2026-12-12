@@ -633,6 +633,27 @@
     }
     return hit;
   }
+  function totalGraded() {
+    var n = 0;
+    planLOs().forEach(function (x) {
+      ["easy", "medium", "hard"].forEach(function (level) {
+        ((x.lo.questions && x.lo.questions[level]) || []).forEach(function (q) { if (qKind(q) !== "self") n++; });
+      });
+    });
+    return n;
+  }
+  function answeredGraded() {
+    var n = 0;
+    planLOs().forEach(function (x) {
+      ["easy", "medium", "hard"].forEach(function (level) {
+        ((x.lo.questions && x.lo.questions[level]) || []).forEach(function (q, i) {
+          if (qKind(q) === "self") return;
+          if (answerState(x.lo.id + "-" + level + "-" + i)) n++;
+        });
+      });
+    });
+    return n;
+  }
   function loFailed(lo) {
     var wrong = false;
     ["easy", "medium", "hard"].forEach(function (level) {
@@ -761,6 +782,36 @@
     else t.tasks[key] = { at: new Date().toISOString() };
     saveTasks();
   }
+  var PLAN_START = new Date(2026, 11, 13);
+  function offDays() {
+    var t = loadTasks();
+    return (t.off && typeof t.off === "object") ? t.off : {};
+  }
+  function isOffDay(n) { return !!offDays()[String(n)]; }
+  function toggleOffDay(n) {
+    var t = loadTasks();
+    if (!t.off || typeof t.off !== "object") t.off = {};
+    if (t.off[String(n)]) delete t.off[String(n)];
+    else t.off[String(n)] = { at: new Date().toISOString() };
+    saveTasks();
+  }
+  /* Dates run from 13 Dec, pushed back by the off days taken before each day. */
+  function dayDate(n) {
+    var offs = offDays(), shift = 0;
+    for (var i = 1; i < n; i++) if (offs[String(i)]) shift++;
+    var d = new Date(PLAN_START.getTime());
+    d.setDate(d.getDate() + (n - 1) + shift);
+    return d;
+  }
+  function fmtDay(d) {
+    var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return days[d.getDay()] + " " + d.getDate() + " " + months[d.getMonth()];
+  }
+  function sameDay(a, b) {
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+
   function dayTasks(d, isToday, checks) {
     var out = [], codes = [];
     d.items.forEach(function (x) {
@@ -771,14 +822,6 @@
       out.push({ key: "first|" + d.items.map(function (x) { return x.lo.id; }).join(","), kind: "first",
         html: "Easy and Medium on " + codes.join(" and ") });
     }
-    if (isToday) {
-      if (checks.length) {
-        out.push({ key: "check|" + dayKey() + "|" + checks.map(function (x) { return x.lo.id; }).join(","), kind: "check",
-          html: "Quiz on " + checks.map(function (x) { return esc(x.lo.code || x.lo.id); }).join(", ") });
-      }
-    } else {
-      out.push({ key: "check|" + d.n, kind: "check", html: "Quiz on " + d.week.checks + " old LOs" });
-    }
     return out;
   }
   function dayCard(d, isToday, checks, open) {
@@ -786,13 +829,15 @@
     var ticked = tasks.filter(function (t) { return isTicked(t.key); }).length;
     var loDone = d.items.filter(function (x) { return isDone(x.lo.id); }).length;
     var tgt = dayTarget(d);
-    var past = d.n < planCurrentDay(planDays());
+    var past = d.n < planCurrentDay(planDays()) || dayDate(d.n) < new Date(new Date().toDateString());
+    var date = dayDate(d.n), today = new Date();
     var h = '<div class="dcard' + (isToday ? " today" : "") + (past ? " past" : "") + '">' +
       '<button class="dhead" data-pact="dexpand" data-day="' + d.n + '">' +
       '<span class="dnum">' + d.n + '</span>' +
-      '<span class="dmeta"><span class="dtitle">' + (isToday ? "Today" : "Day " + d.n) +
+      '<span class="dmeta"><span class="dtitle">' + fmtDay(date) +
       ' <span class="dweek">' + (d.n >= 18 ? "repair and review" : d.week.n === 1 ? "week 1" : "week " + d.week.n) + '</span></span>' +
-      '<span class="dcount">' + ticked + "/" + tasks.length + ' tasks</span></span></button>';
+      '<span class="dsub">' + (sameDay(date, today) ? "Today" : (isToday ? "Next up · day " + d.n : "Day " + d.n)) + (isOffDay(d.n) ? " · off day" : "") +
+      ' · ' + ticked + "/" + tasks.length + ' tasks</span></span></button>';
     if (open) {
       h += '<div class="dbody">';
       tasks.forEach(function (t) {
@@ -801,6 +846,8 @@
           '<span class="tick">✓</span><span class="ttxt"><span class="tkind">' +
           (t.kind === "new" ? "New LO" : t.kind === "first" ? "Questions" : "Old-LO check") + '</span>' + t.html + '</span></button>';
       });
+      h += '<button class="offbtn' + (isOffDay(d.n) ? " on" : "") + '" data-pact="poff" data-day="' + d.n + '">' +
+        (isOffDay(d.n) ? "Off day — tap to undo" : "Take this day off") + '</button>';
       h += '<div class="dhonest">' + (d.items.length
         ? 'LOs marked done: ' + loDone + ' of ' + d.items.length + ' · target ' + tgt.target
         : 'No new LOs in this day') +
@@ -845,15 +892,6 @@
         '<a class="btn primary" href="#/s/' + esc(nx.subject.id) + '/lo/' + esc(nx.lo.id) + '">Open ' + esc(nx.lo.code || "LO") + '</a></div>'
       : '<div class="section-title">Next LO to study</div><div class="empty">All 39 LOs are marked done. Use the checks and the repair list.</div>') + '</div>';
 
-    html += '<div class="card"><div class="line"><div class="section-title" style="margin:0">Today\'s checks</div>' +
-      '<span class="pc">' + checks.length + ' old LOs</span></div>';
-    if (!checks.length) html += '<div class="empty">Nothing marked done yet, so there is nothing to check.</div>';
-    checks.forEach(function (x) {
-      if (openCheck === null) openCheck = x.lo.id;
-      html += planCheckRow(x, openCheck);
-    });
-    html += '</div>';
-
     html += '<div class="card"><div class="section-title">What is left</div><div class="prow"><div class="line">' +
       '<span class="nm">Total</span><span class="pc">' + rem.length + ' of ' + planLOs().length + ' left</span></div>' +
       '<div class="dt">' + doneAll.length + ' marked done · ' + verified.length + ' of ' + doneAll.length + ' verified by answering</div>' +
@@ -885,6 +923,18 @@
       if (d.n === cur) return;
       html += dayCard(d, false, [], openDay === d.n);
     });
+
+    html += '<div class="section-title" style="margin:22px 0 8px 2px">Old-LO checks</div>';
+    html += '<div class="card"><div class="line"><div class="section-title" style="margin:0">Optional, but worth it</div>' +
+      '<span class="pc">' + checks.length + ' old LOs today</span></div>' +
+      '<div class="blk-note" style="margin-top:6px">' + doneAll.length + ' LOs are marked done but ' + answeredGraded() +
+      ' of the ' + totalGraded() + ' graded questions have an answer, so these checks show which ones you actually know.</div>';
+    if (!checks.length) html += '<div class="empty">Nothing marked done yet, so there is nothing to check.</div>';
+    checks.forEach(function (x) {
+      if (openCheck === null) openCheck = x.lo.id;
+      html += planCheckRow(x, openCheck);
+    });
+    html += '</div>';
 
     html += '<div class="footnote">Ticking a task saves on this device. The plan follows your own ticks: days refill from the LOs you have left, and a ticked day still shows how many of its LOs are actually marked done.</div>';
     return html;
@@ -1018,6 +1068,12 @@
     if (act === "ptick") {
       ev.preventDefault();
       toggleTask(el.getAttribute("data-key"));
+      render();
+      return;
+    }
+    if (act === "poff") {
+      ev.preventDefault();
+      toggleOffDay(parseInt(el.getAttribute("data-day"), 10));
       render();
       return;
     }
