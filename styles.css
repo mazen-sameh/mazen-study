@@ -181,3 +181,70 @@ input.short[disabled]{opacity:1;color:var(--ink)}
 .report-status{font-size:13px;color:var(--ink-soft)}
 .report-text{margin:8px 0 12px;padding:10px;background:var(--bg);border-radius:10px;
   white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;line-height:1.5;user-select:text;-webkit-user-select:text}
+
+/* plan page */
+.plan-rule{margin-bottom:12px}
+.plan-today .pc{font-size:12.5px;color:var(--ink-soft);text-align:right;flex:0 0 auto}
+.target{font-size:13.5px;font-weight:700;color:var(--brand);margin:8px 0 4px}
+.blk{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);margin-top:2px}
+.blk-time{flex:0 0 60px;font-weight:800;font-size:15px;line-height:1.25}
+.blk-time span{display:block;font-size:11px;font-weight:500;color:var(--ink-soft)}
+.blk-main{flex:1;min-width:0}
+.blk-name{font-size:11.5px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.blk-note{font-size:14px;color:var(--ink-soft);line-height:1.5}
+.blk-lo{display:block;font-size:14.5px;padding:3px 0;line-height:1.45}
+.blk-lo b{direction:ltr;display:inline-block;font-size:12.5px;color:var(--ink-soft);margin-right:3px}
+.blk-lo.on{color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:1px}
+.w{font-style:normal;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;border-radius:99px;padding:1px 7px;margin-left:4px;border:1px solid var(--line);color:var(--ink-soft);white-space:nowrap}
+.w.heavy{border-color:rgba(179,69,60,.35);color:var(--hard);background:rgba(179,69,60,.08)}
+.next{padding:2px 0}
+.next-sub{font-size:13px;color:var(--ink-soft);font-weight:600}
+.next-code{font-size:13px;color:var(--sc,var(--brand));font-weight:800;margin-top:2px;direction:ltr;text-align:left}
+.next-title{font-size:18px;font-weight:700;line-height:1.35;margin:4px 0}
+.next-meta{font-size:13px;color:var(--ink-soft);margin-bottom:12px}
+.next .btn{width:100%;text-align:center}
+.chk{border-top:1px solid var(--line);padding:2px 0}
+.chk:first-of-type{border-top:0}
+.chk-head{display:flex;align-items:flex-start;gap:10px;width:100%;background:none;border:0;padding:12px 0;text-align:left;cursor:pointer}
+.chk-dot{width:9px;height:9px;border-radius:3px;flex:0 0 9px;margin-top:7px}
+.chk-txt{flex:1;min-width:0}
+.chk-code{display:block;font-size:12px;color:var(--ink-soft)}
+.chk-title{display:block;font-size:15px;font-weight:600;line-height:1.4}
+.chk-state{font-size:12px;color:var(--ink-soft);flex:0 0 auto;margin-top:4px}
+.chk-body{padding:2px 0 10px}
+.day{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.day:first-of-type{border-top:0}
+.day-n{flex:0 0 28px;height:28px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--ink-soft)}
+.day.done .day-n{background:var(--brand);border-color:var(--brand);color:#fff}
+.day.now .day-n{border-color:var(--brand);color:var(--brand);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.day-body{flex:1;min-width:0}
+.day-head{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.day-sub{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);font-weight:700}
+.day-count{font-size:11.5px;color:var(--ink-soft);margin-left:auto}
+.now-tag{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--brand);border-radius:99px;padding:1px 7px}
+.day .blk-lo{font-size:14px}
+.day .dot{width:7px;height:7px;border-radius:2px;display:inline-block;margin-right:6px}
+.blk-sub{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);font-weight:700}
+
+/* plan day cards and to-do tasks */
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+.dcard.today{border-color:rgba(15,118,110,.45);box-shadow:0 1px 2px rgba(15,118,110,.10),0 8px 22px rgba(15,118,110,.10)}
+.dcard.past{opacity:.62}
+.dhead{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:14px 16px;text-align:left;cursor:pointer}
+.dnum{flex:0 0 30px;height:30px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;font-size:13.5px;font-weight:800;color:var(--ink-soft)}
+.dcard.today .dnum{background:var(--brand);border-color:var(--brand);color:#fff}
+.dmeta{flex:1;min-width:0}
+.dtitle{display:block;font-size:16px;font-weight:700}
+.dweek{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);font-weight:700;margin-left:6px}
+.dcount{font-size:12.5px;color:var(--ink-soft)}
+.dbody{padding:0 16px 14px}
+.task{display:flex;gap:10px;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;text-align:left;cursor:pointer;align-items:flex-start}
+.task .tick{flex:0 0 24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;color:transparent;font-size:13px;margin-top:1px}
+.task.on .tick{background:var(--brand);border-color:var(--brand);color:#fff}
+.task.on .ttxt{color:var(--ink-soft)}
+.task.on .ttxt b{text-decoration:line-through}
+.tkind{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);font-weight:700;margin-bottom:3px}
+.ttxt{flex:1;min-width:0;font-size:14.5px;line-height:1.45}
+.ttxt b{direction:ltr;display:inline-block;font-size:12.5px;color:var(--ink-soft);margin-right:3px}
+.dhonest{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+.dhonest .warn{display:block;margin-top:6px;color:var(--hard);background:rgba(179,69,60,.08);border:1px solid rgba(179,69,60,.25);border-radius:10px;padding:7px 10px;font-weight:600}
