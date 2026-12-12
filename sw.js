@@ -1,5 +1,5 @@
 /* خدمة العمل بدون إنترنت: تخزين ملفات التطبيق وتقديمها من الكاش */
-var CACHE = "mazen-study-v5";
+var CACHE = "mazen-study-v6";
 var FILES = [
   "./", "./index.html", "./styles.css", "./app.js", "./data/subjects.js",
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"
