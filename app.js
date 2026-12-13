@@ -558,16 +558,15 @@
   function planRemaining() {
     return planLOs().filter(function (x) { return !isDone(x.lo.id); });
   }
-  /* Remaining LOs are numbered in study order: LO 1 is the next one to study. */
-  function loNumbers() {
-    var map = {};
-    planRemaining().forEach(function (x, i) { map[x.lo.id] = i + 1; });
-    return map;
+  /* The label is the LO's own number, the last segment of its code: CH.2.04 is LO 4.
+     Numbers repeat across subjects, so everything else keys on the app id. */
+  function loNumber(lo) {
+    if (!lo) return "";
+    var parts = String(lo.code || "").split(/[.\s]+/).filter(Boolean);
+    var n = parts.length ? parseInt(parts[parts.length - 1], 10) : NaN;
+    return isNaN(n) ? (lo.code || lo.id) : "LO " + n;
   }
-  function loNumber(loId) {
-    var n = loNumbers()[loId];
-    return n ? "LO " + n : "";
-  }
+  function loLabel(lo) { return loNumber(lo) + " · " + (lo && lo.code ? lo.code : ""); }
   function planWeekFor(dayN) {
     var acc = 0;
     for (var i = 0; i < WEEKS.length; i++) {
@@ -826,12 +825,13 @@
     var out = [], codes = [];
     d.items.forEach(function (x) {
       codes.push(esc(x.lo.code || x.lo.id));
-      out.push({ key: "new|" + x.lo.id, kind: "new", html: '<b>' + esc(loNumber(x.lo.id)) + '</b> ' + rich(x.lo.title) +
-        '<span class="sub2">' + esc(x.subject.name) + ' · ' + esc(x.lo.code || "") + '</span>' });
+      out.push({ key: "new|" + x.lo.id, kind: "new", html: '<b>' + esc(loNumber(x.lo)) + '</b> ' + esc(x.subject.name) +
+        '<span class="sub2">' + esc(x.lo.code || "") + ' · ' + rich(x.lo.title) + '</span>' });
     });
     if (d.items.length) {
       out.push({ key: "first|" + d.items.map(function (x) { return x.lo.id; }).join(","), kind: "first",
-        html: "Easy and Medium on " + d.items.map(function (x) { return esc(loNumber(x.lo.id)); }).join(" and ") });
+        html: "Easy and Medium on " + d.items.map(function (x) { return esc(loNumber(x.lo)); }).join(" and ") +
+          " · " + esc(d.items[0].subject.name) });
     }
     return out;
   }
@@ -896,11 +896,11 @@
     html += '<div class="card">' + (nx
       ? '<div class="section-title">Next LO to study</div>' +
         '<div class="next" style="--sc:' + esc(nx.subject.color || "#0f766e") + '">' +
-        '<div class="next-title">' + esc(loNumber(nx.lo.id)) + ' <i class="w ' + weightOf(nx.lo.id) + '">' + weightOf(nx.lo.id) + '</i></div>' +
+        '<div class="next-title">' + esc(loNumber(nx.lo)) + ' <i class="w ' + weightOf(nx.lo.id) + '">' + weightOf(nx.lo.id) + '</i></div>' +
         '<div class="next-sub">' + esc(nx.subject.name) + ' · ' + esc(nx.lo.code || "") + '</div>' +
         '<div class="next-meta">' + rich(nx.lo.title) + '</div>' +
         '<div class="next-meta2">' + (nx.lo.summary || []).length + ' key points' + (nx.lo.week ? ' · ' + esc(nx.lo.week) : '') + '</div>' +
-        '<a class="btn primary" href="#/s/' + esc(nx.subject.id) + '/lo/' + esc(nx.lo.id) + '">Open ' + esc(loNumber(nx.lo.id)) + '</a></div>'
+        '<a class="btn primary" href="#/s/' + esc(nx.subject.id) + '/lo/' + esc(nx.lo.id) + '">Open ' + esc(loNumber(nx.lo)) + '</a></div>'
       : '<div class="section-title">Next LO to study</div><div class="empty">All 39 LOs are marked done. Use the checks and the repair list.</div>') + '</div>';
 
     html += '<div class="card"><div class="section-title">What is left</div><div class="prow"><div class="line">' +
