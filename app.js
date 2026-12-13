@@ -558,6 +558,16 @@
   function planRemaining() {
     return planLOs().filter(function (x) { return !isDone(x.lo.id); });
   }
+  /* Remaining LOs are numbered in study order: LO 1 is the next one to study. */
+  function loNumbers() {
+    var map = {};
+    planRemaining().forEach(function (x, i) { map[x.lo.id] = i + 1; });
+    return map;
+  }
+  function loNumber(loId) {
+    var n = loNumbers()[loId];
+    return n ? "LO " + n : "";
+  }
   function planWeekFor(dayN) {
     var acc = 0;
     for (var i = 0; i < WEEKS.length; i++) {
@@ -816,11 +826,12 @@
     var out = [], codes = [];
     d.items.forEach(function (x) {
       codes.push(esc(x.lo.code || x.lo.id));
-      out.push({ key: "new|" + x.lo.id, kind: "new", html: '<b>' + esc(x.lo.code || "") + '</b> ' + rich(x.lo.title) });
+      out.push({ key: "new|" + x.lo.id, kind: "new", html: '<b>' + esc(loNumber(x.lo.id)) + '</b> ' + rich(x.lo.title) +
+        '<span class="sub2">' + esc(x.subject.name) + ' · ' + esc(x.lo.code || "") + '</span>' });
     });
     if (d.items.length) {
       out.push({ key: "first|" + d.items.map(function (x) { return x.lo.id; }).join(","), kind: "first",
-        html: "Easy and Medium on " + codes.join(" and ") });
+        html: "Easy and Medium on " + d.items.map(function (x) { return esc(loNumber(x.lo.id)); }).join(" and ") });
     }
     return out;
   }
@@ -885,11 +896,11 @@
     html += '<div class="card">' + (nx
       ? '<div class="section-title">Next LO to study</div>' +
         '<div class="next" style="--sc:' + esc(nx.subject.color || "#0f766e") + '">' +
-        '<div class="next-sub">' + esc(nx.subject.name) + '</div>' +
-        '<div class="next-code">' + esc(nx.lo.code || "") + ' <i class="w ' + weightOf(nx.lo.id) + '">' + weightOf(nx.lo.id) + '</i></div>' +
-        '<div class="next-title">' + rich(nx.lo.title) + '</div>' +
-        '<div class="next-meta">' + (nx.lo.summary || []).length + ' key points' + (nx.lo.week ? ' · ' + esc(nx.lo.week) : '') + '</div>' +
-        '<a class="btn primary" href="#/s/' + esc(nx.subject.id) + '/lo/' + esc(nx.lo.id) + '">Open ' + esc(nx.lo.code || "LO") + '</a></div>'
+        '<div class="next-title">' + esc(loNumber(nx.lo.id)) + ' <i class="w ' + weightOf(nx.lo.id) + '">' + weightOf(nx.lo.id) + '</i></div>' +
+        '<div class="next-sub">' + esc(nx.subject.name) + ' · ' + esc(nx.lo.code || "") + '</div>' +
+        '<div class="next-meta">' + rich(nx.lo.title) + '</div>' +
+        '<div class="next-meta2">' + (nx.lo.summary || []).length + ' key points' + (nx.lo.week ? ' · ' + esc(nx.lo.week) : '') + '</div>' +
+        '<a class="btn primary" href="#/s/' + esc(nx.subject.id) + '/lo/' + esc(nx.lo.id) + '">Open ' + esc(loNumber(nx.lo.id)) + '</a></div>'
       : '<div class="section-title">Next LO to study</div><div class="empty">All 39 LOs are marked done. Use the checks and the repair list.</div>') + '</div>';
 
     html += '<div class="card"><div class="section-title">What is left</div><div class="prow"><div class="line">' +
